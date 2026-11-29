@@ -1,0 +1,47 @@
+# Vereinsplan (Club schedule)
+
+[![GitHub release](https://img.shields.io/github/release/henshingly/lmo-vereinsplan?include_prereleases=&sort=semver&color=blue)](https://github.com/henshingly/lmo-vereinsplan/releases/)
+[![download-badge](https://img.shields.io/github/downloads/henshingly/lmo-vereinsplan/total.svg?style=flat-square "Download status")](https://github.com/henshingly/lmo-vereinsplan/releases/latest "Download status")
+[![Donate](https://img.shields.io/badge/-Buy%20me%20a%20coffee-brown.svg)](https://paypal.me/LMOforum)
+
+## Deutsch
+
+Das Addon **Vereinsplan** erstellt aus allen LMO-Ligen einen Gesamtspielplan Deines Vereins sowie eine Ergebnisliste des aktuellen Spieltags. Ligen und Mannschaften sind frei wählbar. Die Ausgabe erfolgt wahlweise als dynamische Ansicht (Slider je Monat) oder statisch, als Gesamt-, Heim- und Auswärtsplan, und kann auch als PDF erzeugt werden.
+
+Ursprünglich von Nobs (2009), jetzt für PHP 8 und den aktuellen [LMO](https://github.com/henshingly/lmo_php8) überarbeitet.
+
+### Systemvoraussetzung
+
+- [LMO](https://github.com/henshingly/lmo_php8) **ab Version 4.2.0** (enthält die Anbindung für das Addon; ältere Versionen nicht)
+- PHP 8.2 oder neuer
+- Für das PDF: PHP-Erweiterungen `mbstring` und `iconv` (PDF-Bibliothek `addon/classlib` im LMO)
+
+### Installation
+
+1. Kopiere den Inhalt des Ordners `lmo/` in das Hauptverzeichnis Deines LMO. Das Addon ersetzt **keine** Kerndateien.
+2. Schreibrechte werden für `config/vereinsplan` und `output` benötigt.
+3. Im Adminbereich erscheint der Menüpunkt **Vereinsplan**. Dort konfigurieren und den Plan erstellen.
+4. Soll beim Speichern einer Liga automatisch ein Plan erstellt werden, wähle im Formular der Liga-Bearbeitung die Konfiguration und aktiviere "Vereinsplan erstellen".
+
+Ausgabe: `addon/vereinsplan/showvereinsplan.php` (weitere Konfiguration: `?cfg=<Name>`), PDF: `addon/vereinsplan/vereinsplan-pdf.php`.
+
+Weitere Hinweise: [readme.txt](readme.txt), Änderungen: [changelog.txt](changelog.txt).
+
+## English
+
+The **Vereinsplan** (club schedule) add-on creates an overall schedule of your club from all LMO leagues, plus a results list for the current match day. Leagues and teams are freely selectable. Output is a dynamic (monthly slider) or static view, as overall, home and away schedule, and optionally as PDF.
+
+Originally by Nobs (2009), now revised for PHP 8 and the current [LMO](https://github.com/henshingly/lmo_php8).
+
+### Requirements
+
+- [LMO](https://github.com/henshingly/lmo_php8) **4.2.0 or later** (contains the hooks for this add-on; older versions are not supported)
+- PHP 8.2 or newer
+
+### Installation
+
+Copy the contents of the `lmo/` folder into the main directory of your LMO and use the **Vereinsplan** menu item in the admin area. The add-on does not replace any core files. Write access is needed for `config/vereinsplan` and `output`.
+
+## Lizenz / License
+
+GNU General Public License v2

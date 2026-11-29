@@ -1,0 +1,8 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+*.png binary
+*.gif binary
+*.jpg binary
+/* export-ignore
+/lmo -export-ignore
+/lmo/** -export-ignore
