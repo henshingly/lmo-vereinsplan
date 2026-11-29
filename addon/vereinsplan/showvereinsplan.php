@@ -36,7 +36,8 @@ $startzeit = getmicrotime();
 
 require(dirname(__FILE__).'/../../init.php');
 
-$cfgoutput=isset($_REQUEST["cfg"])?$_REQUEST["cfg"]:'vereinsplan';
+$cfgoutput=isset($_REQUEST["cfg"])?preg_replace('/[^\p{L}\p{N}_\-]/u','',(string)$_REQUEST["cfg"]):'vereinsplan';
+if ($cfgoutput === '') {$cfgoutput='vereinsplan';}
 $showplan=isset($_REQUEST["planart"])?$_REQUEST["planart"]:'gesamt';
 
 switch ($showplan) {

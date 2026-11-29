@@ -1,6 +1,21 @@
 ************************************************************
-Vereinsplan-Addon 1.3.0 für LMO 4.0.2
+Vereinsplan-Addon 1.4.0 für LMO 4.2.0
 ************************************************************
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+Änderungen in Version 1.4.0:
++ Allgemein
+  + Anpassung an LMO 4.2.0 und PHP 8 (Mindestanforderung LMO 4.2.0)
+  + Einbindung in die Admin-Oberfläche erfolgt über Hooks im LMO-Kern,
+    manuelle Änderungen an lmo-adminmain.php, lmo-adminedit.php und
+    lmo-savefile.php entfallen (lmo-adminedit.inc.php entfernt)
+  + Entfernte PHP-Funktion split() ersetzt, undefinierte Variablen und
+    Array-Schlüssel abgesichert, strftime() durch date() ersetzt
+  + PDF-Ausgabe nutzt die LMO-eigene Bibliothek R&OS pdf-php (Cezpdf)
+  + Beim Speichern einer Liga wird der Vereinsplan sicher neu erstellt
+    (Cache wird zurückgesetzt)
+  + Parameter cfg in showvereinsplan.php gegen Pfadangaben abgesichert
+  + Fehlende bzw. beschädigte Bilddateien (Templates, Icons) korrigiert
+
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Aktuellste Subversion unter:
 http://lmo.svn.sourceforge.net/viewvc/lmo/lmo-addons/vereinsplan/
@@ -76,4 +91,4 @@ http://lmo.svn.sourceforge.net/viewvc/lmo/lmo-addons/vereinsplan/
 - Sonstiges
   - Sprach-Datei erweitert
   - Doku angepasst
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+

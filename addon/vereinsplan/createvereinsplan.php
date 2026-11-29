@@ -113,6 +113,7 @@ if (!isset($cfgarray)){
 }
 
 //Konfigurationdatei einlesen
+$vpRC = 0;
 if (!file_exists($MyConfigFile)) {
    $vpRC=1;
    echo getmessage($text['vereinsplan'][7000].': '.$text['vereinsplan'][7011].' '.$MyConfigFileName.' '.$text[$MyAddonName][7054],TRUE);
@@ -121,6 +122,9 @@ if (!file_exists($MyConfigFile)) {
 } else {
   // Ini-Datei in Array lesen
   $multi_cfgarray = parse_ini_file($MyConfigFile);
+  if ($multi_cfgarray === false) {
+    $multi_cfgarray = array();
+  }
   // in Array lesen & mit Hauptscript zusammenlegen
   $multi_cfgarray += $main_cfgarray;
   // Array in Variablen transformieren - bestehende werden überschrieben

@@ -41,18 +41,25 @@ if($_SESSION['lmouserok']>0 ){
   $cfgLast_name  = '';$cfgLast_exists  = -2;
 
   /* Allgemeine Config-Datei einlesen */
+  $GetGeneralCfg_array = [];
   if (file_exists($ThisConfigDir.'/'.$GeneralCfgFileName)) {
      $GetGeneralCfg_array = parse_ini_file($ThisConfigDir.'/'.$GeneralCfgFileName);
   }
-  $vereinsplanhidesection=$GetGeneralCfg_array['vereinsplan_hidesection'];
+  $MyCfgNameAuswahl = '';
+  $MyCfgFileNameAktiv = '';
+  $cfg_files = [];
+  $cfg_counter = 0;
+  $cfg_exists = -1;
+  $cfg_default_exists = -1;
+  $vereinsplanhidesection=$GetGeneralCfg_array['vereinsplan_hidesection'] ?? '';
   if ($vereinsplanhidesection == '') {$vereinsplanhidesection=0;}
-  $vereinsplancreateplan=$GetGeneralCfg_array['vereinsplan_createplan'];
+  $vereinsplancreateplan=$GetGeneralCfg_array['vereinsplan_createplan'] ?? '';
   if ($vereinsplancreateplan == '') {$vereinsplancreateplan=1;}
 
   // Name der aktiven Konfigurationsdatei
-  $cfgAktiv_name = $GetGeneralCfg_array['vereinsplan_activecfg'];
+  $cfgAktiv_name = $GetGeneralCfg_array['vereinsplan_activecfg'] ?? '';
   // Name der letzten Konfigurationsdatei
-  $cfgLast_name = $GetGeneralCfg_array['vereinsplan_lastcfg'];
+  $cfgLast_name = $GetGeneralCfg_array['vereinsplan_lastcfg'] ?? '';
   if ($cfgLast_name == '' && file_exists($ThisConfigDir.'/'.$ConfigLastV112)) {
     // Versuch den Namen aus Vorversion (bis 1.1.2) einzulesen
      $cfgLast_name_file = fopen($ThisConfigDir.'/'.$ConfigLastV112, "rb");
@@ -67,18 +74,13 @@ if($_SESSION['lmouserok']>0 ){
       $cfgAktiv_exists = -1;
       $MyCfgNameAuswahl = $cfgAktiv_name;
   }
-  if (isset($vereinsplan_cfg_auswahl)) {$MyCfgNameAuswahl=$vereinsplan_cfg_auswahl;}
+  if (isset($_POST['vereinsplan_cfg_auswahl'])) {$MyCfgNameAuswahl=$_POST['vereinsplan_cfg_auswahl'];}
 
   //Vereinsplan-cfg-Datei
-  $MyCfgFileExt      = $MyCfgNameAuswahl.'.cfg';
-  $MyCfgFile = $ThisConfigDir.'/'.$MyCfgFileExt;
-  $MyCfgFileAktiv = $ThisConfigDir.'/'.$MyCfgFileNameAktiv.'.cfg';
 
   if(is_dir($ThisConfigDir)) {
     //alle cfg-Dateien einlesen
     $cfg_verz=substr($ThisConfigDir,-1)=='/'?opendir(substr($ThisConfigDir.'/',0,-1)):opendir($ThisConfigDir.'/');
-    $cfg_counter = 0;
-    $cfg_exists = -1;$cfg_default_exists = -1;
     while($t_files=readdir($cfg_verz)) {
       if (strtolower(substr($t_files,-4))==".cfg"){
         $cfg_files[$cfg_counter++]=substr($t_files,0,-4);

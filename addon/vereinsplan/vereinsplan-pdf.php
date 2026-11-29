@@ -45,6 +45,7 @@
 
 
 require_once(dirname(__FILE__).'/../../init.php');
+require_once(PATH_TO_ADDONDIR.'/classlib/classes/pdf/Cezpdf.php');
 
 $MyAddonName ='vereinsplan';
 
@@ -194,7 +195,7 @@ if ($filename <> '') {
 
       //PDF-Erstellung
       $pdfcreate_farbe = $text_black;
-      $pdfcreate_text  = $text[$MyAddonName][7033].' '.$text[$MyAddonName][7118].' '.$text[$MyAddonName][7102].': '.strftime ("%d.%m.%y %H:%M");
+      $pdfcreate_text  = $text[$MyAddonName][7033].' '.$text[$MyAddonName][7118].' '.$text[$MyAddonName][7102].': '.date("d.m.y H:i");
 
       //Position Text-Objekte
       if ($pdf_format==1) {
