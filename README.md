@@ -14,7 +14,7 @@ Ursprünglich von Nobs (2009), jetzt für PHP 8 und den aktuellen [LMO](https://
 
 - [LMO](https://github.com/henshingly/lmo_php8) **ab Version 4.2.0** (enthält die Anbindung für das Addon; ältere Versionen nicht)
 - PHP 8.2 oder neuer
-- Für das PDF: PHP-Erweiterungen `mbstring` und `iconv` (PDF-Bibliothek `addon/classlib` im LMO)
+- PHP-Erweiterungen wie beim LMO (`mbstring`, `session`, `json`); für das PDF zusätzlich `iconv`, optional `gd`, `zlib`, `bcmath` (PDF-Bibliothek `addon/classlib` im LMO)
 
 ### Installation
 
@@ -37,6 +37,7 @@ Originally by Nobs (2009), now revised for PHP 8 and the current [LMO](https://g
 
 - [LMO](https://github.com/henshingly/lmo_php8) **4.2.0 or later** (contains the hooks for this add-on; older versions are not supported)
 - PHP 8.2 or newer
+- PHP extensions as for the LMO (`mbstring`, `session`, `json`); for the PDF additionally `iconv`, optional `gd`, `zlib`, `bcmath` (PDF library `addon/classlib` in the LMO)
 
 ### Installation
 
