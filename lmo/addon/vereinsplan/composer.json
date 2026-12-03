@@ -17,12 +17,30 @@
         "ext-mbstring": "*"
     },
     "suggest": {
-        "ext-iconv": "PDF-Ausgabe",
-        "ext-gd": "Logos und Bilder, PNG mit Transparenz, GIF im PDF",
-        "ext-zlib": "komprimierte, kleinere PDFs",
-        "ext-bcmath": "nur beim Einbetten eigener TTF-Schriften"
+        "ext-iconv": "PDF output",
+        "ext-gd": "Logos and images in the PDF, PNG with transparency, GIF",
+        "ext-zlib": "Compressed, smaller PDFs",
+        "ext-bcmath": "Only when embedding your own TTF fonts"
     },
     "extra": {
-        "display-name": "Vereinsplan"
+        "display-name": "Vereinsplan",
+        "suggest-i18n": {
+            "ext-iconv": {
+                "en": "PDF output",
+                "de": "PDF-Ausgabe"
+            },
+            "ext-gd": {
+                "en": "Logos and images in the PDF, PNG with transparency, GIF",
+                "de": "Logos und Bilder im PDF, PNG mit Transparenz, GIF"
+            },
+            "ext-zlib": {
+                "en": "Compressed, smaller PDFs",
+                "de": "Komprimierte, kleinere PDFs"
+            },
+            "ext-bcmath": {
+                "en": "Only when embedding your own TTF fonts",
+                "de": "Nur beim Einbetten eigener TTF-Schriften"
+            }
+        }
     }
 }
