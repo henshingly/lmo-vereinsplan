@@ -1,0 +1,28 @@
+{
+    "name": "henshingly/lmo-vereinsplan",
+    "type": "lmo-addon",
+    "description": "Club schedule for the LMO",
+    "homepage": "https://github.com/henshingly/lmo-vereinsplan",
+    "version": "1.4.0",
+    "license": "GPL-2.0-only",
+    "authors": [
+        {
+            "name": "Henshingly",
+            "homepage": "https://www.vest-sport.de",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.2.0",
+        "ext-mbstring": "*"
+    },
+    "suggest": {
+        "ext-iconv": "PDF-Ausgabe",
+        "ext-gd": "Logos und Bilder, PNG mit Transparenz, GIF im PDF",
+        "ext-zlib": "komprimierte, kleinere PDFs",
+        "ext-bcmath": "nur beim Einbetten eigener TTF-Schriften"
+    },
+    "extra": {
+        "display-name": "Vereinsplan"
+    }
+}
