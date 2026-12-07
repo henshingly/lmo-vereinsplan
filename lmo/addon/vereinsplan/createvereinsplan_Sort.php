@@ -338,7 +338,7 @@ for($i=1; $i<=$anzahl_ligen ; $i++) {
                  $Heimlogo = HTML_icon($HeimLang, 'teams', 'small', " alt=''" );
                  $Gastlogo = HTML_icon($GastLang, 'teams', 'small', " alt=''");
                  $Heimlogoalt = HTML_icon($HeimLang, 'teams', 'small', " alt='TeamIcon $Heim'");
-                 $Gastlogoalt = HTML_icon($GastLang, 'teams', 'small', " alt='TeamIcon $Heim'");
+                 $Gastlogoalt = HTML_icon($GastLang, 'teams', 'small', " alt='TeamIcon $Gast'");
                  $Heimlogobig = HTML_icon($HeimLang, 'teams', 'big', " alt=''");
                  $Gastlogobig = HTML_icon($GastLang, 'teams', 'big', " alt=''");
                  $Heimlogobigalt = HTML_icon($HeimLang, 'teams', 'big', " alt='TeamIcon $Heim'");
