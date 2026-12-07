@@ -335,14 +335,14 @@ for($i=1; $i<=$anzahl_ligen ; $i++) {
               $Heimlogobig = $Gastlogobig = "";
               $Heimlogobigalt = $Gastlogobigalt = "";
               if ($cfgteamlogo>0) {
-                 $Heimlogo = HTML_smallTeamIcon($file,$HeimLang," alt=''" );
-                 $Gastlogo = HTML_smallTeamIcon($file,$GastLang," alt=''");
-                 $Heimlogoalt = HTML_smallTeamIcon($file,$HeimLang," alt='TeamIcon $Heim'");
-                 $Gastlogoalt = HTML_smallTeamIcon($file,$GastLang," alt='TeamIcon $Heim'");
-                 $Heimlogobig = HTML_bigTeamIcon($file,$HeimLang," alt=''");
-                 $Gastlogobig = HTML_bigTeamIcon($file,$GastLang," alt=''");
-                 $Heimlogobigalt = HTML_bigTeamIcon($file,$HeimLang," alt='TeamIcon $Heim'");
-                 $Gastlogobigalt = HTML_bigTeamIcon($file,$GastLang," alt='TeamIcon $Gast'");
+                 $Heimlogo = HTML_icon($HeimLang, 'teams', 'small', " alt=''" );
+                 $Gastlogo = HTML_icon($GastLang, 'teams', 'small', " alt=''");
+                 $Heimlogoalt = HTML_icon($HeimLang, 'teams', 'small', " alt='TeamIcon $Heim'");
+                 $Gastlogoalt = HTML_icon($GastLang, 'teams', 'small', " alt='TeamIcon $Heim'");
+                 $Heimlogobig = HTML_icon($HeimLang, 'teams', 'big', " alt=''");
+                 $Gastlogobig = HTML_icon($GastLang, 'teams', 'big', " alt=''");
+                 $Heimlogobigalt = HTML_icon($HeimLang, 'teams', 'big', " alt='TeamIcon $Heim'");
+                 $Gastlogobigalt = HTML_icon($GastLang, 'teams', 'big', " alt='TeamIcon $Gast'");
                  if ($use_XHTML==0) {
                    $Heimlogo = str_replace('/>', '>', $Heimlogo);
                    $Gastlogo = str_replace('/>', '>', $Gastlogo);
