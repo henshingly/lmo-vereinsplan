@@ -17,8 +17,9 @@ Vereinsplan-Addon 1.4.0 für LMO 4.2.0
   + Fehlende bzw. beschädigte Bilddateien (Templates, Icons) korrigiert
 
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-Aktuellste Subversion unter:
-http://lmo.svn.sourceforge.net/viewvc/lmo/lmo-addons/vereinsplan/
+Aktuellste Version unter:
+https://github.com/henshingly/lmo-vereinsplan
+(Das frühere Subversion-Repository bei SourceForge existiert nicht mehr.)
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Änderungen in Version 1.3.0: (Nobs)
 + Allgemein

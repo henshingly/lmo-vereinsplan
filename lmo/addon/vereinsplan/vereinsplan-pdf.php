@@ -191,7 +191,7 @@ if ($filename <> '') {
 
       //PDF-Version
       $pdfversion_farbe = $text_black;
-      $pdfversion_text  = "Addon for Liga Manager Online 4 <c:alink:http://lmo.sourceforge.net/>http://lmo.sourceforge.net</c:alink>";
+      $pdfversion_text  = "Addon for Liga Manager Online 4 <c:alink:https://www.liga-manager-online.org/lmo/>https://www.liga-manager-online.org/lmo/</c:alink>";
 
       //PDF-Erstellung
       $pdfcreate_farbe = $text_black;
