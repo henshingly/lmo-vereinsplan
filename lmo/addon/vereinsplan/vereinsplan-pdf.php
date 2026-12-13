@@ -45,6 +45,14 @@
 
 
 require_once(dirname(__FILE__).'/../../init.php');
+// Die PDF-Klassenbibliothek gehört nicht zum LMO-Kern, sondern kommt mit dem PDF-Addon (lmo-pdf-addon).
+if (!is_file(PATH_TO_ADDONDIR.'/classlib/classes/pdf/Cezpdf.php')) {
+  http_response_code(500);
+  header('Content-Type: text/plain; charset=UTF-8');
+  echo "PDF-Export nicht möglich: Die PDF-Klassenbibliothek (addon/classlib/classes/pdf) fehlt. Bitte das PDF-Addon (lmo-pdf-addon) installieren.\n";
+  echo "PDF export not possible: the PDF class library (addon/classlib/classes/pdf) is missing. Please install the PDF add-on (lmo-pdf-addon).\n";
+  exit;
+}
 require_once(PATH_TO_ADDONDIR.'/classlib/classes/pdf/Cezpdf.php');
 
 $MyAddonName ='vereinsplan';

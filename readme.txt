@@ -31,9 +31,11 @@ Voraussetzungen
   enthalten. Die früher nötigen Änderungen an
   lmo-adminmain.php, lmo-adminedit.php und lmo-savefile.php
   entfallen.
-- Für die PDF-Ausgabe wird die in LMO 4.2.0 enthaltene
-  PDF-Klassenbibliothek (addon/classlib) verwendet.
-  Das PDF-Addon muss dafür nicht installiert sein.
+- Für die PDF-Ausgabe wird die PDF-Klassenbibliothek
+  (addon/classlib/classes/pdf, R&OS pdf-php) benötigt. Sie ist
+  im LMO 4.2.0 nicht enthalten, sondern wird durch das
+  PDF-Addon (lmo-pdf-addon) installiert. Ohne diese Bibliothek
+  ist die HTML-Ausgabe weiter möglich, das PDF jedoch nicht.
 
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Hinweis:
