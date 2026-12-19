@@ -66,11 +66,11 @@ require_once(PATH_TO_ADDONDIR . '/classlib/classes/pdf/Cezpdf.php');
 
 $MyAddonName = 'vereinsplan';
 
-$cfgoutput = isset($_REQUEST["cfg"])?$_REQUEST["cfg"]:'vereinsplan';
+$cfgoutput = $_REQUEST["cfg"] ?? 'vereinsplan';
 $filename = $cfgoutput . '.pdf.txt';
 $file = PATH_TO_LMO . "/output/" . $filename;
 
-$cfgplanart = isset($_REQUEST["planart"])?$_REQUEST["planart"]:'gesamt';
+$cfgplanart = $_REQUEST["planart"] ?? 'gesamt';
 switch ($cfgplanart) {
     case "heim":
         // Heimspielplan
@@ -91,10 +91,9 @@ switch ($cfgplanart) {
 }
 
 $error = false;
-if ($filename <> '') {
+if ($filename != '') {
     if (!file_exists($file)) {
         $message = $text[$MyAddonName][7011] . ': ' . $filename . ' ' . $text[$MyAddonName][7054];
-        // die("Konfigurationsdatei: $MyConfigFile nicht gefunden!");
         $error = true;
         $spielplanName = $message;
     } else {
@@ -107,60 +106,59 @@ if ($filename <> '') {
             $cfgdate = $spielplan['basics']['erstellt'];
             $version = $spielplan['basics']['version'];
             $cfgkopf = $spielplan['basics']['kopf'];
-            $cfgformat = isset($spielplan['basics']['pdfformat']) ? $spielplan['basics']['pdfformat'] : 0;
-            $cfgformat = isset($_REQUEST["format"]) ? $_REQUEST["format"] : $cfgformat;
+            $cfgformat = $spielplan['basics']['pdfformat'] ?? 0;
+            $cfgformat = $_REQUEST["format"] ?? $cfgformat;
             if ($cfgformat< 0 || $cfgformat > 1) {
                 $cfgformat = 0;
             }
-            $cfgseitejemonat = isset($spielplan['basics']['seitejemonat']) ? $spielplan['basics']['seitejemonat'] : 1;
-            $cfgseitejemonat = isset($_REQUEST["page"]) ? $_REQUEST["page"] : $cfgseitejemonat;
+            $cfgseitejemonat = $spielplan['basics']['seitejemonat'] ?? 1;
+            $cfgseitejemonat = $_REQUEST["page"] ?? $cfgseitejemonat;
             if ($cfgseitejemonat< 0 || $cfgseitejemonat > 1) {
                 $cfgseitejemonat = 0;
             }
-            //$cfgseitejemonat = 0; //noch intensiver austesten
-            $cfgnotiz = isset($spielplan['basics']['pdfshownotiz']) ? $spielplan['basics']['pdfshownotiz'] : 0;
-            $cfgliga = isset($spielplan['basics']['pdfshowliga'])  ? $spielplan['basics']['pdfshowliga']  : 1;
+            $cfgnotiz = $spielplan['basics']['pdfshownotiz'] ?? 0;
+            $cfgliga = $spielplan['basics']['pdfshowliga'] ?? 1;
             $kopfarray = explode(',',$cfgkopf);   //Nr. Tag Datum Zeit Heim * Gast Tore Klasse Notiz
             $cfglogo1 = $spielplan['basics']['pdflogo1'] . '.png';
             $cfglogo1show = $spielplan['basics']['pdflogo1show'];
-            $cfglogo1size = array($spielplan['basics']['pdflogo1w'],$spielplan['basics']['pdflogo1h']);
-            $cfglogo1posh = array($spielplan['basics']['pdflogo1xh'],$spielplan['basics']['pdflogo1yh']);
-            $cfglogo1posq = array($spielplan['basics']['pdflogo1xq'],$spielplan['basics']['pdflogo1yq']);
+            $cfglogo1size = [$spielplan['basics']['pdflogo1w'],$spielplan['basics']['pdflogo1h']];
+            $cfglogo1posh = [$spielplan['basics']['pdflogo1xh'],$spielplan['basics']['pdflogo1yh']];
+            $cfglogo1posq = [$spielplan['basics']['pdflogo1xq'],$spielplan['basics']['pdflogo1yq']];
 
             $cfglogo2 = $spielplan['basics']['pdflogo2'] . '.png';
             $cfglogo2show = $spielplan['basics']['pdflogo2show'];
-            $cfglogo2size = array($spielplan['basics']['pdflogo2w'],$spielplan['basics']['pdflogo2h']);
-            $cfglogo2posh = array($spielplan['basics']['pdflogo2xh'],$spielplan['basics']['pdflogo2yh']);
-            $cfglogo2posq = array($spielplan['basics']['pdflogo2xq'],$spielplan['basics']['pdflogo2yq']);
+            $cfglogo2size = [$spielplan['basics']['pdflogo2w'],$spielplan['basics']['pdflogo2h']];
+            $cfglogo2posh = [$spielplan['basics']['pdflogo2xh'],$spielplan['basics']['pdflogo2yh']];
+            $cfglogo2posq = [$spielplan['basics']['pdflogo2xq'],$spielplan['basics']['pdflogo2yq']];
 
             //**************************************************************************************
             // diverse Variable mit Werten für ausgesuchte Ausgabeobjekte
             //**************************************************************************************
             $pdf_blatt = 'a4';
             $pdf_format = $cfgformat;           // 0: Hochformat, 1: Querformat
-            $pdf_rand0 = array(50,70,50,50);   //oben, unten, links, rechts
-            $pdf_rand1 = array(80,70,40,40);
+            $pdf_rand0 = [50,70,50,50];   //oben, unten, links, rechts
+            $pdf_rand1 = [80,70,40,40];
             //****************************************
             //allgemeine Schrift- bzw. Linienfarbe
             // r, g, b : je zwischen 0 und 255
             // f(orce) : nur bei Linien
             //****************************************
-            $line_black = array(0,0,0,1);
-            $text_black = array(0,0,0);
-            $line_blue = array(0,0,255,1);
-            $text_blue = array(0,0,255);
-            $line_green = array(0,255,0,1);
-            $text_green = array(0,255,0);
-            $line_red = array(255,0,0,1);
-            $text_red = array(255,0,0);
+            $line_black = [0,0,0,1];
+            $text_black = [0,0,0];
+            $line_blue = [0,0,255,1];
+            $text_blue = [0,0,255];
+            $line_green = [0,255,0,1];
+            $text_green = [0,255,0];
+            $line_red = [255,0,0,1];
+            $text_red = [255,0,0];
 
             //****************************************
             //alternative Zeilen-Farben
             //0=nein, 1=ja, 2=beide
             $zfarbewechseln = 2;
             // r, g, b : je zwischen 0.0 (schwarz) und 1.0 (weiss)
-            $zfarbe1 = array(1.0,1.0,1.0);
-            $zfarbe2 = array(0.9,0.9,0.9);
+            $zfarbe1 = [1.0,1.0,1.0];
+            $zfarbe2 = [0.9,0.9,0.9];
 
             //****************************************
             //Bilder
@@ -168,30 +166,22 @@ if ($filename <> '') {
             //  size: Breite, Höhe, Qualität (max. 75)
             //****************************************
             //Bilder im PDF-Header
-            //$img_name1 = "tvh_logo.png";
-            //$img_size1 = array(30,22,75);
-            //$img_name2 = "tvh_logoname.png";
-            //$img_size2 = array(55,18,75);
             $img_name1 = $cfglogo1;
-            $img_size1 = array($cfglogo1size[0],$cfglogo1size[1],75);
+            $img_size1 = [$cfglogo1size[0],$cfglogo1size[1],75];
             $img_name2 = $cfglogo2;
-            $img_size2 = array($cfglogo2size[0],$cfglogo2size[1],75);
+            $img_size2 = [$cfglogo2size[0],$cfglogo2size[1],75];
             $img_name3 = "LMO401-logo-gross.png";
-            $img_size3 = array(60,20,75);
+            $img_size3 = [60,20,75];
             //Position Bilder
 
             if ($pdf_format==1) {
-                //$img_pos1  = array(50,530);
-                //$img_pos2  = array(100,531);
-                $img_pos1 = array($cfglogo1posq[0],$cfglogo1posq[1]);
-                $img_pos2 = array($cfglogo2posq[0],$cfglogo2posq[1]);
-                $img_pos3 = array(600,531);
+                $img_pos1 = [$cfglogo1posq[0],$cfglogo1posq[1]];
+                $img_pos2 = [$cfglogo2posq[0],$cfglogo2posq[1]];
+                $img_pos3 = [600,531];
             } else {
-                //$img_pos1  = array(50,795);
-                //$img_pos2  = array(100,796);
-                $img_pos1 = array($cfglogo1posh[0],$cfglogo1posh[1]);
-                $img_pos2 = array($cfglogo2posh[0],$cfglogo2posh[1]);
-                $img_pos3 = array(490,797);
+                $img_pos1 = [$cfglogo1posh[0],$cfglogo1posh[1]];
+                $img_pos2 = [$cfglogo2posh[0],$cfglogo2posh[1]];
+                $img_pos3 = [490,797];
             }
             //****************************************
             //Texte
@@ -203,7 +193,7 @@ if ($filename <> '') {
 
             //Homepage
             $hp_farbe = $text_blue;
-            $hp_text = isset($cfgarray['pdf']['homepage'])?$cfgarray['pdf']['homepage']:'';
+            $hp_text = $cfgarray['pdf']['homepage'] ?? '';
 
             //Aktualisierungsstand
             $akt_farbe = $text_blue;
@@ -219,17 +209,17 @@ if ($filename <> '') {
 
             //Position Text-Objekte
             if ($pdf_format==1) {
-                $hp_pos = array(50,560,8);
-                $akt_pos = array(600,560,6); // x, y, Schriftgrösse
-                $header1_pos = array(330,535,12);
-                $pdfversion_pos = array(50,34,6);
-                $pdfcreate_pos = array(600,34,6);
+                $hp_pos = [50,560,8];
+                $akt_pos = [600,560,6]; // x, y, Schriftgrösse
+                $header1_pos = [330,535,12];
+                $pdfversion_pos = [50,34,6];
+                $pdfcreate_pos = [600,34,6];
             } else {
-                $hp_pos = array(50,824,8);
-                $akt_pos = array(360,824,6); // x, y, Schriftgrösse
-                $header1_pos = array(200,800,12);
-                $pdfversion_pos = array(50,34,6);
-                $pdfcreate_pos = array(380,34,6);
+                $hp_pos = [50,824,8];
+                $akt_pos = [360,824,6]; // x, y, Schriftgrösse
+                $header1_pos = [200,800,12];
+                $pdfversion_pos = [50,34,6];
+                $pdfcreate_pos = [380,34,6];
             }
 
             //****************************************
@@ -245,27 +235,27 @@ if ($filename <> '') {
             //               (2,1) is 2 on, 1 off, 2 on, 1 off.. etc
             //     p: phase: 0->n used by dash
             //****************************************
-            $line_style_normal = array(1,'round','',array(1,0),0);
+            $line_style_normal = [1,'round','',[1,0],0];
 
             $firstline_farbe = $line_red;
             $secondline_farbe = $line_red;
-            $kopflinie1_style = array(1,'round','round',array(3,1),0);
+            $kopflinie1_style = [1,'round','round',[3,1],0];
             $kopflinie1_farbe = $line_black;
             $kopflinie2_farbe = $line_blue;
             $lastline_farbe = $line_black;
             //Position Linien
             if ($pdf_format==1) {
-                $firstline_pos = array(30,555,800,555);
-                $secondline_pos = array(30,528,800,528);
-                $kopflinie1_pos = array(370,500,470,500);
-                $kopflinie2_pos = array(30,484,800,484);
-                $lastline_pos = array(30,40,800,40);
+                $firstline_pos = [30,555,800,555];
+                $secondline_pos = [30,528,800,528];
+                $kopflinie1_pos = [370,500,470,500];
+                $kopflinie2_pos = [30,484,800,484];
+                $lastline_pos = [30,40,800,40];
             } else {
-                $firstline_pos = array(20,822,578,822);
-                $secondline_pos = array(20,794,578,794);
-                $kopflinie1_pos = array(250,776,350,776);
-                $kopflinie2_pos = array(20,760,578,760);
-                $lastline_pos = array(20,40,578,40);
+                $firstline_pos = [20,822,578,822];
+                $secondline_pos = [20,794,578,794];
+                $kopflinie1_pos = [250,776,350,776];
+                $kopflinie2_pos = [20,760,578,760];
+                $lastline_pos = [20,40,578,40];
             }
 
             //****************************************************************************************************
@@ -287,7 +277,6 @@ if ($filename <> '') {
             if (file_exists($img3)) {
                 $img3_ok = true;
             }
-            //echo  $img_pos1[0].' '.$img_pos1[1].' '.$img_size1[0].' '.$img_size1[1].' '.$img1;
 
             // jetzt wird gerechnet....
             $sp = 1; // Test Nur Spielplan anzeigen
@@ -302,20 +291,18 @@ if ($filename <> '') {
                 $pdf_format = 1;
             }
 
-            $pdf_formate = array('portrait','landscape');
+            $pdf_formate = ['portrait','landscape'];
             $pdf = new Cezpdf($paper = $pdf_blatt,$orientation = $pdf_formate[$pdf_format]);
-            //$pdf = new Cezpdf();
             if ($pdf_format==1) {
                 $pdf -> ezSetMargins($pdf_rand1[0],$pdf_rand1[1],$pdf_rand1[2],$pdf_rand1[3]);
             } else {
                 $pdf -> ezSetMargins($pdf_rand0[0],$pdf_rand0[1],$pdf_rand0[2],$pdf_rand0[3]);
             }
-            //$pdf->setPreferences('FitWindow',true);
             //Schriftart
             $pdf->selectFont(PATH_TO_ADDONDIR . '/classlib/classes/pdf/fonts/Helvetica.afm');
             $all = $pdf->openObject();
             $pdf->saveState();
-            $pdf->setLineStyle($line_style_normal[0],$line_style_normal[1],$line_style_normal[2],array($line_style_normal[3][0],$line_style_normal[3][1]),$line_style_normal[4]);
+            $pdf->setLineStyle($line_style_normal[0],$line_style_normal[1],$line_style_normal[2],[$line_style_normal[3][0],$line_style_normal[3][1]],$line_style_normal[4]);
 
             //HP-Info
             $pdf->setColor($hp_farbe[0],$hp_farbe[1],$hp_farbe[2]);
@@ -346,9 +333,9 @@ if ($filename <> '') {
             $pdf->addText($header1_pos[0],$header1_pos[1],$header1_pos[2],$header1_text);
             //Linien Tabellenkopf
             $pdf->setStrokeColor($kopflinie1_farbe[0],$kopflinie1_farbe[1],$kopflinie1_farbe[2],$kopflinie1_farbe[3]);
-            $pdf->setLineStyle($kopflinie1_style[0],$kopflinie1_style[1],$kopflinie1_style[2],array($kopflinie1_style[3][0],$kopflinie1_style[3][0]),$kopflinie1_style[4]);
+            $pdf->setLineStyle($kopflinie1_style[0],$kopflinie1_style[1],$kopflinie1_style[2],[$kopflinie1_style[3][0],$kopflinie1_style[3][0]],$kopflinie1_style[4]);
             $pdf->line($kopflinie1_pos[0],$kopflinie1_pos[1],$kopflinie1_pos[2],$kopflinie1_pos[3],$kopflinie1_pos[4]);
-            $pdf->setLineStyle($line_style_normal[0],$line_style_normal[1],$line_style_normal[2],array($line_style_normal[3][0],$line_style_normal[3][1]),$line_style_normal[4]);
+            $pdf->setLineStyle($line_style_normal[0],$line_style_normal[1],$line_style_normal[2],[$line_style_normal[3][0],$line_style_normal[3][1]],$line_style_normal[4]);
             $pdf->setStrokeColor($kopflinie2_farbe[0],$kopflinie2_farbe[1],$kopflinie2_farbe[2],$kopflinie2_farbe[3]);
             $pdf->line($kopflinie2_pos[0],$kopflinie2_pos[1],$kopflinie2_pos[2],$kopflinie2_pos[3]);
             //Linie unten
@@ -362,13 +349,13 @@ if ($filename <> '') {
             $pdf->addText($pdfcreate_pos[0],$pdfcreate_pos[1],$pdfcreate_pos[2],$pdfcreate_text);
 
             //Spalten ausrichten
-            $SpielOptionen = array(
-                $kopfarray[0] => array('justification' => 'center'),
-                $kopfarray[4] => array('justification' => 'center'),
-                $kopfarray[6] => array('justification' => 'center'),
-                $kopfarray[8] => array('justification' => 'center'),
-                $kopfarray[9] => array('justification' => 'center')
-            );
+            $SpielOptionen = [
+                $kopfarray[0] => ['justification' => 'center'],
+                $kopfarray[4] => ['justification' => 'center'],
+                $kopfarray[6] => ['justification' => 'center'],
+                $kopfarray[8] => ['justification' => 'center'],
+                $kopfarray[9] => ['justification' => 'center']
+            ];
 
             $pdf->restoreState();
             $pdf->closeObject();
@@ -381,7 +368,7 @@ if ($filename <> '') {
                 $ZeilenproSeite = 51;
             }
 
-            $SpielplanOptionen = array(
+            $SpielplanOptionen = [
                 'cols' => $SpielOptionen,
                 'titleFontSize' => 10,
                 'fontSize' => 8,
@@ -389,7 +376,7 @@ if ($filename <> '') {
                 'showLines' => 0,
                 'showHeadings' => 1,
                 'protectRows' => $ZeilenproSeite
-            );
+            ];
 
             // jetzt Daten v. Spielplan übernehmen
             $spnr = 0;$zeilengesamt = 0;$zeilenspiele = 0;$monatneu = "";$monatalt = "";$monatanzahl = 0;
@@ -425,14 +412,14 @@ if ($filename <> '') {
                             if ($monatanzahl>1 && $cfgseitejemonat==1) {
                                 $pdf->eznewpage();
                             }
-                            $pdfSpieltag = array();
+                            $pdfSpieltag = [];
                             $monatalt = $monatneu;
                             $zeilenspiele = 0;
                         }
                         if ($zeilenspiele>$ZeilenproSeite) {
                             $SpielplanOptionen['protectRows'] = $zeilenspiele;
                             $pdf->ezTable($pdfSpieltag,"",$monatalt,$SpielplanOptionen);
-                            $pdfSpieltag = array();
+                            $pdfSpieltag = [];
                             $zeilenspiele = 0;
                         }
                         ++$zeilengesamt;
@@ -453,7 +440,7 @@ if ($filename <> '') {
                         }
                         $datumout = $zeilenspiele==1 ? $datumtmp : $spielplan['spiel' . $z]['datum'];
                         $wotagout = $zeilenspiele==1 ? $wotagtmp : $spielplan['spiel' . $z]['wotag'];
-                        $pdfSpiel = array(
+                        $pdfSpiel = [
                             $kopfarray[0] => $spnr,
                             $kopfarray[10] => $wotagout,
                             $kopfarray[2] => $datumout,
@@ -462,7 +449,7 @@ if ($filename <> '') {
                             $kopfarray[5] => $kopfarray[5],
                             $kopfarray[6] => $gast,
                             $kopfarray[7] => $spielplan['spiel' . $z]['tore']
-                        );
+                        ];
                         if ($cfgliga==1) {
                             $pdfSpiel[$kopfarray[8]] = $spielplan['spiel' . $z]['liga'];
                         }

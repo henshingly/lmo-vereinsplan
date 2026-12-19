@@ -65,9 +65,8 @@ $MyPath = basename(dirname(__FILE__));
 if (isset($_REQUEST["cfg"])) {
     $cfg_name = $_REQUEST["cfg"];
 }
-isset($cfg_name) ? $MyConfigFileName = $cfg_name : $MyConfigFileName = $MyAddonName;
+$MyConfigFileName = $cfg_name ?? $MyAddonName;
 
-//die("R".$cfg_name);
 
 $MyOutputPath = $Path_To_OutputDir;
 $MyAddOnPath = PATH_TO_ADDONDIR . '/' . $MyAddonName;
@@ -116,7 +115,7 @@ fclose($vereinsplan_cache_counter_file);
 
 // falls Array nicht existiert, definieren
 if (!isset($cfgarray)) {
-    $cfgarray = array();
+    $cfgarray = [];
 }
 
 //Konfigurationdatei einlesen
@@ -124,13 +123,12 @@ $vpRC = 0;
 if (!file_exists($MyConfigFile)) {
     $vpRC = 1;
     echo getmessage($text['vereinsplan'][7000] . ': ' . $text['vereinsplan'][7011] . ' ' . $MyConfigFileName . ' ' . $text[$MyAddonName][7054],true);
-    // die("Konfigurationsdatei: $MyConfigFile nicht gefunden!");
 
 } else {
     // Ini-Datei in Array lesen
     $multi_cfgarray = parse_ini_file($MyConfigFile);
     if ($multi_cfgarray === false) {
-        $multi_cfgarray = array();
+        $multi_cfgarray = [];
     }
     // in Array lesen & mit Hauptscript zusammenlegen
     $multi_cfgarray += $main_cfgarray;
@@ -138,26 +136,26 @@ if (!file_exists($MyConfigFile)) {
     extract ($multi_cfgarray);
 
     $useBS = '';$targetBlank = ' target="_blank" ';
-    $use_XHTML = isset($multi_cfgarray['vereinsplan_xhtml'])?$multi_cfgarray['vereinsplan_xhtml']:0;
+    $use_XHTML = $multi_cfgarray['vereinsplan_xhtml'] ?? 0;
     if ($use_XHTML==1) {
         $useBS = '/';
         $targetBlank = " onclick=\"window.open(this.href,'_blank'); return false;\" ";
     }
 
-    $Slider = isset($multi_cfgarray['vereinsplan_slidemodus'])?$multi_cfgarray['vereinsplan_slidemodus']:1;
+    $Slider = $multi_cfgarray['vereinsplan_slidemodus'] ?? 1;
     // Falls cache_refresh noch nicht existiert, Defaultwert 0 setzen
-    $multi_cfgarray['vereinsplan_cache_refresh'] = isset($multi_cfgarray['vereinsplan_cache_refresh'])?$multi_cfgarray['vereinsplan_cache_refresh']:0;
+    $multi_cfgarray['vereinsplan_cache_refresh'] = $multi_cfgarray['vereinsplan_cache_refresh'] ?? 0;
 
     if ($vereinsplan_cache_counter == 0 || $vereinsplan_cache_counter > $multi_cfgarray['vereinsplan_cache_refresh']) {
         //not cached or cache limit reached->generate new view
         $i = 1;
         $output = "";
-        $fav_liga[] = array();
-        $fav_team[][] = array();
-        $tvh_Playlist[] = array();
-        $tvh_nummer[] = array();
-        $tvh_Erglist[] = array();
-        $tvh_ErgNr[] = array();
+        $fav_liga[] = [];
+        $fav_team[][] = [];
+        $tvh_Playlist[] = [];
+        $tvh_nummer[] = [];
+        $tvh_Erglist[] = [];
+        $tvh_ErgNr[] = [];
         while (isset($multi_cfgarray['liga' . $i])) {
             //Namen der gewüschten Liga einlesen
             $fav_liga[$i] = $multi_cfgarray['liga' . $i];
@@ -195,8 +193,8 @@ if (!file_exists($MyConfigFile)) {
                 $template_erg_file = $MyAddonName;
             }
         }
-        $css_file = $multi_cfgarray['vereinsplan_cssname'];
-        $css_slider_file = $multi_cfgarray['vereinsplan_cssname_slider'];
+        $css_file = $multi_cfgarray['vereinsplan_cssname'] ?? '';
+        $css_slider_file = $multi_cfgarray['vereinsplan_cssname_slider'] ?? '';
 
         if ($vpRC<1) {
             $template = new HTML_Template_IT($MyTemplatePath);        // Template Object: alle Vereinsspiele
@@ -317,7 +315,6 @@ if (!file_exists($MyConfigFile)) {
             fclose($vereinsplan_cache_counter_file);
 
             // reiner HTML-Code
-            //echo $vereinsplan_output;
         } else {
             echo getmessage($text['vereinsplan'][7000] . ': ' . $myErrMsg,true);
         }

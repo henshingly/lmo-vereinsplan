@@ -47,8 +47,8 @@ $MyAddonName = 'vereinsplan';
 $MyAddonVersion = '1.4.0';
 $jetzt = date("d.m.y H:i:s");
 $planupdate = ' ' . $text[$MyAddonName][7199] . ' ' . $jetzt;
-$MonatsNamen = Array($text[160],$text[161],$text[162],$text[163],$text[164],$text[165],$text[166],$text[167],$text[168],$text[169],$text[170],$text[171]);
-$TagesNamen = Array($text[153],$text[147],$text[148],$text[149],$text[150],$text[151],$text[152]);
+$MonatsNamen = [$text[160],$text[161],$text[162],$text[163],$text[164],$text[165],$text[166],$text[167],$text[168],$text[169],$text[170],$text[171]];
+$TagesNamen = [$text[153],$text[147],$text[148],$text[149],$text[150],$text[151],$text[152]];
 
 $Eventzeile = "";
 $kopfende = str_repeat(' ', 16) . '</table>' . "\n";
@@ -84,41 +84,41 @@ if (!function_exists('vereinsplanSymbol')) {
     }
 }
 $xx_tmpNr = 0; $xx_tmpNrErg = 0; $heim_len = 0; $gast_len = 0; $ShowNotizpdf = 0; $ShowLiganamepdf = 0;
-isset($multi_cfgarray['vereinsplan_datumshow'])      ? $cfgdatumshow = $multi_cfgarray['vereinsplan_datumshow']          : $cfgdatumshow = 0;
+$cfgdatumshow = $multi_cfgarray['vereinsplan_datumshow'] ?? 0;
 
 $cfghighlight = false;
 if (isset($multi_cfgarray['vereinsplan_team_highlight']) && $multi_cfgarray['vereinsplan_team_highlight']==1) {
     $cfghighlight = true;
 }
-isset($multi_cfgarray['vereinsplan_teamlogo'])       ? $cfgteamlogo = $multi_cfgarray['vereinsplan_teamlogo']          : $cfgteamlogo = 1;
-isset($multi_cfgarray['vereinsplan_teamname'])       ? $cfgteamname = $multi_cfgarray['vereinsplan_teamname']          : $cfgteamname = 0;
-isset($multi_cfgarray['vereinsplan_teamplan'])       ? $cfgteamplan = $multi_cfgarray['vereinsplan_teamplan']          : $cfgteamplan = 1;
-isset($multi_cfgarray['vereinsplan_teamhplink'])     ? $cfgteamhplink = $multi_cfgarray['vereinsplan_teamhplink']        : $cfgteamhplink = 1;
-isset($multi_cfgarray['vereinsplan_teamhpsymbol'])   ? $cfgteamhpsymbol = $multi_cfgarray['vereinsplan_teamhpsymbol']      : $cfgteamhpsymbol = 'url.svg';
-isset($multi_cfgarray['vereinsplan_teamplantarget']) ? $cfgteamplantarget = $multi_cfgarray['vereinsplan_teamplantarget'] : $cfgteamplantarget = 1;
-isset($multi_cfgarray['vereinsplan_teamhptarget'])   ? $cfgteamhptarget = $multi_cfgarray['vereinsplan_teamhptarget']   : $cfgteamhptarget = 1;
+$cfgteamlogo = $multi_cfgarray['vereinsplan_teamlogo'] ?? 1;
+$cfgteamname = $multi_cfgarray['vereinsplan_teamname'] ?? 0;
+$cfgteamplan = $multi_cfgarray['vereinsplan_teamplan'] ?? 1;
+$cfgteamhplink = $multi_cfgarray['vereinsplan_teamhplink'] ?? 1;
+$cfgteamhpsymbol = $multi_cfgarray['vereinsplan_teamhpsymbol'] ?? 'url.svg';
+$cfgteamplantarget = $multi_cfgarray['vereinsplan_teamplantarget'] ?? 1;
+$cfgteamhptarget = $multi_cfgarray['vereinsplan_teamhptarget'] ?? 1;
 
-isset($multi_cfgarray['vereinsplan_ligaicon'])     ? $cfgligaicon = $multi_cfgarray['vereinsplan_ligaicon']         : $cfgligaicon = 1;
-isset($multi_cfgarray['vereinsplan_ligasymbol'])   ? $cfgligasymbol = $multi_cfgarray['vereinsplan_ligasymbol']     : $cfgligasymbol = 'tabelle.svg';
-isset($multi_cfgarray['vereinsplan_ligakopftext']) ? $cfgligakopftext = $multi_cfgarray['vereinsplan_ligakopftext'] : $cfgligakopftext = $text[$MyAddonName][7088];
-isset($multi_cfgarray['vereinsplan_ligalink'])     ? $cfgligalink = $multi_cfgarray['vereinsplan_ligalink']         : $cfgligalink = 1;
-isset($multi_cfgarray['vereinsplan_ligatarget'])   ? $cfgligatarget = $multi_cfgarray['vereinsplan_ligatarget']     : $cfgligatarget = 1;
+$cfgligaicon = $multi_cfgarray['vereinsplan_ligaicon'] ?? 1;
+$cfgligasymbol = $multi_cfgarray['vereinsplan_ligasymbol'] ?? 'tabelle.svg';
+$cfgligakopftext = $multi_cfgarray['vereinsplan_ligakopftext'] ?? $text[$MyAddonName][7088];
+$cfgligalink = $multi_cfgarray['vereinsplan_ligalink'] ?? 1;
+$cfgligatarget = $multi_cfgarray['vereinsplan_ligatarget'] ?? 1;
 
-isset($multi_cfgarray['vereinsplan_notiz'])         ? $cfgnotiz = $multi_cfgarray['vereinsplan_notiz']                 : $cfgnotiz = 1;
-isset($multi_cfgarray['vereinsplan_notizsymbol'])   ? $cfgnotizsymbol = $multi_cfgarray['vereinsplan_notizsymbol']     : $cfgnotizsymbol = 'lmo-st2.svg';
-isset($multi_cfgarray['vereinsplan_notizkopftext']) ? $cfgnotizkopftext = $multi_cfgarray['vereinsplan_notizkopftext'] : $cfgnotizkopftext = $text[$MyAddonName][7047];
+$cfgnotiz = $multi_cfgarray['vereinsplan_notiz'] ?? 1;
+$cfgnotizsymbol = $multi_cfgarray['vereinsplan_notizsymbol'] ?? 'lmo-st2.svg';
+$cfgnotizkopftext = $multi_cfgarray['vereinsplan_notizkopftext'] ?? $text[$MyAddonName][7047];
 
-isset($multi_cfgarray['vereinsplan_bericht'])         ? $cfgbericht = $multi_cfgarray['vereinsplan_bericht']                 : $cfgbericht = 1;
-isset($multi_cfgarray['vereinsplan_berichtsymbol'])   ? $cfgberichtsymbol = $multi_cfgarray['vereinsplan_berichtsymbol']     : $cfgberichtsymbol = 'lmo-st1.svg';
+$cfgbericht = $multi_cfgarray['vereinsplan_bericht'] ?? 1;
+$cfgberichtsymbol = $multi_cfgarray['vereinsplan_berichtsymbol'] ?? 'lmo-st1.svg';
 $cfgteamhpsymbol = vereinsplanSymbol($cfgteamhpsymbol);$cfgligasymbol = vereinsplanSymbol($cfgligasymbol);$cfgnotizsymbol = vereinsplanSymbol($cfgnotizsymbol);$cfgberichtsymbol = vereinsplanSymbol($cfgberichtsymbol);
-isset($multi_cfgarray['vereinsplan_berichtkopftext']) ? $cfgberichtkopftext = $multi_cfgarray['vereinsplan_berichtkopftext'] : $cfgberichtkopftext = $text[$MyAddonName][7048];
-isset($multi_cfgarray['vereinsplan_berichttarget'])   ? $cfgberichttarget = $multi_cfgarray['vereinsplan_berichttarget']     : $cfgberichttarget = 1;
+$cfgberichtkopftext = $multi_cfgarray['vereinsplan_berichtkopftext'] ?? $text[$MyAddonName][7048];
+$cfgberichttarget = $multi_cfgarray['vereinsplan_berichttarget'] ?? 1;
 
-isset($multi_cfgarray['vereinsplan_usemootools']) ? $cfgUseMooTools = $multi_cfgarray['vereinsplan_usemootools'] : $cfgUseMooTools = 1;
+$cfgUseMooTools = $multi_cfgarray['vereinsplan_usemootools'] ?? 1;
 
-$cfgsliderstart = isset($multi_cfgarray['vereinsplan_sliderstart'])?$multi_cfgarray['vereinsplan_sliderstart']:2;
+$cfgsliderstart = $multi_cfgarray['vereinsplan_sliderstart'] ?? 2;
 
-$vp_dirliga = isset($multi_cfgarray['vereinsplan_ligapfad'])?$multi_cfgarray['vereinsplan_ligapfad']:'ligen';
+$vp_dirliga = $multi_cfgarray['vereinsplan_ligapfad'] ?? 'ligen';
 if (substr($vp_dirliga,-1)!=='/') {
     $vp_dirliga = $vp_dirliga . '/';
 }
@@ -131,8 +131,8 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
 
         //etwas unglücklich nochmals einzulesen, um den Abbruchstatus zu erhalten
         // aber was soll's ...
-        unset($absage);$absage = array();
-        $datei = fopen(PATH_TO_LMO . "/" . $vp_dirliga . $files . $fav_liga[$i],"rb");
+        unset($absage);$absage = [];
+        $datei = fopen(PATH_TO_LMO . "/" . $vp_dirliga . $fav_liga[$i],"rb");
         if ($datei) {
             $sekt = "";$propnr = 0; $rr = 0;
             while (!feof($datei)) {
@@ -149,8 +149,7 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                     if ((strpos($zeile,"=")!==false) && (substr($zeile,0,1)!=";") && ($sekt=="Round")) {  //Wert
                         $prop = explode("=",$zeile,2);
                         $prop_name = $prop[0];
-                        $prop_wert = isset($prop[1])?$prop[1]:'0';
-                        //echo substr($prop_name,0,-1).'<br>';
+                        $prop_wert = $prop[1] ?? '0';
                         if (substr($prop_name,0,-1)=="TA" && $prop_wert>0) {
                             ++$propnr;$absage[$propnr] = 0;
                         }
@@ -163,7 +162,6 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
             }
             fclose($datei);
         }
-        //print_r($absage);
         $rounds = $akt_liga->options->keyValues['Rounds'];
         $aktueller_spieltag = $akt_liga->options->keyValues['Actual'];
         $ende = $rounds;
@@ -173,7 +171,7 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
         $tmp_liganame = trim($akt_liga->name);$LigaTitel = $tmp_liganame;
         unset($tmparray);$tmparray = explode(' ', $tmp_liganame);
         unset($zeichen);unset($tmp_liganame);$tmp_liganame = "";
-        unset($game_used);$game_used = array();
+        unset($game_used);$game_used = [];
 
         //falls vorhanden: kurzer Vereinsname und Jahreszahl aus dem Liganame entfernen
         // TVH spezial :))
@@ -191,7 +189,7 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
         $bturnier = false;$bturnier = strpos($tmp_liganame,"Turnier");
         $bfinal = false;$bfinal = strpos($tmp_liganame,"Final");
 
-        $tmpligafile = $vp_dirliga . $files . $fav_liga[$i];
+        $tmpligafile = $vp_dirliga . $fav_liga[$i];
         if (strpos(strtolower($tmpligafile),"ligen/")===0) {
             $tmpligafile = substr($tmpligafile, 6);
         }
@@ -204,15 +202,9 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
             $templateA->setCurrentBlock("Inhalt");
             $templateH->setCurrentBlock("Inhalt");
             // alle Spiele des Spieltags
-            //print_r($akt_spieltag);
             foreach ($akt_spieltag->partien as $myPartie) {
                 ++$liga_game;
                 foreach ($fav_team[$i] as $akt_team) {
-                    /*
-          if (isset($multi_cfgarray['modus']) && $multi_cfgarray['modus'] == 1) {
-            $spieltag = $mySpieltag->nr;
-          }
-*/
                     $tmp_liganame = $Liganamepdf;
                     $mhp_hl_s = $mgp_hl_s = $mhp_hl_e = $mgp_hl_e = "";
                     $heimspiel = 0;$gastspiel = 0;
@@ -240,16 +232,13 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                             //Anfang Relevante Daten der Begegnung : Falls kein Datum bzw. Zeit vorhanden, dann Anwender ein bißchen stubsen  ...
                             // denn er sollte seine Spielpläne dann schon besser pflegen....
                             $tmp_datum = $myPartie->datumString(date("11.11.1111"),$multi_cfgarray['vereinsplan_datumsformat']);
-                            //$tmp_datum = $myPartie->datumString(date("d.m.y"),$multi_cfgarray['vereinsplan_datumsformat']);
                             $tmp_sort = substr($tmp_datum,6) . substr($tmp_datum,3,2) . substr($tmp_datum,0,2);
-                            //$tmp_zeit =  $myPartie->zeitString(date("H:i"),$multi_cfgarray['vereinsplan_uhrzeitformat']);
                             $tmp_zeit = $myPartie->zeitString(date("11:11"),$multi_cfgarray['vereinsplan_uhrzeitformat']);
                             $tmp_sort = $tmp_sort . substr($tmp_zeit,0,2) . substr($tmp_zeit,3);
 
                             $HeimTore = applyFactor($myPartie->hToreString($multi_cfgarray['vereinsplan_tordummy']),$goalfaktor);
                             $GastTore = applyFactor($myPartie->gToreString($multi_cfgarray['vereinsplan_tordummy']),$goalfaktor);
 
-                            //if ($xx_tmpNr==1) {print_r($myPartie);}
                             switch ($absage[$liga_game]) {
                                 case 1:
                                     $tmp_tore = $text[6577]; // Absg. - Absage;
@@ -307,7 +296,7 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                             $tmp_notiz = trim($myPartie->notiz);$Notizpdf = $tmp_notiz;
                             //Feststellen, ob in der eigenen Halle gespielt wird
                             // u.U. wichtig bei Turnierspiele, z.B. E-Jugend)
-                            $bhalledaheim = false; if ($tmp_notiz<>"" && trim($MyClubArena)<>"") {
+                            $bhalledaheim = false; if ($tmp_notiz!="" && trim($MyClubArena)!="") {
                                 $bhalledaheim = strpos($tmp_notiz,$MyClubArena);
                             }
 
@@ -411,10 +400,10 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                                 }
                                 $tmp_textH .= ' ' . $text[$MyAddonName][7107];
                                 $tmp_textG .= ' ' . $text[$MyAddonName][7107];
-                                if (trim($tmp_heimurl)<>"") {
+                                if (trim($tmp_heimurl)!="") {
                                     $tmp_heimurl = "<a " . $tmp_target . " href='" . $heimurl . "' title='" . $tmp_textH . "'><img src='" . URL_TO_IMGDIR . '/' . $cfgteamhpsymbol . "' alt='" . $tmp_textH . "' " . $useBS . "></a>";
                                 }
-                                if (trim($tmp_gasturl)<>"") {
+                                if (trim($tmp_gasturl)!="") {
                                     $tmp_gasturl = "<a " . $tmp_target . " href='" . $tmp_gasturl . "' title='" . $tmp_textG . "'><img src='" . URL_TO_IMGDIR . '/' . $cfgteamhpsymbol . "' alt='" . $tmp_textG . "' " . $useBS . "></a>";
                                 }
                             }
@@ -422,13 +411,13 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                             if ($cfgteamhplink == 0 && $cfgteamlogo==0 ) {
                                 $heimlogourl = "";$gastlogourl = "";
                             }
-                            if ($cfgteamhplink <> 0 && $cfgteamlogo==0 ) {
+                            if ($cfgteamhplink != 0 && $cfgteamlogo==0 ) {
                                 $heimlogourl = $tmp_heimurl;$gastlogourl = $tmp_gasturl;
                             }
-                            if ($cfgteamhplink == 0 && $cfgteamlogo<>0 ) {
+                            if ($cfgteamhplink == 0 && $cfgteamlogo!=0 ) {
                                 $heimlogourl = $tmp_heimlogo;$gastlogourl = $tmp_gastlogo;
                             }
-                            if ($cfgteamhplink <> 0 && $cfgteamlogo<>0 ) {
+                            if ($cfgteamhplink != 0 && $cfgteamlogo!=0 ) {
                                 $heimlogourl = "<a " . $tmp_target . " href='" . $heimurl . "' title='" . $tmp_textH . "'>" . $tmp_heimlogo . "</a>";
                                 $gastlogourl = "<a " . $tmp_target . " href='" . $gasturl . "' title='" . $tmp_textG . "'>" . $tmp_gastlogo . "</a>";
                                 if ($tmp_heimurl=="") {
@@ -507,7 +496,7 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                             $tmp_heim = $mhp_hl_s . $tmp_heim . $mhp_hl_e;
                             $tmp_gast = $mgp_hl_s . $tmp_gast . $mgp_hl_e;
 
-                            $tvh_Playlist[$xx_tmpNr] = array($tmp_datum, $tmp_zeit, $tmp_heim, $tmp_gast, $tmp_tore, $tmp_liganame, $heimspiel, $gastspiel, $tmp_notiz, $Heimpdf, $HeimHL, $Gastpdf, $GastHL, $Notizpdf, $ShowNotizpdf, $Liganamepdf, $ShowLiganamepdf, $tmp_bericht, $tmp_heimlogo, $tmp_gastlogo, $Heimlogo, $Gastlogo, $Heimlogobig, $Gastlogobig, $Heimlogobigalt, $Gastlogobigalt, $tmp_heimurl, $tmp_gasturl, $HeimLang, $GastLang, $HeimMittel, $GastMittel, $HeimKurz, $GastKurz, $spieltag, $HeimTore, $GastTore, $LigaDatum, $heimlogourl, $gastlogourl, $LigaTitel);
+                            $tvh_Playlist[$xx_tmpNr] = [$tmp_datum, $tmp_zeit, $tmp_heim, $tmp_gast, $tmp_tore, $tmp_liganame, $heimspiel, $gastspiel, $tmp_notiz, $Heimpdf, $HeimHL, $Gastpdf, $GastHL, $Notizpdf, $ShowNotizpdf, $Liganamepdf, $ShowLiganamepdf, $tmp_bericht, $tmp_heimlogo, $tmp_gastlogo, $Heimlogo, $Gastlogo, $Heimlogobig, $Gastlogobig, $Heimlogobigalt, $Gastlogobigalt, $tmp_heimurl, $tmp_gasturl, $HeimLang, $GastLang, $HeimMittel, $GastMittel, $HeimKurz, $GastKurz, $spieltag, $HeimTore, $GastTore, $LigaDatum, $heimlogourl, $gastlogourl, $LigaTitel];
                             $tvh_nummer[$xx_tmpNr] = $tmp_sort;
 
                             if ($aktueller_spieltag==$spieltag) {
@@ -515,7 +504,7 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                                     // aktuelle Ergebnisliste
                                     $templateErg->setCurrentBlock("Inhalt");
                                     $xx_tmpNrErg++;
-                                    $tvh_Erglist[$xx_tmpNrErg] = array($tmp_datum, $tmp_zeit, $Heim, $Gast, $tmp_tore, $tmp_liganame, $heimspiel, $gastspiel, $tmp_notiz, $tmp_bericht, $tmp_heimlogo, $tmp_gastlogo, $Heimlogo, $Gastlogo, $Heimlogobig, $Gastlogobig, $Heimlogobigalt, $Gastlogobigalt, $tmp_heimurl, $tmp_gasturl, $HeimLang, $GastLang, $HeimMittel, $GastMittel, $HeimKurz, $GastKurz, $spieltag, $HeimTore, $GastTore, $LigaDatum, $heimlogourl, $gastlogourl, $LigaTitel);
+                                    $tvh_Erglist[$xx_tmpNrErg] = [$tmp_datum, $tmp_zeit, $Heim, $Gast, $tmp_tore, $tmp_liganame, $heimspiel, $gastspiel, $tmp_notiz, $tmp_bericht, $tmp_heimlogo, $tmp_gastlogo, $Heimlogo, $Gastlogo, $Heimlogobig, $Gastlogobig, $Heimlogobigalt, $Gastlogobigalt, $tmp_heimurl, $tmp_gasturl, $HeimLang, $GastLang, $HeimMittel, $GastMittel, $HeimKurz, $GastKurz, $spieltag, $HeimTore, $GastTore, $LigaDatum, $heimlogourl, $gastlogourl, $LigaTitel];
                                     $tvh_ErgNr[$xx_tmpNrErg] = $tmp_sort;
                                     if ($heim_len < strlen($Heim)) {
                                         $heim_len = strlen($Heim);
@@ -678,16 +667,16 @@ if ($xx_tmpNr>=0) {
                 $template->setVariable("KHeimTore",$text[$MyAddonName][7087]);
                 $template->setVariable("KTrenn",$text[$MyAddonName][7085]);
                 $template->setVariable("KGastTore",$text[$MyAddonName][7087]);
-                if ($cfgteamhplink <> 0) {
+                if ($cfgteamhplink != 0) {
                     $template->setVariable("KHeimUrl",$text[$MyAddonName][7168]);
                 }
-                if ($cfgteamlogo   <> 0) {
+                if ($cfgteamlogo   != 0) {
                     $template->setVariable("KHeimLogo",$text[$MyAddonName][7169]);
                 }
-                if ($cfgteamhplink <> 0) {
+                if ($cfgteamhplink != 0) {
                     $template->setVariable("KGastUrl",$text[$MyAddonName][7168]);
                 }
-                if ($cfgteamlogo   <> 0) {
+                if ($cfgteamlogo   != 0) {
                     $template->setVariable("KGastLogo",$text[$MyAddonName][7169]);
                 }
                 $zout = $text[$MyAddonName][7086];
@@ -780,16 +769,16 @@ if ($xx_tmpNr>=0) {
                     $template->setVariable("KTrenn",$text[$MyAddonName][7085]);
                     $zout = $text[$MyAddonName][7086];
                     $template->setVariable("KGastTore",$text[$MyAddonName][7087]);
-                    if ($cfgteamhplink <> 0) {
+                    if ($cfgteamhplink != 0) {
                         $template->setVariable("KHeimUrl",$text[$MyAddonName][7168]);
                     }
-                    if ($cfgteamlogo   <> 0) {
+                    if ($cfgteamlogo   != 0) {
                         $template->setVariable("KHeimLogo",$text[$MyAddonName][7169]);
                     }
-                    if ($cfgteamhplink <> 0) {
+                    if ($cfgteamhplink != 0) {
                         $template->setVariable("KGastUrl",$text[$MyAddonName][7168]);
                     }
-                    if ($cfgteamlogo   <> 0) {
+                    if ($cfgteamlogo   != 0) {
                         $template->setVariable("KGastLogo",$text[$MyAddonName][7169]);
                     }
                     $template->setVariable("KGast",$zout);
@@ -910,11 +899,11 @@ if ($xx_tmpNr>=0) {
             $template->setVariable("Bericht",$Bericht);
             $template->parseCurrentBlock();
 
-            $pdfZeile[$SpNr] = array(
+            $pdfZeile[$SpNr] = [
                 "nr" => $SpNr, "heimspiel" => $heimspiel, "gastspiel" => $gastspiel, "monat" => $Monatpdf, "kw" => $KWpdf,
                 "wotag" => $WoTagpdf, "datum" => $Datumpdf, "zeit" => $Uhrzeit, "heim" => $Heimpdf, "gast" => $Gastpdf, "tore" => $Tore,
                 "liga" => $Liganamepdf, "notiz" => $Notizpdf, "heimhl" => $HeimHL, "gasthl" => $GastHL
-            );
+            ];
             //Das gleiche nochmals für Heim- bzw. Auswärtsplan erledigen
             if ($heimspiel==1) {
                 // Heimspielplan erstellen
@@ -949,16 +938,16 @@ if ($xx_tmpNr>=0) {
                     $templateH->setVariable("KHeim-v112",$zout);
                     $templateH->setVariable("KHeimTore",$text[$MyAddonName][7087]);
                     $templateH->setVariable("KTrenn",$text[$MyAddonName][7085]);
-                    if ($cfgteamhplink <> 0) {
+                    if ($cfgteamhplink != 0) {
                         $templateH->setVariable("KHeimUrl",$text[$MyAddonName][7168]);
                     }
-                    if ($cfgteamlogo   <> 0) {
+                    if ($cfgteamlogo   != 0) {
                         $templateH->setVariable("KHeimLogo",$text[$MyAddonName][7169]);
                     }
-                    if ($cfgteamhplink <> 0) {
+                    if ($cfgteamhplink != 0) {
                         $templateH->setVariable("KGastUrl",$text[$MyAddonName][7168]);
                     }
-                    if ($cfgteamlogo   <> 0) {
+                    if ($cfgteamlogo   != 0) {
                         $templateH->setVariable("KGastLogo",$text[$MyAddonName][7169]);
                     }
                     $zout = $text[$MyAddonName][7086];
@@ -1030,16 +1019,16 @@ if ($xx_tmpNr>=0) {
                         $templateH->setVariable("KHeim-v112",$zout);
                         $templateH->setVariable("KHeimTore",$text[$MyAddonName][7087]);
                         $templateH->setVariable("KTrenn",$text[$MyAddonName][7085]);
-                        if ($cfgteamhplink <> 0) {
+                        if ($cfgteamhplink != 0) {
                             $templateH->setVariable("KHeimUrl",$text[$MyAddonName][7168]);
                         }
-                        if ($cfgteamlogo   <> 0) {
+                        if ($cfgteamlogo   != 0) {
                             $templateH->setVariable("KHeimLogo",$text[$MyAddonName][7169]);
                         }
-                        if ($cfgteamhplink <> 0) {
+                        if ($cfgteamhplink != 0) {
                             $templateH->setVariable("KGastUrl",$text[$MyAddonName][7168]);
                         }
-                        if ($cfgteamlogo   <> 0) {
+                        if ($cfgteamlogo   != 0) {
                             $templateH->setVariable("KGastLogo",$text[$MyAddonName][7169]);
                         }
                         $templateH->setVariable("KGastTore",$text[$MyAddonName][7087]);
@@ -1195,16 +1184,16 @@ if ($xx_tmpNr>=0) {
                     $templateA->setVariable("KHeim-v112",$zout);
                     $templateA->setVariable("KHeimTore",$text[$MyAddonName][7087]);
                     $templateA->setVariable("KTrenn",$text[$MyAddonName][7085]);
-                    if ($cfgteamhplink <> 0) {
+                    if ($cfgteamhplink != 0) {
                         $templateA->setVariable("KHeimUrl",$text[$MyAddonName][7168]);
                     }
-                    if ($cfgteamlogo   <> 0) {
+                    if ($cfgteamlogo   != 0) {
                         $templateA->setVariable("KHeimLogo",$text[$MyAddonName][7169]);
                     }
-                    if ($cfgteamhplink <> 0) {
+                    if ($cfgteamhplink != 0) {
                         $templateA->setVariable("KGastUrl",$text[$MyAddonName][7168]);
                     }
-                    if ($cfgteamlogo   <> 0) {
+                    if ($cfgteamlogo   != 0) {
                         $templateA->setVariable("KGastLogo",$text[$MyAddonName][7169]);
                     }
                     $templateA->setVariable("KGastTore",$text[$MyAddonName][7087]);
@@ -1277,16 +1266,16 @@ if ($xx_tmpNr>=0) {
                         $templateA->setVariable("KHeimTore",$text[$MyAddonName][7087]);
                         $templateA->setVariable("KTrenn",$text[$MyAddonName][7085]);
                         $templateA->setVariable("KGastTore",$text[$MyAddonName][7087]);
-                        if ($cfgteamhplink <> 0) {
+                        if ($cfgteamhplink != 0) {
                             $templateA->setVariable("KHeimUrl",$text[$MyAddonName][7168]);
                         }
-                        if ($cfgteamlogo   <> 0) {
+                        if ($cfgteamlogo   != 0) {
                             $templateA->setVariable("KHeimLogo",$text[$MyAddonName][7169]);
                         }
-                        if ($cfgteamhplink <> 0) {
+                        if ($cfgteamhplink != 0) {
                             $templateA->setVariable("KGastUrl",$text[$MyAddonName][7168]);
                         }
-                        if ($cfgteamlogo   <> 0) {
+                        if ($cfgteamlogo   != 0) {
                             $templateA->setVariable("KGastLogo",$text[$MyAddonName][7169]);
                         }
                         $zout = $text[$MyAddonName][7086];
@@ -1576,7 +1565,6 @@ if ($xx_tmpNr>=0) {
     $templateA->parse("Liga");
     $templateA->setVariable("ZEITSTEMPEL",$planupdate);
     $templateA->parse("Liga");
-    //print_r($tvh_Playlist);
 }  // Ende Spiele gefunden
 
 //aktuelle Ergebnis-Liste erstellen
@@ -1709,7 +1697,6 @@ if (($pdf_needed2+$cfgpdf==2) && $SpNr>0) {
             $pdf_count++;
             fwrite($fp,'[spiel' . $pdf_count . ']' . chr(10));
             foreach ($pdfZeile[$pdf_count] as $key => $val) {
-                //echo "<br>Feld $key hat den Wert: $val";
                 if (!$ok = fwrite($fp,$key . '="' . $val . '"' . chr(10))) {
                     $error_dateiopen = true;
                 }

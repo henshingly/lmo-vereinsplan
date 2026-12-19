@@ -40,7 +40,7 @@ $cfgoutput = isset($_REQUEST["cfg"])?preg_replace('/[^\p{L}\p{N}_\-]/u','',(stri
 if ($cfgoutput === '') {
     $cfgoutput = 'vereinsplan';
 }
-$showplan = isset($_REQUEST["planart"])?$_REQUEST["planart"]:'gesamt';
+$showplan = $_REQUEST["planart"] ?? 'gesamt';
 
 switch ($showplan) {
     case "heim":

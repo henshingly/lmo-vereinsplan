@@ -17,6 +17,9 @@ Vereinsplan-Addon 1.4.0 für LMO 4.2.0
   + Fehlende bzw. beschädigte Bilddateien (Templates, Icons) korrigiert
   + Quelltext-Kommentare (Credits, Changelog, Versionen) aktualisiert, alle
     Kontrollstrukturen mit geschweiften Klammern geschrieben
+  + Code modernisiert (array() durch [] ersetzt, isset()-Abfragen durch ??),
+    auskommentierter alter Code entfernt, Checkbox "Plan beim Speichern erstellen"
+    wird nun korrekt gespeichert
 
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Aktuellste Version unter:

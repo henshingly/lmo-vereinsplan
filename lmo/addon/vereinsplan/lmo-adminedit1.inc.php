@@ -125,7 +125,6 @@ if($_SESSION['lmouserok']>0 ) {
     ?>
 
   <?php
-    //$GetMyCfg_array = parse_ini_file($MyCfgFile);
 
     if ($_SESSION['lmouserok']>1 && $vereinsplanhidesection==1)  {
         $vereinsplanhidesection = 0;
@@ -144,7 +143,7 @@ if($_SESSION['lmouserok']>0 ) {
             <td colspan="<?php echo $breite; ?>" align="center">
               <table class="lmoInner" cellspacing="0" cellpadding="0" border="0" width="100%">
                  <tr>
-                   <td class="nobr" align="right"<?php if ($cfgAktiv_exists==-1 && $cfgAktiv_name <>"") {
+                   <td class="nobr" align="right"<?php if ($cfgAktiv_exists==-1 && $cfgAktiv_name !="") {
             echo ' style="color:red"';
         }?>><?php echo $text[$MyAddonName][7011]; ?>&nbsp;</td>
                    <td class="nobr" align="left">

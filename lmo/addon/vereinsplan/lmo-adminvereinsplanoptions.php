@@ -72,11 +72,11 @@ $Url_To_OutputDir = URL_TO_LMO . '/output';
 
 if($_SESSION['lmouserok']==2) {
 
-    isset($_POST['vereinsplanform0']) ? $vereinsplan_form0 = true : $vereinsplan_form0 = false;  // formular 0 ausgefüllt?
-    isset($_POST['vereinsplanform01']) ? $vereinsplan_form01 = true : $vereinsplan_form01 = false;  // formular 01 ausgefüllt?
-    isset($_POST['vereinsplanform1']) ? $vereinsplan_form1 = true : $vereinsplan_form1 = false;  // formular 1 ausgefüllt?
-    isset($_POST['vereinsplanform2']) ? $vereinsplan_form2 = true : $vereinsplan_form2 = false;  // formular 2 ausgefüllt?
-    isset($_POST['vereinsplanform3']) ? $vereinsplan_form3 = true : $vereinsplan_form3 = false;  // formular 3 ausgefüllt?
+    $vereinsplan_form0 = isset($_POST['vereinsplanform0']);  // formular 0 ausgefüllt?
+    $vereinsplan_form01 = isset($_POST['vereinsplanform01']);  // formular 01 ausgefüllt?
+    $vereinsplan_form1 = isset($_POST['vereinsplanform1']);  // formular 1 ausgefüllt?
+    $vereinsplan_form2 = isset($_POST['vereinsplanform2']);  // formular 2 ausgefüllt?
+    $vereinsplan_form3 = isset($_POST['vereinsplanform3']);  // formular 3 ausgefüllt?
 
     $MyProgPathName = basename(dirname(__FILE__));
 
@@ -90,7 +90,7 @@ if($_SESSION['lmouserok']==2) {
     $ConfigLastFileName = $MyAddonName . '.lastcfg';
     $GeneralCfgFileName = $MyAddonName . '.generalcfg';
     /*  Default-Werte */
-    $DefaultCfg_array[] = array();
+    $DefaultCfg_array[] = [];
     $DefaultCfg_array['vereinsplan_vereinsnamelang'] = 'TV Herbolzheim';
     $DefaultCfg_array['vereinsplan_vereinsnamekurz'] = 'TVH';
     $DefaultCfg_array['vereinsplan_vereinshalle'] = 'Breisgau';
@@ -190,15 +190,15 @@ if($_SESSION['lmouserok']==2) {
         }
     }
 
-    isset($_POST['vereinsplandateiname']) ? $save_file_name = ($_POST['vereinsplandateiname'] ?? '') : $save_file_name = $MyCfgNameEdit;
-    isset($_POST['vereinsplancfg_auswahl']) ? $MyCfgNameEdit = ($_POST['vereinsplancfg_auswahl'] ?? '') : $MyCfgNameEdit = $DefaultCfgFileName;
-    isset($_POST['vereinsplancfg_exists']) ? $cfg_exists = ($_POST['vereinsplancfg_exists'] ?? '') : $cfg_exists = -1;
-    isset($_POST['vereinsplanligapfad']) ? $ligapfad = ($_POST['vereinsplanligapfad'] ?? '') : $ligapfad = $DefaultCfg_array['vereinsplan_ligapfad'];
-    isset($_POST['vereinsplancfgAktiv_auswahl']) ? $MyCfgFileNameAktiv = ($_POST['vereinsplancfgAktiv_auswahl'] ?? '') : $MyCfgFileNameAktiv = $DefaultCfgFileNameAktiv;
-    isset($_POST['vereinsplancfgAktiv_def']) ? $MyCfgFileNameDef = ($_POST['vereinsplancfgAktiv_def'] ?? '') : $MyCfgFileNameDef = $cfgAktiv_name;
-    isset($_POST['vereinsplancfgAktiv_exists']) ? $cfgAktiv_exists = ($_POST['vereinsplancfgAktiv_exists'] ?? '') : $cfgAktiv_exists = -1;
-    isset($_POST['vereinsplanhidesection']) ? $hidesection = ($_POST['vereinsplanhidesection'] ?? '') : $hidesection = $cfg_hidesection;
-    isset($_POST['vereinsplancreateonedit']) ? $createonedit = 1 : $createonedit = $cfg_createonedit;
+    $save_file_name = $_POST['vereinsplandateiname'] ?? $MyCfgNameEdit;
+    $MyCfgNameEdit = $_POST['vereinsplancfg_auswahl'] ?? $DefaultCfgFileName;
+    $cfg_exists = $_POST['vereinsplancfg_exists'] ?? -1;
+    $ligapfad = $_POST['vereinsplanligapfad'] ?? $DefaultCfg_array['vereinsplan_ligapfad'];
+    $MyCfgFileNameAktiv = $_POST['vereinsplancfgAktiv_auswahl'] ?? $DefaultCfgFileNameAktiv;
+    $MyCfgFileNameDef = $_POST['vereinsplancfgAktiv_def'] ?? $cfgAktiv_name;
+    $cfgAktiv_exists = $_POST['vereinsplancfgAktiv_exists'] ?? -1;
+    $hidesection = $_POST['vereinsplanhidesection'] ?? $cfg_hidesection;
+    $createonedit = isset($_POST['vereinsplancreateonedit']) ? 1 : $cfg_createonedit;
 
     //Vereinsplan-cfg-Datei
     $MyCfgFileExt = $MyCfgNameEdit . '.cfg';
@@ -208,7 +208,7 @@ if($_SESSION['lmouserok']==2) {
     if (is_dir($ThisConfigDir)) {
         //alle cfg-Dateien einlesen
         $cfg_verz = substr($ThisConfigDir,-1)=='/'?opendir(substr($ThisConfigDir . '/',0,-1)):opendir($ThisConfigDir . '/');
-        $cfg_counter = 0;//$cfg_exists = -1;
+        $cfg_counter = 0;
         $cfg_exists = -1;$cfg_default_exists = -1;
         while($t_files = readdir($cfg_verz)) {
             if (strtolower(substr($t_files,-4))==".cfg") {
@@ -255,7 +255,6 @@ if($_SESSION['lmouserok']==2) {
     //****************************************************************************
     if (!file_exists($MyCfgFile)) {
         $cfgfile_msg = $text[$MyAddonName][7011] . ' ' . $MyCfgFileExt . ' ' . $text[$MyAddonName][7021];
-        // die("Konfigurationsdatei: $MyCfgFile nicht gefunden!");
         $MyCfg_array = array_merge($DefaultCfg_array);
 
     } else {
@@ -264,14 +263,14 @@ if($_SESSION['lmouserok']==2) {
         $MyCfg_array = parse_ini_file($MyCfgFile);
         $i = 1;
         $output = "";
-        $fav_liga[] = array();
-        $fav_liga_ok[] = array();
-        $fav_team[][] = array();
-        $fav_team_ok[][] = array();
-        $tvh_Playlist[] = array();
-        $tvh_nummer[] = array();
-        $tvh_Erglist[] = array();
-        $tvh_ErgNr[] = array();
+        $fav_liga[] = [];
+        $fav_liga_ok[] = [];
+        $fav_team[][] = [];
+        $fav_team_ok[][] = [];
+        $tvh_Playlist[] = [];
+        $tvh_nummer[] = [];
+        $tvh_Erglist[] = [];
+        $tvh_ErgNr[] = [];
         while (isset($MyCfg_array['liga' . $i])) {
             //Namen der gewüschte Liga einlesen
             $fav_liga[$i] = $MyCfg_array['liga' . $i];
@@ -369,7 +368,7 @@ if($_SESSION['lmouserok']==2) {
     }
     $liga_counter = 0;
     $unbenannte_liga_counter = 0;
-    $ligadatei = array();
+    $ligadatei = [];
 
     $vp_dirliga = $ligapfad;
     if (substr($ligapfad,-1)!=='/') {
@@ -404,7 +403,7 @@ if($_SESSION['lmouserok']==2) {
                         } elseif((strpos($zeile,"=")!==false) && (substr($zeile,0,1)!=";") && ($sekt=="Options")) {  //Wert
                             $option = explode("=",$zeile,2);
                             $option_name = $option[0];
-                            $option_wert = isset($option[1])?$option[1]:'';
+                            $option_wert = $option[1] ?? '';
 
                             if($option_name=="favTeam") {
                                 $ligadatei[$liga_counter]['favorit'] = $option_wert;
@@ -442,15 +441,15 @@ if($_SESSION['lmouserok']==2) {
         }
         closedir($verz);
 
-        $_SESSION['liga_sort'] = isset($_REQUEST['liga_sort'])?($_REQUEST['liga_sort'] ?? ''):$liga_sort;
-        $_SESSION['liga_sort_direction'] = isset($_REQUEST['liga_sort_direction'])?($_REQUEST['liga_sort_direction'] ?? ''):$liga_sort_direction;
-        $subdir = str_replace(array('../','./'),array('',''),$subdir);
+        $_SESSION['liga_sort'] = $_REQUEST['liga_sort'] ?? $liga_sort;
+        $_SESSION['liga_sort_direction'] = $_REQUEST['liga_sort_direction'] ?? $liga_sort_direction;
+        $subdir = str_replace(['../','./'],['',''],$subdir);
         usort($ligadatei,'cmp');
         if (isset($_SESSION['liga_sort_direction']) && $_SESSION['liga_sort_direction']=='desc') {
             $ligadatei = array_reverse($ligadatei);
         }
 
-        $ligadatei_ok = array();
+        $ligadatei_ok = [];
         $ligadatei_ok[0] = 0;
         $z = 1;
         foreach($ligadatei as $liga) {
@@ -480,7 +479,7 @@ if($_SESSION['lmouserok']==2) {
 
     if (isset($_POST['vereinsplanE10'])) {
         $istfehler = 0;
-        isset($vereinsplancreateonedit) ? $creatonedit = 1 : $createonedit = 0;
+        $createonedit = isset($_POST['vereinsplancreateonedit']) ? 1 : 0;
         if (!WriteIniValue($ThisConfigDir . '/' . $GeneralCfgFileName, 'general','vereinsplan_activecfg', $MyCfgFileNameAktiv)) {
             $istfehler = 1;
         }
@@ -504,72 +503,72 @@ if($_SESSION['lmouserok']==2) {
     }
 
     if ($vereinsplan_form1) {
-        isset($_POST['vereinsplanvereinsnamelang'])    ? $config_array[3] = 'vereinsplan_vereinsnamelang=' . ($_POST['vereinsplanvereinsnamelang'] ?? '')        : $config_array[3] = 'vereinsplan_vereinsnamelang=' . $MyCfg_array['vereinsplan_vereinsnamelang'];
-        isset($_POST['vereinsplanvereinsnamekurz'])    ? $config_array[4] = 'vereinsplan_vereinsnamekurz=' . ($_POST['vereinsplanvereinsnamekurz'] ?? '')        : $config_array[4] = 'vereinsplan_vereinsnamekurz=' . $MyCfg_array['vereinsplan_vereinsnamekurz'];
-        isset($_POST['vereinsplanvereinshalle'])       ? $config_array[5] = 'vereinsplan_vereinshalle=' . ($_POST['vereinsplanvereinshalle'] ?? '')              : $config_array[5] = 'vereinsplan_vereinshalle=' . $MyCfg_array['vereinsplan_vereinshalle'];
-        isset($_POST['vereinsplantemplate'])           ? $config_array[8] = 'vereinsplan_template=' . ($_POST['vereinsplantemplate'] ?? '')                      : $config_array[8] = 'vereinsplan_template=' . $MyCfg_array['vereinsplan_template'];
-        isset($_POST['vereinsplantemplate_erg'])       ? $config_array[9] = 'vereinsplan_template_erg=' . ($_POST['vereinsplantemplate_erg'] ?? '')              : $config_array[9] = 'vereinsplan_template_erg=' . $MyCfg_array['vereinsplan_template_erg'];
-        isset($_POST['vereinsplandatumsformat'])       ? $config_array[10] = 'vereinsplan_datumsformat=' . ($_POST['vereinsplandatumsformat'] ?? '')              : $config_array[10] = 'vereinsplan_datumsformat=' . $MyCfg_array['vereinsplan_datumsformat'];
-        isset($_POST['vereinsplanuhrzeitformat'])      ? $config_array[11] = 'vereinsplan_uhrzeitformat=' . ($_POST['vereinsplanuhrzeitformat'] ?? '')            : $config_array[11] = 'vereinsplan_uhrzeitformat=' . $MyCfg_array['vereinsplan_uhrzeitformat'];
-        isset($_POST['vereinsplantordummy'])           ? $config_array[12] = 'vereinsplan_tordummy=' . ($_POST['vereinsplantordummy'] ?? '')                      : $config_array[12] = 'vereinsplan_tordummy=' . $MyCfg_array['vereinsplan_tordummy'];
-        isset($_POST['vereinsplancache_refresh'])      ? $config_array[13] = 'vereinsplan_cache_refresh=' . ($_POST['vereinsplancache_refresh'] ?? '')            : $config_array[13] = 'vereinsplan_cache_refresh=' . $MyCfg_array['vereinsplan_cache_refresh'];
+        $config_array[3] = isset($_POST['vereinsplanvereinsnamelang']) ? 'vereinsplan_vereinsnamelang=' . $_POST['vereinsplanvereinsnamelang'] : 'vereinsplan_vereinsnamelang=' . $MyCfg_array['vereinsplan_vereinsnamelang'];
+        $config_array[4] = isset($_POST['vereinsplanvereinsnamekurz']) ? 'vereinsplan_vereinsnamekurz=' . $_POST['vereinsplanvereinsnamekurz'] : 'vereinsplan_vereinsnamekurz=' . $MyCfg_array['vereinsplan_vereinsnamekurz'];
+        $config_array[5] = isset($_POST['vereinsplanvereinshalle']) ? 'vereinsplan_vereinshalle=' . $_POST['vereinsplanvereinshalle'] : 'vereinsplan_vereinshalle=' . $MyCfg_array['vereinsplan_vereinshalle'];
+        $config_array[8] = isset($_POST['vereinsplantemplate']) ? 'vereinsplan_template=' . $_POST['vereinsplantemplate'] : 'vereinsplan_template=' . $MyCfg_array['vereinsplan_template'];
+        $config_array[9] = isset($_POST['vereinsplantemplate_erg']) ? 'vereinsplan_template_erg=' . $_POST['vereinsplantemplate_erg'] : 'vereinsplan_template_erg=' . $MyCfg_array['vereinsplan_template_erg'];
+        $config_array[10] = isset($_POST['vereinsplandatumsformat']) ? 'vereinsplan_datumsformat=' . $_POST['vereinsplandatumsformat'] : 'vereinsplan_datumsformat=' . $MyCfg_array['vereinsplan_datumsformat'];
+        $config_array[11] = isset($_POST['vereinsplanuhrzeitformat']) ? 'vereinsplan_uhrzeitformat=' . $_POST['vereinsplanuhrzeitformat'] : 'vereinsplan_uhrzeitformat=' . $MyCfg_array['vereinsplan_uhrzeitformat'];
+        $config_array[12] = isset($_POST['vereinsplantordummy']) ? 'vereinsplan_tordummy=' . $_POST['vereinsplantordummy'] : 'vereinsplan_tordummy=' . $MyCfg_array['vereinsplan_tordummy'];
+        $config_array[13] = isset($_POST['vereinsplancache_refresh']) ? 'vereinsplan_cache_refresh=' . $_POST['vereinsplancache_refresh'] : 'vereinsplan_cache_refresh=' . $MyCfg_array['vereinsplan_cache_refresh'];
         ($_POST['vereinsplancfg_ueberschreiben'] ?? '')==1     ? $config_array[14] = 'vereinsplan_cfg_ueberschreiben=1'                                         : $config_array[14] = 'vereinsplan_cfg_ueberschreiben=0';
-        isset($_POST['vereinsplanteam_highlight'])     ? $config_array[15] = 'vereinsplan_team_highlight=1'                                             : $config_array[15] = 'vereinsplan_team_highlight=0';
-        isset($_POST['vereinsplanplan_erstellen'])     ? $config_array[16] = 'vereinsplan_plan_erstellen=1'                                             : $config_array[16] = 'vereinsplan_plan_erstellen=0';
-        isset($_POST['vereinsplanslidemodus'])         ? $config_array[17] = 'vereinsplan_slidemodus=1'                                                 : $config_array[17] = 'vereinsplan_slidemodus=0';
-        isset($_POST['vereinsplanplanoutputname'])     ? $config_array[18] = 'vereinsplan_planoutputname=' . ($_POST['vereinsplanplanoutputname'] ?? '')          : $config_array[18] = 'vereinsplan_planoutputname=' . $MyCfg_array['vereinsplan_planoutputname'];
-        isset($_POST['vereinsplannotiz'])              ? $config_array[19] = 'vereinsplan_notiz=' . ($_POST['vereinsplannotiz'] ?? '')                            : $config_array[19] = 'vereinsplan_notiz=1';
-        isset($_POST['vereinsplanpdf'])                ? $config_array[20] = 'vereinsplan_pdf=1'                                                        : $config_array[20] = 'vereinsplan_pdf=0';
-        isset($_POST['vereinsplanligapfad'])           ? $config_array[21] = 'vereinsplan_ligapfad=' . ($_POST['vereinsplanligapfad'] ?? '')                      : $config_array[21] = 'vereinsplan_ligapfad=' . $MyCfg_array['vereinsplan_ligapfad'];
-        isset($_POST['vereinsplanligaicon'])           ? $config_array[22] = 'vereinsplan_ligaicon=' . ($_POST['vereinsplanligaicon'] ?? '')                      : $config_array[22] = 'vereinsplan_ligaicon=1';
-        isset($_POST['vereinsplanpdfliga'])            ? $config_array[23] = 'vereinsplan_pdfliga=1'                                                    : $config_array[23] = 'vereinsplan_pdfliga=0';
-        isset($_POST['vereinsplanpdfnotiz'])           ? $config_array[24] = 'vereinsplan_pdfnotiz=1'                                                   : $config_array[24] = 'vereinsplan_pdfnotiz=0';
-        isset($_POST['vereinsplanpdfformat'])          ? $config_array[25] = 'vereinsplan_pdfformat=1'                                                  : $config_array[25] = 'vereinsplan_pdfformat=0';
-        isset($_POST['vereinsplanpdfseitejemonat'])    ? $config_array[26] = 'vereinsplan_pdfseitejemonat=1'                                            : $config_array[26] = 'vereinsplan_pdfseitejemonat=0';
-        isset($_POST['vereinsplanpdfshowlogo1'])       ? $config_array[27] = 'vereinsplan_pdfshowlogo1=1'                                               : $config_array[27] = 'vereinsplan_pdfshowlogo1=0';
-        isset($_POST['vereinsplanpdflogo1'])           ? $config_array[28] = 'vereinsplan_pdflogo1=' . ($_POST['vereinsplanpdflogo1'] ?? '')                      : $config_array[28] = 'vereinsplan_pdflogo1=' . $MyCfg_array['vereinsplan_pdflogo1'];
-        isset($_POST['vereinsplanpdflogo1w'])          ? $config_array[29] = 'vereinsplan_pdflogo1w=' . ($_POST['vereinsplanpdflogo1w'] ?? '')                    : $config_array[29] = 'vereinsplan_pdflogo1w=' . $MyCfg_array['vereinsplan_pdflogo1w'];
-        isset($_POST['vereinsplanpdflogo1h'])          ? $config_array[30] = 'vereinsplan_pdflogo1h=' . ($_POST['vereinsplanpdflogo1h'] ?? '')                    : $config_array[30] = 'vereinsplan_pdflogo1h=' . $MyCfg_array['vereinsplan_pdflogo1h'];
-        isset($_POST['vereinsplanpdflogo1x'])          ? $config_array[31] = 'vereinsplan_pdflogo1x=' . ($_POST['vereinsplanpdflogo1x'] ?? '')                    : $config_array[31] = 'vereinsplan_pdflogo1x=' . $MyCfg_array['vereinsplan_pdflogo1x'];
-        isset($_POST['vereinsplanpdflogo1y'])          ? $config_array[32] = 'vereinsplan_pdflogo1y=' . ($_POST['vereinsplanpdflogo1y'] ?? '')                    : $config_array[32] = 'vereinsplan_pdflogo1y=' . $MyCfg_array['vereinsplan_pdflogo1y'];
-        isset($_POST['vereinsplanpdflogo1xh'])         ? $config_array[33] = 'vereinsplan_pdflogo1xh=' . ($_POST['vereinsplanpdflogo1xh'] ?? '')                  : $config_array[33] = 'vereinsplan_pdflogo1xh=' . $MyCfg_array['vereinsplan_pdflogo1xh'];
-        isset($_POST['vereinsplanpdflogo1yh'])         ? $config_array[34] = 'vereinsplan_pdflogo1yh=' . ($_POST['vereinsplanpdflogo1yh'] ?? '')                  : $config_array[34] = 'vereinsplan_pdflogo1yh=' . $MyCfg_array['vereinsplan_pdflogo1yh'];
-        isset($_POST['vereinsplanpdflogo1xq'])         ? $config_array[35] = 'vereinsplan_pdflogo1xq=' . ($_POST['vereinsplanpdflogo1xq'] ?? '')                  : $config_array[35] = 'vereinsplan_pdflogo1xq=' . $MyCfg_array['vereinsplan_pdflogo1xq'];
-        isset($_POST['vereinsplanpdflogo1yq'])         ? $config_array[36] = 'vereinsplan_pdflogo1yq=' . ($_POST['vereinsplanpdflogo1yq'] ?? '')                  : $config_array[36] = 'vereinsplan_pdflogo1yq=' . $MyCfg_array['vereinsplan_pdflogo1yq'];
-        isset($_POST['vereinsplanpdfshowlogo2'])       ? $config_array[37] = 'vereinsplan_pdfshowlogo2=1'                                               : $config_array[37] = 'vereinsplan_pdfshowlogo2=0';
-        isset($_POST['vereinsplanpdflogo2'])           ? $config_array[38] = 'vereinsplan_pdflogo2=' . ($_POST['vereinsplanpdflogo2'] ?? '')                      : $config_array[38] = 'vereinsplan_pdflogo2=' . $MyCfg_array['vereinsplan_pdflogo2'];
-        isset($_POST['vereinsplanpdflogo2w'])          ? $config_array[39] = 'vereinsplan_pdflogo2w=' . ($_POST['vereinsplanpdflogo2w'] ?? '')                    : $config_array[39] = 'vereinsplan_pdflogo2w=' . $MyCfg_array['vereinsplan_pdflogo2w'];
-        isset($_POST['vereinsplanpdflogo2h'])          ? $config_array[40] = 'vereinsplan_pdflogo2h=' . ($_POST['vereinsplanpdflogo2h'] ?? '')                    : $config_array[40] = 'vereinsplan_pdflogo2h=' . $MyCfg_array['vereinsplan_pdflogo2h'];
-        isset($_POST['vereinsplanpdflogo2x'])          ? $config_array[41] = 'vereinsplan_pdflogo2x=' . ($_POST['vereinsplanpdflogo2x'] ?? '')                    : $config_array[41] = 'vereinsplan_pdflogo2x=' . $MyCfg_array['vereinsplan_pdflogo2x'];
-        isset($_POST['vereinsplanpdflogo2y'])          ? $config_array[42] = 'vereinsplan_pdflogo2y=' . ($_POST['vereinsplanpdflogo2y'] ?? '')                    : $config_array[42] = 'vereinsplan_pdflogo2y=' . $MyCfg_array['vereinsplan_pdflogo2y'];
-        isset($_POST['vereinsplanpdflogo2xh'])         ? $config_array[43] = 'vereinsplan_pdflogo2xh=' . ($_POST['vereinsplanpdflogo2xh'] ?? '')                  : $config_array[43] = 'vereinsplan_pdflogo2xh=' . $MyCfg_array['vereinsplan_pdflogo2xh'];
-        isset($_POST['vereinsplanpdflogo2yh'])         ? $config_array[44] = 'vereinsplan_pdflogo2yh=' . ($_POST['vereinsplanpdflogo2yh'] ?? '')                  : $config_array[44] = 'vereinsplan_pdflogo2yh=' . $MyCfg_array['vereinsplan_pdflogo2yh'];
-        isset($_POST['vereinsplanpdflogo2xq'])         ? $config_array[45] = 'vereinsplan_pdflogo2xq=' . ($_POST['vereinsplanpdflogo2xq'] ?? '')                  : $config_array[45] = 'vereinsplan_pdflogo2xq=' . $MyCfg_array['vereinsplan_pdflogo2xq'];
-        isset($_POST['vereinsplanpdflogo2yq'])         ? $config_array[46] = 'vereinsplan_pdflogo2yq=' . ($_POST['vereinsplanpdflogo2yq'] ?? '')                  : $config_array[46] = 'vereinsplan_pdflogo2yq=' . $MyCfg_array['vereinsplan_pdflogo2yq'];
-        isset($_POST['vereinsplansliderstart'])        ? $config_array[47] = 'vereinsplan_sliderstart=' . ($_POST['vereinsplansliderstart'] ?? '')                : $config_array[47] = 'vereinsplan_sliderstart=' . $MyCfg_array['vereinsplan_sliderstart'];
-        isset($_POST['vereinsplannotizsymbol'])        ? $config_array[48] = 'vereinsplan_notizsymbol=' . ($_POST['vereinsplannotizsymbol'] ?? '')                : $config_array[48] = 'vereinsplan_notiz=lmo-st2.gif';
-        isset($_POST['vereinsplannotizkopftext'])      ? $config_array[49] = 'vereinsplan_notizkopftext=' . ($_POST['vereinsplannotizkopftext'] ?? '')            : $config_array[49] = 'vereinsplan_notizkopftext=Notiz';
-        isset($_POST['vereinsplanbericht'])            ? $config_array[50] = 'vereinsplan_bericht=' . ($_POST['vereinsplanbericht'] ?? '')                        : $config_array[50] = 'vereinsplan_bericht=1';
-        isset($_POST['vereinsplanberichtsymbol'])      ? $config_array[51] = 'vereinsplan_berichtsymbol=' . ($_POST['vereinsplanberichtsymbol'] ?? '')            : $config_array[51] = 'vereinsplan_berichtsymbol=lmo-st1.gif';
-        isset($_POST['vereinsplanberichtkopftext'])    ? $config_array[52] = 'vereinsplan_berichtkopftext=' . ($_POST['vereinsplanberichtkopftext'] ?? '')        : $config_array[52] = 'vereinsplan_berichtkopftext=Bericht';
-        isset($_POST['vereinsplanligasymbol'])         ? $config_array[53] = 'vereinsplan_ligasymbol=' . ($_POST['vereinsplanligasymbol'] ?? '')                  : $config_array[53] = 'vereinsplan_ligasymbol=tabelle.gif';
-        isset($_POST['vereinsplanligakopftext'])       ? $config_array[54] = 'vereinsplan_ligakopftext=' . ($_POST['vereinsplanligakopftext'] ?? '')              : $config_array[54] = 'vereinsplan_ligakopftext=Klasse';
-        isset($_POST['vereinsplanligalink'])           ? $config_array[55] = 'vereinsplan_ligalink=1'                                                   : $config_array[55] = 'vereinsplan_ligalink=0';
-        isset($_POST['vereinsplanteamhplink'])         ? $config_array[56] = 'vereinsplan_teamhplink=1'                                                 : $config_array[56] = 'vereinsplan_teamhplink=0';
-        isset($_POST['vereinsplanteamname'])           ? $config_array[57] = 'vereinsplan_teamname=' . ($_POST['vereinsplanteamname'] ?? '')                      : $config_array[57] = 'vereinsplan_teamname=0';
-        isset($_POST['vereinsplanteamlogo'])           ? $config_array[58] = 'vereinsplan_teamlogo=' . ($_POST['vereinsplanteamlogo'] ?? '')                      : $config_array[58] = 'vereinsplan_teamlogo=1';
-        isset($_POST['vereinsplanteamplan'])           ? $config_array[59] = 'vereinsplan_teamplan=1'                                                   : $config_array[59] = 'vereinsplan_teamplan=0';
-        isset($_POST['vereinsplanteamhpsymbol'])       ? $config_array[60] = 'vereinsplan_teamhpsymbol=' . ($_POST['vereinsplanteamhpsymbol'] ?? '')              : $config_array[60] = 'vereinsplan_teamhpsymbol=url.png';
-        isset($_POST['vereinsplanusemootools'])        ? $config_array[61] = 'vereinsplan_usemootools=1'                                                : $config_array[61] = 'vereinsplan_usemootools=0';
-        isset($_POST['vereinsplancssname'])            ? $config_array[62] = 'vereinsplan_cssname=' . ($_POST['vereinsplancssname'] ?? '')                        : $config_array[62] = 'vereinsplan_cssname=' . $MyCfg_array['vereinsplan_cssname'];
-        isset($_POST['vereinsplancssname_slider'])     ? $config_array[63] = 'vereinsplan_cssname_slider=' . ($_POST['vereinsplancssname_slider'] ?? '')          : $config_array[63] = 'vereinsplan_cssname_slider=' . $MyCfg_array['vereinsplan_cssname_slider'];
-        isset($_POST['vereinsplanxhtml'])              ? $config_array[64] = 'vereinsplan_xhtml=1'                                                      : $config_array[64] = 'vereinsplan_xhtml=0';
-        isset($_POST['vereinsplanteamhptarget'])       ? $config_array[65] = 'vereinsplan_teamhptarget=1'                                               : $config_array[65] = 'vereinsplan_teamhptarget=0';
-        isset($_POST['vereinsplanteamplantarget'])     ? $config_array[66] = 'vereinsplan_teamplantarget=1'                                             : $config_array[66] = 'vereinsplan_teamplantarget=0';
-        isset($_POST['vereinsplanligatarget'])         ? $config_array[67] = 'vereinsplan_ligatarget=1'                                                 : $config_array[67] = 'vereinsplan_ligatarget=0';
-        isset($_POST['vereinsplanberichttarget'])      ? $config_array[68] = 'vereinsplan_berichttarget=1'                                              : $config_array[68] = 'vereinsplan_berichttarget=0';
-        isset($_POST['vereinsplanpdftarget'])          ? $config_array[69] = 'vereinsplan_pdftarget=1'                                                  : $config_array[69] = 'vereinsplan_pdftarget=0';
-        isset($_POST['vereinsplandatumshow'])          ? $config_array[70] = 'vereinsplan_datumshow=1'                                                  : $config_array[70] = 'vereinsplan_datumshow=0';
+        $config_array[15] = isset($_POST['vereinsplanteam_highlight']) ? 'vereinsplan_team_highlight=1' : 'vereinsplan_team_highlight=0';
+        $config_array[16] = isset($_POST['vereinsplanplan_erstellen']) ? 'vereinsplan_plan_erstellen=1' : 'vereinsplan_plan_erstellen=0';
+        $config_array[17] = isset($_POST['vereinsplanslidemodus']) ? 'vereinsplan_slidemodus=1' : 'vereinsplan_slidemodus=0';
+        $config_array[18] = isset($_POST['vereinsplanplanoutputname']) ? 'vereinsplan_planoutputname=' . $_POST['vereinsplanplanoutputname'] : 'vereinsplan_planoutputname=' . $MyCfg_array['vereinsplan_planoutputname'];
+        $config_array[19] = isset($_POST['vereinsplannotiz']) ? 'vereinsplan_notiz=' . $_POST['vereinsplannotiz'] : 'vereinsplan_notiz=1';
+        $config_array[20] = isset($_POST['vereinsplanpdf']) ? 'vereinsplan_pdf=1' : 'vereinsplan_pdf=0';
+        $config_array[21] = isset($_POST['vereinsplanligapfad']) ? 'vereinsplan_ligapfad=' . $_POST['vereinsplanligapfad'] : 'vereinsplan_ligapfad=' . $MyCfg_array['vereinsplan_ligapfad'];
+        $config_array[22] = isset($_POST['vereinsplanligaicon']) ? 'vereinsplan_ligaicon=' . $_POST['vereinsplanligaicon'] : 'vereinsplan_ligaicon=1';
+        $config_array[23] = isset($_POST['vereinsplanpdfliga']) ? 'vereinsplan_pdfliga=1' : 'vereinsplan_pdfliga=0';
+        $config_array[24] = isset($_POST['vereinsplanpdfnotiz']) ? 'vereinsplan_pdfnotiz=1' : 'vereinsplan_pdfnotiz=0';
+        $config_array[25] = isset($_POST['vereinsplanpdfformat']) ? 'vereinsplan_pdfformat=1' : 'vereinsplan_pdfformat=0';
+        $config_array[26] = isset($_POST['vereinsplanpdfseitejemonat']) ? 'vereinsplan_pdfseitejemonat=1' : 'vereinsplan_pdfseitejemonat=0';
+        $config_array[27] = isset($_POST['vereinsplanpdfshowlogo1']) ? 'vereinsplan_pdfshowlogo1=1' : 'vereinsplan_pdfshowlogo1=0';
+        $config_array[28] = isset($_POST['vereinsplanpdflogo1']) ? 'vereinsplan_pdflogo1=' . $_POST['vereinsplanpdflogo1'] : 'vereinsplan_pdflogo1=' . $MyCfg_array['vereinsplan_pdflogo1'];
+        $config_array[29] = isset($_POST['vereinsplanpdflogo1w']) ? 'vereinsplan_pdflogo1w=' . $_POST['vereinsplanpdflogo1w'] : 'vereinsplan_pdflogo1w=' . $MyCfg_array['vereinsplan_pdflogo1w'];
+        $config_array[30] = isset($_POST['vereinsplanpdflogo1h']) ? 'vereinsplan_pdflogo1h=' . $_POST['vereinsplanpdflogo1h'] : 'vereinsplan_pdflogo1h=' . $MyCfg_array['vereinsplan_pdflogo1h'];
+        $config_array[31] = isset($_POST['vereinsplanpdflogo1x']) ? 'vereinsplan_pdflogo1x=' . $_POST['vereinsplanpdflogo1x'] : 'vereinsplan_pdflogo1x=' . $MyCfg_array['vereinsplan_pdflogo1x'];
+        $config_array[32] = isset($_POST['vereinsplanpdflogo1y']) ? 'vereinsplan_pdflogo1y=' . $_POST['vereinsplanpdflogo1y'] : 'vereinsplan_pdflogo1y=' . $MyCfg_array['vereinsplan_pdflogo1y'];
+        $config_array[33] = isset($_POST['vereinsplanpdflogo1xh']) ? 'vereinsplan_pdflogo1xh=' . $_POST['vereinsplanpdflogo1xh'] : 'vereinsplan_pdflogo1xh=' . $MyCfg_array['vereinsplan_pdflogo1xh'];
+        $config_array[34] = isset($_POST['vereinsplanpdflogo1yh']) ? 'vereinsplan_pdflogo1yh=' . $_POST['vereinsplanpdflogo1yh'] : 'vereinsplan_pdflogo1yh=' . $MyCfg_array['vereinsplan_pdflogo1yh'];
+        $config_array[35] = isset($_POST['vereinsplanpdflogo1xq']) ? 'vereinsplan_pdflogo1xq=' . $_POST['vereinsplanpdflogo1xq'] : 'vereinsplan_pdflogo1xq=' . $MyCfg_array['vereinsplan_pdflogo1xq'];
+        $config_array[36] = isset($_POST['vereinsplanpdflogo1yq']) ? 'vereinsplan_pdflogo1yq=' . $_POST['vereinsplanpdflogo1yq'] : 'vereinsplan_pdflogo1yq=' . $MyCfg_array['vereinsplan_pdflogo1yq'];
+        $config_array[37] = isset($_POST['vereinsplanpdfshowlogo2']) ? 'vereinsplan_pdfshowlogo2=1' : 'vereinsplan_pdfshowlogo2=0';
+        $config_array[38] = isset($_POST['vereinsplanpdflogo2']) ? 'vereinsplan_pdflogo2=' . $_POST['vereinsplanpdflogo2'] : 'vereinsplan_pdflogo2=' . $MyCfg_array['vereinsplan_pdflogo2'];
+        $config_array[39] = isset($_POST['vereinsplanpdflogo2w']) ? 'vereinsplan_pdflogo2w=' . $_POST['vereinsplanpdflogo2w'] : 'vereinsplan_pdflogo2w=' . $MyCfg_array['vereinsplan_pdflogo2w'];
+        $config_array[40] = isset($_POST['vereinsplanpdflogo2h']) ? 'vereinsplan_pdflogo2h=' . $_POST['vereinsplanpdflogo2h'] : 'vereinsplan_pdflogo2h=' . $MyCfg_array['vereinsplan_pdflogo2h'];
+        $config_array[41] = isset($_POST['vereinsplanpdflogo2x']) ? 'vereinsplan_pdflogo2x=' . $_POST['vereinsplanpdflogo2x'] : 'vereinsplan_pdflogo2x=' . $MyCfg_array['vereinsplan_pdflogo2x'];
+        $config_array[42] = isset($_POST['vereinsplanpdflogo2y']) ? 'vereinsplan_pdflogo2y=' . $_POST['vereinsplanpdflogo2y'] : 'vereinsplan_pdflogo2y=' . $MyCfg_array['vereinsplan_pdflogo2y'];
+        $config_array[43] = isset($_POST['vereinsplanpdflogo2xh']) ? 'vereinsplan_pdflogo2xh=' . $_POST['vereinsplanpdflogo2xh'] : 'vereinsplan_pdflogo2xh=' . $MyCfg_array['vereinsplan_pdflogo2xh'];
+        $config_array[44] = isset($_POST['vereinsplanpdflogo2yh']) ? 'vereinsplan_pdflogo2yh=' . $_POST['vereinsplanpdflogo2yh'] : 'vereinsplan_pdflogo2yh=' . $MyCfg_array['vereinsplan_pdflogo2yh'];
+        $config_array[45] = isset($_POST['vereinsplanpdflogo2xq']) ? 'vereinsplan_pdflogo2xq=' . $_POST['vereinsplanpdflogo2xq'] : 'vereinsplan_pdflogo2xq=' . $MyCfg_array['vereinsplan_pdflogo2xq'];
+        $config_array[46] = isset($_POST['vereinsplanpdflogo2yq']) ? 'vereinsplan_pdflogo2yq=' . $_POST['vereinsplanpdflogo2yq'] : 'vereinsplan_pdflogo2yq=' . $MyCfg_array['vereinsplan_pdflogo2yq'];
+        $config_array[47] = isset($_POST['vereinsplansliderstart']) ? 'vereinsplan_sliderstart=' . $_POST['vereinsplansliderstart'] : 'vereinsplan_sliderstart=' . $MyCfg_array['vereinsplan_sliderstart'];
+        $config_array[48] = isset($_POST['vereinsplannotizsymbol']) ? 'vereinsplan_notizsymbol=' . $_POST['vereinsplannotizsymbol'] : 'vereinsplan_notiz=lmo-st2.gif';
+        $config_array[49] = isset($_POST['vereinsplannotizkopftext']) ? 'vereinsplan_notizkopftext=' . $_POST['vereinsplannotizkopftext'] : 'vereinsplan_notizkopftext=Notiz';
+        $config_array[50] = isset($_POST['vereinsplanbericht']) ? 'vereinsplan_bericht=' . $_POST['vereinsplanbericht'] : 'vereinsplan_bericht=1';
+        $config_array[51] = isset($_POST['vereinsplanberichtsymbol']) ? 'vereinsplan_berichtsymbol=' . $_POST['vereinsplanberichtsymbol'] : 'vereinsplan_berichtsymbol=lmo-st1.gif';
+        $config_array[52] = isset($_POST['vereinsplanberichtkopftext']) ? 'vereinsplan_berichtkopftext=' . $_POST['vereinsplanberichtkopftext'] : 'vereinsplan_berichtkopftext=Bericht';
+        $config_array[53] = isset($_POST['vereinsplanligasymbol']) ? 'vereinsplan_ligasymbol=' . $_POST['vereinsplanligasymbol'] : 'vereinsplan_ligasymbol=tabelle.gif';
+        $config_array[54] = isset($_POST['vereinsplanligakopftext']) ? 'vereinsplan_ligakopftext=' . $_POST['vereinsplanligakopftext'] : 'vereinsplan_ligakopftext=Klasse';
+        $config_array[55] = isset($_POST['vereinsplanligalink']) ? 'vereinsplan_ligalink=1' : 'vereinsplan_ligalink=0';
+        $config_array[56] = isset($_POST['vereinsplanteamhplink']) ? 'vereinsplan_teamhplink=1' : 'vereinsplan_teamhplink=0';
+        $config_array[57] = isset($_POST['vereinsplanteamname']) ? 'vereinsplan_teamname=' . $_POST['vereinsplanteamname'] : 'vereinsplan_teamname=0';
+        $config_array[58] = isset($_POST['vereinsplanteamlogo']) ? 'vereinsplan_teamlogo=' . $_POST['vereinsplanteamlogo'] : 'vereinsplan_teamlogo=1';
+        $config_array[59] = isset($_POST['vereinsplanteamplan']) ? 'vereinsplan_teamplan=1' : 'vereinsplan_teamplan=0';
+        $config_array[60] = isset($_POST['vereinsplanteamhpsymbol']) ? 'vereinsplan_teamhpsymbol=' . $_POST['vereinsplanteamhpsymbol'] : 'vereinsplan_teamhpsymbol=url.png';
+        $config_array[61] = isset($_POST['vereinsplanusemootools']) ? 'vereinsplan_usemootools=1' : 'vereinsplan_usemootools=0';
+        $config_array[62] = isset($_POST['vereinsplancssname']) ? 'vereinsplan_cssname=' . $_POST['vereinsplancssname'] : 'vereinsplan_cssname=' . $MyCfg_array['vereinsplan_cssname'];
+        $config_array[63] = isset($_POST['vereinsplancssname_slider']) ? 'vereinsplan_cssname_slider=' . $_POST['vereinsplancssname_slider'] : 'vereinsplan_cssname_slider=' . $MyCfg_array['vereinsplan_cssname_slider'];
+        $config_array[64] = isset($_POST['vereinsplanxhtml']) ? 'vereinsplan_xhtml=1' : 'vereinsplan_xhtml=0';
+        $config_array[65] = isset($_POST['vereinsplanteamhptarget']) ? 'vereinsplan_teamhptarget=1' : 'vereinsplan_teamhptarget=0';
+        $config_array[66] = isset($_POST['vereinsplanteamplantarget']) ? 'vereinsplan_teamplantarget=1' : 'vereinsplan_teamplantarget=0';
+        $config_array[67] = isset($_POST['vereinsplanligatarget']) ? 'vereinsplan_ligatarget=1' : 'vereinsplan_ligatarget=0';
+        $config_array[68] = isset($_POST['vereinsplanberichttarget']) ? 'vereinsplan_berichttarget=1' : 'vereinsplan_berichttarget=0';
+        $config_array[69] = isset($_POST['vereinsplanpdftarget']) ? 'vereinsplan_pdftarget=1' : 'vereinsplan_pdftarget=0';
+        $config_array[70] = isset($_POST['vereinsplandatumshow']) ? 'vereinsplan_datumshow=1' : 'vereinsplan_datumshow=0';
 
         $output_file = ($_POST['vereinsplanplanoutputname'] ?? '');
         $save_config_array = implode(';',$config_array);
@@ -831,7 +830,7 @@ if($_SESSION['lmouserok']==2) {
             echo ' style="color:red"';
         }?>><?php echo $text[$MyAddonName][7011] . ' ' . $text[$MyAddonName][7026]; ?>&nbsp;</td>
                         <td class="nobr" align="left"><select class="lmo-formular-input" id="vereinsplancfgAktiv_auswahl" name="vereinsplancfgAktiv_auswahl" onChange="chkinput(this,this.options[this.selectedIndex].value,'0')"> size="1">
-                        <?php if ($cfgAktiv_exists==-1 && $cfgAktiv_name <>"") {
+                        <?php if ($cfgAktiv_exists==-1 && $cfgAktiv_name !="") {
             echo '<option selected="selected" disabled="disabled">' . $cfgAktiv_name . '</option>' . chr(13);
         }
         ?>
@@ -1514,7 +1513,7 @@ if($_SESSION['lmouserok']==2) {
                     break;
                 }
                 $checked = '';
-                if ($ligadatei_ok[$z-1]<>-1) {
+                if ($ligadatei_ok[$z-1]!=-1) {
                     $checked = 'checked="checked" ';++$liga_checked;
                 }
                 ?>
@@ -1537,10 +1536,10 @@ if($_SESSION['lmouserok']==2) {
                     <script type="text/javascript">
                       var ligaTable = new SortableTable(document.getElementById("ligaliste"),
                       <?php  if (isset($_SESSION['lmouserok']) && $_SESSION['lmouserok']>0) {
-                $sortprojection = array('liga_name' => 0,'file_name' => 1,'file_date' => 3,'asc' => 0,'desc' => 1);?>
+                $sortprojection = ['liga_name' => 0,'file_name' => 1,'file_date' => 3,'asc' => 0,'desc' => 1];?>
                             ["CaseInsensitiveString","CaseInsensitiveString","RoundSort", "timeStamp"]);
                       <?php } else {
-                $sortprojection = array('liga_name' => 0,'file_name' => -1,'file_date' => 2,'asc' => 0,'desc' => 1);?>
+                $sortprojection = ['liga_name' => 0,'file_name' => -1,'file_date' => 2,'asc' => 0,'desc' => 1];?>
                             ["CaseInsensitiveString","RoundSort", "timeStamp"]);
                       <?php } ?>
                       <?php  if (isset($_SESSION['liga_sort']) && isset($_SESSION['liga_sort_direction'])) {
@@ -1646,7 +1645,7 @@ if($_SESSION['lmouserok']==2) {
                    <td class="nobr">
                      <?php
 
-        $ges_teams = 0;$teams_checked = 0;$liga_is_checked = array();
+        $ges_teams = 0;$teams_checked = 0;$liga_is_checked = [];
         for ($i = 1; $i<=count($vereinsplanausgewaehlte_ligen) ;$i++ ) {
             $liga1 = new liga(); $liga_is_checked[$i] = 0;
             if ($liga1->loadFile(PATH_TO_LMO . '/' . $vp_dirliga . $ligenfile[$vereinsplanausgewaehlte_ligen[$i]]) == true) { // Ligenfile vorhanden?
@@ -1671,7 +1670,7 @@ if($_SESSION['lmouserok']==2) {
                     $ges_teams++;
                     //bestimmen, ob Liga-Team in cfg-Datei definiert ist
                     $fav_prev = -1;
-                    if ($ligadatei_ok[$vereinsplanausgewaehlte_ligen[$i]-1]<>-1) {
+                    if ($ligadatei_ok[$vereinsplanausgewaehlte_ligen[$i]-1]!=-1) {
                         for ($ft = 1;$ft<=count($fav_team[$ligadatei_ok[$vereinsplanausgewaehlte_ligen[$i]-1]]);$ft++) {
                             if ($ii==$fav_team[$ligadatei_ok[$vereinsplanausgewaehlte_ligen[$i]-1]][$ft]) {
                                 $fav_prev = $ii;
