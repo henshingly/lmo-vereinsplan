@@ -28,6 +28,9 @@ Vereinsplan-Addon 1.4.0 für LMO 4.2.0
     verschoben: css/vereinsplan/ (Stylesheets) und img/vereinsplan/ (Grafiken).
     In eigenen Templates muss <!--urlVereinsTemplate-->/css/ durch <!--urlCss--> und
     <!--urlVereinsTemplate1-->/css/ durch <!--urlCss1--> ersetzt werden.
+  + Sprachdateien für alle 13 weiteren LMO-Sprachen ergänzt (English, Francais, Espanol,
+    Italiano, Nederlands, Portugues, Norsk, Cestina, Hrvatski, Bosanski, Slovenskega,
+    Magyar, Romanian); in der deutschen Sprachdatei Tippfehler korrigiert
 
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Aktuellste Version unter:

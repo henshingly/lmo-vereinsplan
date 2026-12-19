@@ -6,7 +6,7 @@
 7013=bearbeiten
 7014=aktivieren
 7015=erfolgreich
-7016 durchgeführt
+7016=durchgeführt
 7017=Ansicht Liga-Ergebnisspeicherung
 7018=Admins
 7019=Vereinsplan-Dateien erstellen
@@ -30,7 +30,7 @@
 7037=Uhrzeitformat
 7038=Tordummy
 7039=Cachefaktor
-7040=Nach dem xx Aufrufen des Vereinsplans wird der Cache erneuert (je mehr Besuche, destso höher kann der Wert sein)
+7040=Nach dem xx Aufrufen des Vereinsplans wird der Cache erneuert (je mehr Besuche, desto höher kann der Wert sein)
 7041=gewähltes Team hervorheben
 7042=Ausgabe-Dateien
 7043=Slider-Ansicht
