@@ -1432,7 +1432,8 @@ if ($xx_tmpNr>=0) {
             $template->setVariable("imgText2",$text[$MyAddonName][7155] . ' ' . $text[$MyAddonName][7154]);
             $template->parseCurrentBlock();
             $template->setCurrentBlock("BasicsSlider");
-            $template->setVariable("urlVereinsTemplate1",$MyTemplateUrl);
+            $template->setVariable("urlCss1", $MyCssUrl);
+            $template->setVariable("urlVereinsTemplate1", $MyTemplateUrl);
             $template->setVariable("BasisCssNameSlider", $css_slider_file);
             if ($cfgUseMooTools==1) {
                 $template->setVariable("urlVereinsJs",$MyJsUrl);
@@ -1470,7 +1471,8 @@ if ($xx_tmpNr>=0) {
             $templateH->setVariable("imgText2",$text[$MyAddonName][7155] . ' ' . $text[$MyAddonName][7154]);
             $templateH->parseCurrentBlock();
             $templateH->setCurrentBlock("BasicsSlider");
-            $templateH->setVariable("urlVereinsTemplate1",$MyTemplateUrl);
+            $templateH->setVariable("urlCss1", $MyCssUrl);
+            $templateH->setVariable("urlVereinsTemplate1", $MyTemplateUrl);
             $templateH->setVariable("BasisCssNameSlider", $css_slider_file);
             if ($cfgUseMooTools==1) {
                 $templateH->setVariable("urlVereinsJs",$MyJsUrl);
@@ -1507,7 +1509,8 @@ if ($xx_tmpNr>=0) {
             $templateA->setVariable("imgText2",$text[$MyAddonName][7155] . ' ' . $text[$MyAddonName][7154]);
             $templateA->parseCurrentBlock();
             $templateA->setCurrentBlock("BasicsSlider");
-            $templateA->setVariable("urlVereinsTemplate1",$MyTemplateUrl);
+            $templateA->setVariable("urlCss1", $MyCssUrl);
+            $templateA->setVariable("urlVereinsTemplate1", $MyTemplateUrl);
             $templateA->setVariable("BasisCssNameSlider", $css_slider_file);
             if ($cfgUseMooTools==1) {
                 $templateA->setVariable("urlVereinsJs",$MyJsUrl);

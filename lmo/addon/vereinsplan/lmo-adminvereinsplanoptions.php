@@ -54,7 +54,7 @@ $ThisImgDir = PATH_TO_IMGDIR . '/' . $MyAddonName;
 $ThisJsDir = PATH_TO_JSDIR . '/' . $MyAddonName;
 $ThisLangDir = PATH_TO_IMGDIR . '/' . $MyAddonName;
 $ThisTemplateDir = PATH_TO_TEMPLATEDIR . '/' . $MyAddonName;
-$ThisCssDir = $ThisTemplateDir . '/css';
+$ThisCssDir = PATH_TO_LMO . '/css/' . $MyAddonName;
 $Path_To_OutputDir = PATH_TO_LMO . '/output';
 
 $ThisAddonUrl = URL_TO_ADDONDIR . '/' . $MyAddonName;
@@ -347,7 +347,7 @@ if($_SESSION['lmouserok']==2) {
     $css_counter = 0;
     $css_slider_counter = 0; ;
     if (is_dir($ThisCssDir)) {
-        $css_verz = substr($MyProgPathName,-1)=='/'?opendir(substr(PATH_TO_TEMPLATEDIR . '/' . $MyProgPathName . '/css/',0,-1)):opendir(PATH_TO_TEMPLATEDIR . '/' . $MyProgPathName . '/css/');
+        $css_verz = opendir($ThisCssDir);
 
         while($t_files = readdir($css_verz)) {
             if(strtolower(substr($t_files,-11))=="_slides.css") {
@@ -1356,10 +1356,10 @@ if($_SESSION['lmouserok']==2) {
                         <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanpdflogo2" size="20" value="<?php echo $MyCfg_array['vereinsplan_pdflogo2']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >&nbsp;.png</td>
                       </tr>
                       <tr>  <!-- Vereinslogo Breite / Höhe -->
-                        <td class="nobr" align="right" id="vereinsplanpdflogo1wtxt" ><img src="<?php echo $ThisTemplateUrl?>/img/breit.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7110]; ?> &nbsp;</td>
+                        <td class="nobr" align="right" id="vereinsplanpdflogo1wtxt" ><img src="<?php echo $ThisImgUrl?>/breit.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7110]; ?> &nbsp;</td>
                         <td class="nobr" align="left" height="22" id="vereinsplanpdflogo1htxt">
                             <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1w" size="4" value="<?php echo $MyCfg_array['vereinsplan_pdflogo1w']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
-                            &nbsp;&nbsp;<img src="<?php echo $ThisTemplateUrl?>/img/hoch.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7111]; ?>&nbsp;
+                            &nbsp;&nbsp;<img src="<?php echo $ThisImgUrl?>/hoch.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7111]; ?>&nbsp;
                             <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1h" size="4" value="<?php echo $MyCfg_array['vereinsplan_pdflogo1h']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
                         </td>
                         <td class="nobr" align="right" id="vereinsplanpdflogo2wtxt"><?php echo $text[$MyAddonName][7110]; ?>&nbsp;</td>
@@ -1370,10 +1370,10 @@ if($_SESSION['lmouserok']==2) {
                         </td>
                       </tr>
                       <tr>  <!-- Vereinslogo x/y-Position -->
-                        <td class="nobr" align="right" id="vereinsplanpdflogo1xtxt"><img src="<?php echo $ThisTemplateUrl?>/img/posx.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7112]; ?>&nbsp;</td>
+                        <td class="nobr" align="right" id="vereinsplanpdflogo1xtxt"><img src="<?php echo $ThisImgUrl?>/posx.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7112]; ?>&nbsp;</td>
                         <td class="nobr" align="left" height="22" id="vereinsplanpdflogo1ytxt">
                             <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1x" size="4" value="<?php echo $MyCfg_array['vereinsplan_pdflogo1x']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
-                            &nbsp;&nbsp;<img src="<?php echo $ThisTemplateUrl?>/img/posy.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7113]; ?>&nbsp;
+                            &nbsp;&nbsp;<img src="<?php echo $ThisImgUrl?>/posy.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7113]; ?>&nbsp;
                             <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1y" size="4" value="<?php echo $MyCfg_array['vereinsplan_pdflogo1y']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
                         </td>
                         <td class="nobr" align="right" id="vereinsplanpdflogo2xtxt"><?php echo $text[$MyAddonName][7112]; ?>&nbsp;</td>

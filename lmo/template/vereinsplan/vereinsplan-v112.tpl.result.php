@@ -1,5 +1,5 @@
 <style type="text/css" media="screen">
-        @import "<!--urlVereinsTemplate-->/css/vereinsplan.css";
+        @import "<!--urlCss-->/vereinsplan.css";
 </style>
 
 <div class="center" align="center">

@@ -1,5 +1,5 @@
 <style type="text/css" media="screen">
-        @import "<!--urlVereinsTemplate-->/css/<!--BasisCssName-->.css";
+        @import "<!--urlCss-->/<!--BasisCssName-->.css";
 </style>
 <!--TPL-Info-->
 <div class="center" align="center">

@@ -6,12 +6,12 @@
 <title><!--FensterTitel--></title>
 
 <style type="text/css" media="screen">
-        @import "<!--urlVereinsTemplate-->/css/vereinsplan.css";
+        @import "<!--urlCss-->/vereinsplan.css";
 </style>
 
 <!-- BEGIN BasicsSlider -->
 <style type="text/css" media="screen">
-        @import "<!--urlVereinsTemplate1-->/css/vereinsplan_slides.css";
+        @import "<!--urlCss1-->/vereinsplan_slides.css";
 </style>
 <script type="text/javascript" src="<!--urlVereinsJs-->/mootools.js"></script>
 <SCRIPT type="text/javascript">

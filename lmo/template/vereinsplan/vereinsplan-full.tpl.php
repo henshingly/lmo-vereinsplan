@@ -6,12 +6,12 @@
 <title><!--FensterTitel--></title>
 <!--TPL-Info-->
 <style type="text/css" media="screen">
-        @import "<!--urlVereinsTemplate-->/css/<!--BasisCssName-->.css";
+        @import "<!--urlCss-->/<!--BasisCssName-->.css";
 </style>
 
 <!-- BEGIN BasicsSlider -->
 <style type="text/css" media="screen">
-        @import "<!--urlVereinsTemplate1-->/css/<!--BasisCssNameSlider-->_slides.css";
+        @import "<!--urlCss1-->/<!--BasisCssNameSlider-->_slides.css";
 </style>
 <!-- BEGIN MooTools --><script type="text/javascript" src="<!--urlVereinsJs-->/mootools.js"></script><!-- END MooTools -->
 <script type="text/javascript" <!--EventJs-->>

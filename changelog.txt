@@ -20,6 +20,10 @@ Vereinsplan-Addon 1.4.0 für LMO 4.2.0
   + Code modernisiert (array() durch [] ersetzt, isset()-Abfragen durch ??),
     auskommentierter alter Code entfernt, Checkbox "Plan beim Speichern erstellen"
     wird nun korrekt gespeichert
+  + Die Ordner "css" und "img" wurden aus template/vereinsplan in das LMO-Hauptverzeichnis
+    verschoben: css/vereinsplan/ (Stylesheets) und img/vereinsplan/ (Grafiken).
+    In eigenen Templates muss <!--urlVereinsTemplate-->/css/ durch <!--urlCss--> und
+    <!--urlVereinsTemplate1-->/css/ durch <!--urlCss1--> ersetzt werden.
 
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Aktuellste Version unter:

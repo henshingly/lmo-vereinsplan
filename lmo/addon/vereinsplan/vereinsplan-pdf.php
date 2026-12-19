@@ -260,9 +260,9 @@ if ($filename != '') {
 
             //****************************************************************************************************
 
-            $img1 = PATH_TO_TEMPLATEDIR . "/" . $MyAddonName . "/img/" . $img_name1;
-            $img2 = PATH_TO_TEMPLATEDIR . "/" . $MyAddonName . "/img/" . $img_name2;
-            $img3 = PATH_TO_TEMPLATEDIR . "/" . $MyAddonName . "/img/" . $img_name3;
+            $img1 = PATH_TO_IMGDIR . "/" . $MyAddonName . "/" . $img_name1;
+            $img2 = PATH_TO_IMGDIR . "/" . $MyAddonName . "/" . $img_name2;
+            $img3 = PATH_TO_IMGDIR . "/" . $MyAddonName . "/" . $img_name3;
             $img1_ok = $img2_ok = $img3_ok = false;
             if ($img_name1!='.png') {
                 if (file_exists($img1)) {
