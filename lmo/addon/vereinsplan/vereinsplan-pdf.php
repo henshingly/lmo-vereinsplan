@@ -50,6 +50,10 @@
     07.12.2026  Team-Icons über HTML_icon() statt der entfernten Funktionen
     13.12.2026  Klare Fehlermeldung, wenn die PDF-Klassenbibliothek fehlt
                 Link in der Fußzeile auf die neue Projektseite geändert
+    19.12.2026  Neues Layout: Überschrift in Akzentfarbe zwischen den Logos, Stand der Aktualisierung
+                darunter, Monatsüberschriften, ruhigere Tabelle mit fester Spaltenaufteilung und
+                Zebrastreifen, Seitenzahlen in der Fußzeile
+                Spalte "Tag" mit Überschrift, Überschrift bleibt mit den ersten Zeilen zusammen
   */
 
 
@@ -118,7 +122,7 @@ if ($filename != '') {
             }
             $cfgnotiz = $spielplan['basics']['pdfshownotiz'] ?? 0;
             $cfgliga = $spielplan['basics']['pdfshowliga'] ?? 1;
-            $kopfarray = explode(',',$cfgkopf);   //Nr. Tag Datum Zeit Heim * Gast Tore Klasse Notiz
+            $kopfarray = array_pad(array_map('trim',explode(',',$cfgkopf)),10,'');   //Nr. Tag Datum Zeit Heim * Gast Tore Klasse Notiz
             $cfglogo1 = $spielplan['basics']['pdflogo1'] . '.png';
             $cfglogo1show = $spielplan['basics']['pdflogo1show'];
             $cfglogo1size = [$spielplan['basics']['pdflogo1w'],$spielplan['basics']['pdflogo1h']];
@@ -136,8 +140,8 @@ if ($filename != '') {
             //**************************************************************************************
             $pdf_blatt = 'a4';
             $pdf_format = $cfgformat;           // 0: Hochformat, 1: Querformat
-            $pdf_rand0 = [50,70,50,50];   //oben, unten, links, rechts
-            $pdf_rand1 = [80,70,40,40];
+            $pdf_rand0 = [64,60,30,30];   //oben, unten, links, rechts
+            $pdf_rand1 = [76,60,30,30];
             //****************************************
             //allgemeine Schrift- bzw. Linienfarbe
             // r, g, b : je zwischen 0 und 255
@@ -158,7 +162,12 @@ if ($filename != '') {
             $zfarbewechseln = 2;
             // r, g, b : je zwischen 0.0 (schwarz) und 1.0 (weiss)
             $zfarbe1 = [1.0,1.0,1.0];
-            $zfarbe2 = [0.9,0.9,0.9];
+            $zfarbe2 = [0.94,0.96,0.99];
+            // Farben des Layouts (r, g, b zwischen 0.0 und 1.0)
+            $farbe_akzent = [0.0,0.32,0.6];
+            $farbe_grau = [0.4,0.4,0.4];
+            $farbe_linie = [0.75,0.78,0.82];
+            $farbe_kopf = [0.86,0.91,0.97];
 
             //****************************************
             //Bilder
@@ -188,38 +197,38 @@ if ($filename != '') {
             // x, y, Schriftgrösse
             //****************************************
             //Kopf-Überschrift
-            $header1_farbe = $text_red;
+            $header1_farbe = $farbe_akzent;
             $header1_text = $spielplanName;
 
             //Homepage
-            $hp_farbe = $text_blue;
+            $hp_farbe = $farbe_grau;
             $hp_text = $cfgarray['pdf']['homepage'] ?? '';
 
             //Aktualisierungsstand
-            $akt_farbe = $text_blue;
+            $akt_farbe = $farbe_grau;
             $akt_text = $cfgdate . ' (by Addon ' . $version . ')';
 
             //PDF-Version
-            $pdfversion_farbe = $text_black;
+            $pdfversion_farbe = $farbe_grau;
             $pdfversion_text = "Addon for Liga Manager Online 4 <c:alink:https://www.liga-manager-online.org/lmo/>https://www.liga-manager-online.org/lmo/</c:alink>";
 
             //PDF-Erstellung
-            $pdfcreate_farbe = $text_black;
+            $pdfcreate_farbe = $farbe_grau;
             $pdfcreate_text = $text[$MyAddonName][7033] . ' ' . $text[$MyAddonName][7118] . ' ' . $text[$MyAddonName][7102] . ': ' . date("d.m.y H:i");
 
             //Position Text-Objekte
             if ($pdf_format==1) {
-                $hp_pos = [50,560,8];
-                $akt_pos = [600,560,6]; // x, y, Schriftgrösse
-                $header1_pos = [330,535,12];
-                $pdfversion_pos = [50,34,6];
-                $pdfcreate_pos = [600,34,6];
+                $hp_pos = [50,570,8];
+                $akt_pos = [0,531,7]; // x wird zentriert berechnet, y, Schriftgrösse
+                $header1_pos = [0,542,16];  // x wird zentriert berechnet, y, Schriftgrösse
+                $pdfversion_pos = [30,28,6];
+                $pdfcreate_pos = [0,28,6];
             } else {
-                $hp_pos = [50,824,8];
-                $akt_pos = [360,824,6]; // x, y, Schriftgrösse
-                $header1_pos = [200,800,12];
-                $pdfversion_pos = [50,34,6];
-                $pdfcreate_pos = [380,34,6];
+                $hp_pos = [50,828,8];
+                $akt_pos = [0,797,7]; // x wird zentriert berechnet, y, Schriftgrösse
+                $header1_pos = [0,808,16];  // x wird zentriert berechnet, y, Schriftgrösse
+                $pdfversion_pos = [20,28,6];
+                $pdfcreate_pos = [0,28,6];
             }
 
             //****************************************
@@ -237,25 +246,15 @@ if ($filename != '') {
             //****************************************
             $line_style_normal = [1,'round','',[1,0],0];
 
-            $firstline_farbe = $line_red;
-            $secondline_farbe = $line_red;
-            $kopflinie1_style = [1,'round','round',[3,1],0];
-            $kopflinie1_farbe = $line_black;
-            $kopflinie2_farbe = $line_blue;
-            $lastline_farbe = $line_black;
+            $secondline_farbe = [$farbe_akzent[0],$farbe_akzent[1],$farbe_akzent[2],1];
+            $lastline_farbe = [$farbe_linie[0],$farbe_linie[1],$farbe_linie[2],1];
             //Position Linien
             if ($pdf_format==1) {
-                $firstline_pos = [30,555,800,555];
-                $secondline_pos = [30,528,800,528];
-                $kopflinie1_pos = [370,500,470,500];
-                $kopflinie2_pos = [30,484,800,484];
-                $lastline_pos = [30,40,800,40];
+                $secondline_pos = [30,528,812,528];
+                $lastline_pos = [30,40,812,40];
             } else {
-                $firstline_pos = [20,822,578,822];
-                $secondline_pos = [20,794,578,794];
-                $kopflinie1_pos = [250,776,350,776];
-                $kopflinie2_pos = [20,760,578,760];
-                $lastline_pos = [20,40,578,40];
+                $secondline_pos = [20,794,575,794];
+                $lastline_pos = [20,40,575,40];
             }
 
             //****************************************************************************************************
@@ -307,14 +306,11 @@ if ($filename != '') {
             //HP-Info
             $pdf->setColor($hp_farbe[0],$hp_farbe[1],$hp_farbe[2]);
             $pdf->addText($hp_pos[0],$hp_pos[1],$hp_pos[2],$hp_text);
-            //Aktualisierung
-            $pdf->setColor($akt_farbe[0],$akt_farbe[1],$akt_farbe[2]);
-            $pdf->addText($akt_pos[0],$akt_pos[1],$akt_pos[2],$akt_text);
-            //Linien oben
-            $pdf->setStrokeColor($firstline_farbe[0],$firstline_farbe[1],$firstline_farbe[2],$firstline_farbe[3]);
-            $pdf->line($firstline_pos[0],$firstline_pos[1],$firstline_pos[2],$firstline_pos[3]);
+            //Linie unter dem Kopf
             $pdf->setStrokeColor($secondline_farbe[0],$secondline_farbe[1],$secondline_farbe[2],$secondline_farbe[3]);
+            $pdf->setLineStyle(1.5,'round','',[1,0],0);
             $pdf->line($secondline_pos[0],$secondline_pos[1],$secondline_pos[2],$secondline_pos[3]);
+            $pdf->setLineStyle($line_style_normal[0],$line_style_normal[1],$line_style_normal[2],[$line_style_normal[3][0],$line_style_normal[3][1]],$line_style_normal[4]);
             // Bilder einfügen
             if ($img1_ok && $cfglogo1show==1) {
                 $img = ImageCreatefrompng($img1);
@@ -328,57 +324,124 @@ if ($filename != '') {
                 $img = ImageCreatefrompng($img3);
                 $pdf->addImage($img,$img_pos3[0],$img_pos3[1],$img_size3[0],$img_size3[1],$img_size3[2]);
             }
-            //Kopf-Überschrift
+            //Kopf-Überschrift: zentriert zwischen den Logos
+            $seitenbreite = $pdf->ez['pageWidth'];
+            $kopf_links = $pdf_format == 1 ? $pdf_rand1[2] : $pdf_rand0[2];
+            if ($img1_ok && $cfglogo1show == 1) {
+                $kopf_links = max($kopf_links,$img_pos1[0] + $img_size1[0] + 10);
+            }
+            if ($img2_ok && $cfglogo2show == 1) {
+                $kopf_links = max($kopf_links,$img_pos2[0] + $img_size2[0] + 10);
+            }
+            $kopf_rechts = $img3_ok ? $img_pos3[0] - 10 : $seitenbreite - 30;
+            $kopf_mitte = ($kopf_links + $kopf_rechts) / 2;
+            $pdf->selectFont(PATH_TO_ADDONDIR . '/classlib/classes/pdf/fonts/Helvetica-Bold.afm');
+            $header1_groesse = $header1_pos[2];
+            while ($header1_groesse > 9 && $pdf->getTextWidth($header1_groesse,$header1_text) > $kopf_rechts - $kopf_links) {
+                $header1_groesse--;
+            }
             $pdf->setColor($header1_farbe[0],$header1_farbe[1],$header1_farbe[2]);
-            $pdf->addText($header1_pos[0],$header1_pos[1],$header1_pos[2],$header1_text);
-            //Linien Tabellenkopf
-            $pdf->setStrokeColor($kopflinie1_farbe[0],$kopflinie1_farbe[1],$kopflinie1_farbe[2],$kopflinie1_farbe[3]);
-            $pdf->setLineStyle($kopflinie1_style[0],$kopflinie1_style[1],$kopflinie1_style[2],[$kopflinie1_style[3][0],$kopflinie1_style[3][0]],$kopflinie1_style[4]);
-            $pdf->line($kopflinie1_pos[0],$kopflinie1_pos[1],$kopflinie1_pos[2],$kopflinie1_pos[3],$kopflinie1_pos[4]);
-            $pdf->setLineStyle($line_style_normal[0],$line_style_normal[1],$line_style_normal[2],[$line_style_normal[3][0],$line_style_normal[3][1]],$line_style_normal[4]);
-            $pdf->setStrokeColor($kopflinie2_farbe[0],$kopflinie2_farbe[1],$kopflinie2_farbe[2],$kopflinie2_farbe[3]);
-            $pdf->line($kopflinie2_pos[0],$kopflinie2_pos[1],$kopflinie2_pos[2],$kopflinie2_pos[3]);
+            $pdf->addText($kopf_mitte - $pdf->getTextWidth($header1_groesse,$header1_text) / 2,$header1_pos[1],$header1_groesse,$header1_text);
+            $pdf->selectFont(PATH_TO_ADDONDIR . '/classlib/classes/pdf/fonts/Helvetica.afm');
+            //Stand der Aktualisierung unter der Überschrift
+            $pdf->setColor($akt_farbe[0],$akt_farbe[1],$akt_farbe[2]);
+            $pdf->addText($kopf_mitte - $pdf->getTextWidth($akt_pos[2],$akt_text) / 2,$akt_pos[1],$akt_pos[2],$akt_text);
             //Linie unten
             $pdf->setStrokeColor($lastline_farbe[0],$lastline_farbe[1],$lastline_farbe[2],$lastline_farbe[3]);
             $pdf->line($lastline_pos[0],$lastline_pos[1],$lastline_pos[2],$lastline_pos[3]);
             //PDF-Version
             $pdf->setColor($pdfversion_farbe[0],$pdfversion_farbe[1],$pdfversion_farbe[2]);
             $pdf->addText($pdfversion_pos[0],$pdfversion_pos[1],$pdfversion_pos[2],$pdfversion_text);
-            //PDF-Erstellung
+            //PDF-Erstellung (rechtsbündig)
             $pdf->setColor($pdfcreate_farbe[0],$pdfcreate_farbe[1],$pdfcreate_farbe[2]);
-            $pdf->addText($pdfcreate_pos[0],$pdfcreate_pos[1],$pdfcreate_pos[2],$pdfcreate_text);
+            $pdf->addText($lastline_pos[2] - $pdf->getTextWidth($pdfcreate_pos[2],$pdfcreate_text),$pdfcreate_pos[1],$pdfcreate_pos[2],$pdfcreate_text);
+
+            //Spaltenüberschriften fett
+            $kopfkey = array_map(function ($name) {
+                return $name === '' ? '' : '<b>' . $name . '</b>';
+                },$kopfarray);
 
             //Spalten ausrichten
             $SpielOptionen = [
-                $kopfarray[0] => ['justification' => 'center'],
-                $kopfarray[4] => ['justification' => 'center'],
-                $kopfarray[6] => ['justification' => 'center'],
-                $kopfarray[8] => ['justification' => 'center'],
-                $kopfarray[9] => ['justification' => 'center']
+                $kopfkey[0] => ['justification' => 'center'],
+                $kopfkey[4] => ['justification' => 'center'],
+                $kopfkey[6] => ['justification' => 'center'],
+                $kopfkey[8] => ['justification' => 'center'],
+                $kopfkey[9] => ['justification' => 'center']
             ];
+
+            // feste Spaltenbreiten, damit alle Monatstabellen untereinander ausgerichtet sind
+            $tabellenbreite = $seitenbreite - ($pdf_format == 1 ? $pdf_rand1[2] + $pdf_rand1[3] : $pdf_rand0[2] + $pdf_rand0[3]);
+            if ($pdf_format == 1) {
+                $spaltenanteil = [0 => 0.05,1 => 0.05,2 => 0.09,3 => 0.06,4 => 0.19,5 => 0.03,6 => 0.19,7 => 0.07,8 => 0.12,9 => 0.15];
+            } else {
+                $spaltenanteil = [0 => 0.055,1 => 0.06,2 => 0.10,3 => 0.08,4 => 0.195,5 => 0.025,6 => 0.195,7 => 0.06,8 => 0.13,9 => 0.10];
+            }
+            if ($cfgliga != 1) {
+                unset($spaltenanteil[8]);
+            }
+            if ($cfgnotiz != 1) {
+                unset($spaltenanteil[9]);
+            }
+            $anteilsumme = array_sum($spaltenanteil);
+            foreach ($spaltenanteil as $spalte => $anteil) {
+                if ($kopfkey[$spalte] !== '') {
+                    $SpielOptionen[$kopfkey[$spalte]]['width'] = $tabellenbreite * $anteil / $anteilsumme;
+                }
+            }
 
             $pdf->restoreState();
             $pdf->closeObject();
             $pdf->addObject($all,'all');
+            //Seitenzahl in der Fußzeile (mittig)
+            $pdf->ezStartPageNumbers(($lastline_pos[0] + $lastline_pos[2]) / 2,$pdfcreate_pos[1],7,'center','{PAGENUM} / {TOTALPAGENUM}',1);
 
             //allg. PDF-Eigenschaften
             if ($pdf_format==1) {
-                $ZeilenproSeite = 30;
+                $ZeilenproSeite = 26;
             } else {
-                $ZeilenproSeite = 51;
+                $ZeilenproSeite = 42;
             }
 
             $SpielplanOptionen = [
                 'cols' => $SpielOptionen,
-                'titleFontSize' => 10,
-                'fontSize' => 8,
+                'titleFontSize' => 11,
+                'fontSize' => 9,
+                'rowGap' => 3,
+                'colGap' => 6,
+                'textCol' => [0.1,0.1,0.1],
+                'lineCol' => $farbe_linie,
                 'shaded' => $zfarbewechseln,'shadeCol' => $zfarbe1,'shadeCol2' => $zfarbe2,
-                'showLines' => 0,
+                'gridlines' => EZ_GRIDLINE_HEADERONLY | EZ_GRIDLINE_TABLE_H,
                 'showHeadings' => 1,
-                'protectRows' => $ZeilenproSeite
+                'width' => $seitenbreite - ($pdf_format == 1 ? $pdf_rand1[2] + $pdf_rand1[3] : $pdf_rand0[2] + $pdf_rand0[3]),
+                'protectRows' => 2
             ];
 
+            // Monatsüberschrift in Akzentfarbe, danach die Tabelle; die Überschrift bleibt mit den ersten Zeilen zusammen
+            $monatsTabelle = function (array $zeilen,string $titel,array $optionen) use ($pdf,$farbe_akzent) {
+                if (empty($zeilen)) {
+                    return;
+                }
+                if ($titel !== '') {
+                    $bedarf = (min(count($zeilen),3) + 1) * 17 + 34;
+                    $seitenanfang = $pdf->y >= $pdf->ez['pageHeight'] - $pdf->ez['topMargin'] - 1;
+                    if (!$seitenanfang) {
+                        if ($pdf->y - $bedarf < $pdf->ez['bottomMargin']) {
+                            $pdf->ezNewPage();
+                        } else {
+                            $pdf->ezSetDy(-12);
+                        }
+                    }
+                    $pdf->setColor($farbe_akzent[0],$farbe_akzent[1],$farbe_akzent[2]);
+                    $pdf->ezText('<b>' . $titel . '</b>',11,['justification' => 'left']);
+                    $pdf->ezSetDy(-3);
+                }
+                $pdf->ezTable($zeilen,'','',$optionen);
+            };
+
             // jetzt Daten v. Spielplan übernehmen
+            $pdfSpieltag = [];
             $spnr = 0;$zeilengesamt = 0;$zeilenspiele = 0;$monatneu = "";$monatalt = "";$monatanzahl = 0;
             for ($z = 1;$z<count($spielplan);$z++) {
                 if (isset($spielplan['spiel' . $z])) {
@@ -406,8 +469,7 @@ if ($filename != '') {
                     }
                     if ($useme) {
                         if ($monatneu !== $monatalt) {
-                            $SpielplanOptionen['protectRows'] = $zeilenspiele;
-                            $pdf->ezTable($pdfSpieltag,"",$monatalt,$SpielplanOptionen);
+                            $monatsTabelle($pdfSpieltag,$monatalt,$SpielplanOptionen);
                             ++$monatanzahl;
                             if ($monatanzahl>1 && $cfgseitejemonat==1) {
                                 $pdf->eznewpage();
@@ -417,8 +479,7 @@ if ($filename != '') {
                             $zeilenspiele = 0;
                         }
                         if ($zeilenspiele>$ZeilenproSeite) {
-                            $SpielplanOptionen['protectRows'] = $zeilenspiele;
-                            $pdf->ezTable($pdfSpieltag,"",$monatalt,$SpielplanOptionen);
+                            $monatsTabelle($pdfSpieltag,$monatalt,$SpielplanOptionen);
                             $pdfSpieltag = [];
                             $zeilenspiele = 0;
                         }
@@ -441,27 +502,29 @@ if ($filename != '') {
                         $datumout = $zeilenspiele==1 ? $datumtmp : $spielplan['spiel' . $z]['datum'];
                         $wotagout = $zeilenspiele==1 ? $wotagtmp : $spielplan['spiel' . $z]['wotag'];
                         $pdfSpiel = [
-                            $kopfarray[0] => $spnr,
-                            $kopfarray[10] => $wotagout,
-                            $kopfarray[2] => $datumout,
-                            $kopfarray[3] => $spielplan['spiel' . $z]['zeit'],
-                            $kopfarray[4] => $heim,
-                            $kopfarray[5] => $kopfarray[5],
-                            $kopfarray[6] => $gast,
-                            $kopfarray[7] => $spielplan['spiel' . $z]['tore']
+                            $kopfkey[0] => $spnr,
+                            $kopfkey[1] => $wotagout,
+                            $kopfkey[2] => $datumout,
+                            $kopfkey[3] => $spielplan['spiel' . $z]['zeit'],
+                            $kopfkey[4] => $heim,
+                            $kopfkey[5] => $kopfarray[5],
+                            $kopfkey[6] => $gast,
+                            $kopfkey[7] => $spielplan['spiel' . $z]['tore']
                         ];
                         if ($cfgliga==1) {
-                            $pdfSpiel[$kopfarray[8]] = $spielplan['spiel' . $z]['liga'];
+                            $pdfSpiel[$kopfkey[8]] = $spielplan['spiel' . $z]['liga'];
                         }
                         if ($cfgnotiz==1) {
-                            $pdfSpiel[$kopfarray[9]] = $spielplan['spiel' . $z]['notiz'];
+                            $pdfSpiel[$kopfkey[9]] = $spielplan['spiel' . $z]['notiz'];
                         }
 
                         $pdfSpieltag[] = $pdfSpiel;
                     } //useme
                 } //isset
             } //for
-            $pdf->ezTable($pdfSpieltag,"",$monatalt,$SpielplanOptionen);
+            if (!empty($pdfSpieltag)) {
+                $monatsTabelle($pdfSpieltag,$monatalt,$SpielplanOptionen);
+            }
         } //spiele>0
     } //file exists
 } //filename empty
