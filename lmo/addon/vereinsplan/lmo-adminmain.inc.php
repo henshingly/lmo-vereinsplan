@@ -25,12 +25,12 @@
   * - JoomlaWorks "Tabs & Slides" Module for Joomla! 1.5.x - Version 1.0
   *
   */
-  /*Vereinsplan-Addon*/
-  echo "&nbsp;";
-  if (($todo!="vereinsplanoptions")){
+/*Vereinsplan-Addon*/
+echo "&nbsp;";
+if (($todo!="vereinsplanoptions")) {
     echo "<a href='{$adda}vereinsplanoptions' onclick='return chklmolink();' title='{$text['vereinsplan'][7001]}'>{$text['vereinsplan'][7000]}</a>";
-  } else {
+} else {
     echo $text['vereinsplan'][7000];
-  }
-  /*Vereinsplan-Addon*/
+}
+/*Vereinsplan-Addon*/
 ?>

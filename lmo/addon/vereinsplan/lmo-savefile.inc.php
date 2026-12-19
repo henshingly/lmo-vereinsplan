@@ -25,18 +25,18 @@
   * - JoomlaWorks "Tabs & Slides" Module for Joomla! 1.5.x - Version 1.0
   *
   */
-        /* addon vereinsplan start */
-        $vereinsplansave=PATH_TO_ADDONDIR."/vereinsplan/createvereinsplan.php";
-        if ($lmtype==0 && file_exists($vereinsplansave) && isset($_POST['vereinsplan_plan_erstellen']) && ($_POST['vereinsplan_cfg_auswahl'] ?? '')!="") {
-          /*aktueller Vereinsplan generieren*/
-          $cfg_name=basename($_POST['vereinsplan_cfg_auswahl']);
-          /* force regeneration: reset the cache counters of this configuration */
-          @file_put_contents(PATH_TO_LMO.'/output/'.$cfg_name.'_count.txt', '0');
-          @file_put_contents(PATH_TO_LMO.'/output/'.$cfg_name.'_res_count.txt', '0');
-          include($vereinsplansave);
-          if ($vpRC==0) {
-            echo getMessage($text['vereinsplan'][7000].': '.$text['vereinsplan'][7142]);
-          }
-        }
-        /* addon vereinsplan end */
+/* addon vereinsplan start */
+$vereinsplansave = PATH_TO_ADDONDIR . "/vereinsplan/createvereinsplan.php";
+if ($lmtype==0 && file_exists($vereinsplansave) && isset($_POST['vereinsplan_plan_erstellen']) && ($_POST['vereinsplan_cfg_auswahl'] ?? '')!="") {
+    /*aktueller Vereinsplan generieren*/
+    $cfg_name = basename($_POST['vereinsplan_cfg_auswahl']);
+    /* force regeneration: reset the cache counters of this configuration */
+    @file_put_contents(PATH_TO_LMO . '/output/' . $cfg_name . '_count.txt', '0');
+    @file_put_contents(PATH_TO_LMO . '/output/' . $cfg_name . '_res_count.txt', '0');
+    include($vereinsplansave);
+    if ($vpRC==0) {
+        echo getMessage($text['vereinsplan'][7000] . ': ' . $text['vereinsplan'][7142]);
+    }
+}
+/* addon vereinsplan end */
 ?>

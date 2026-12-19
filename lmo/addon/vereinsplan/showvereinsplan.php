@@ -26,46 +26,48 @@
   *
   */
 if (!function_exists("getmicrotime")) {
-  function getmicrotime(){
-    list($usec, $sec) = explode(" ",microtime());
-    return ((float)$usec + (float)$sec);
-  }
+    function getmicrotime() {
+        list($usec, $sec) = explode(" ",microtime());
+        return ((float)$usec + (float)$sec);
+    }
 }
 
 $startzeit = getmicrotime();
 
-require(dirname(__FILE__).'/../../init.php');
+require(dirname(__FILE__) . '/../../init.php');
 
-$cfgoutput=isset($_REQUEST["cfg"])?preg_replace('/[^\p{L}\p{N}_\-]/u','',(string)$_REQUEST["cfg"]):'vereinsplan';
-if ($cfgoutput === '') {$cfgoutput='vereinsplan';}
-$showplan=isset($_REQUEST["planart"])?$_REQUEST["planart"]:'gesamt';
+$cfgoutput = isset($_REQUEST["cfg"])?preg_replace('/[^\p{L}\p{N}_\-]/u','',(string)$_REQUEST["cfg"]):'vereinsplan';
+if ($cfgoutput === '') {
+    $cfgoutput = 'vereinsplan';
+}
+$showplan = isset($_REQUEST["planart"])?$_REQUEST["planart"]:'gesamt';
 
 switch ($showplan) {
     case "heim":
         // Heimspielplan
-        $outext='H.txt';
+        $outext = 'H.txt';
         break;
     case "gast":
         // Auswärtsspielplan
-        $outext='A.txt';
+        $outext = 'A.txt';
         break;
     case "result":
         // Spielergebnisse
-        $outext='_res.txt';
+        $outext = '_res.txt';
         break;
     default:
-         // Gesamtspielplan
-        $outext='.txt';
+        // Gesamtspielplan
+        $outext = '.txt';
 }
 
-$ShowMe=PATH_TO_LMO.'/output/'.$cfgoutput.$outext;
+$ShowMe = PATH_TO_LMO . '/output/' . $cfgoutput . $outext;
 if (file_exists($ShowMe)) {
-  if ($vereinsplan_cache_file = fopen($ShowMe, "rb")) {
-    fpassthru($vereinsplan_cache_file);
-    fclose($vereinsplan_cache_file);
-  }
+    if ($vereinsplan_cache_file = fopen($ShowMe, "rb")) {
+        fpassthru($vereinsplan_cache_file);
+        fclose($vereinsplan_cache_file);
+    }
 } else {
-    echo getMessage($text['vereinsplan'][7130].' '.$showplan.': '.$cfgoutput.$outext,true);
-  }
+    echo getMessage($text['vereinsplan'][7130] . ' ' . $showplan . ': ' . $cfgoutput . $outext,true);
+}
 
 ?>
