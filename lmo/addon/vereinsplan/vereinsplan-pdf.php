@@ -15,20 +15,24 @@
   *
   * REMOVING OR CHANGING THE COPYRIGHT NOTICES IS NOT ALLOWED!
   *
-  * $Id: vereinsplan-pdf.php,v 1.1.2 2009/08/27 $
+  * $Id: vereinsplan-pdf.php,v 1.4.0 2026/12/19 $
   *
   * parms: cfg=<cfg:filename>            default: vereinsplan
   *        planart=gesamt | heim | gast  default: gesamt
   *        format=0 | 1                  default: 0 (Hochformat)
   *        page=0 | 1                    default: 1 (neue Seite pro Monat)
   */
-/** Vereinsplan 1.1.2
+/** Vereinsplan 1.4.0
   *
   * Credits:
   * Vereinsplan is based on and is used following
   * - LMO-Addon Viewer 4.0 Beta 3
   * - LMO-Addon TP 1.0 Spielplan
   * - JoomlaWorks "Tabs & Slides" Module for Joomla! 1.5.x - Version 1.0
+  * - R&OS pdf-php (Cezpdf), PDF-Klassenbibliothek des LMO ab Version 4.2.0
+  *
+  * Original: Tim Schumacher (2009/2010)
+  * Anpassung an LMO 4.2.0 / PHP 8: Dietmar Kersting (Henshingly)
   *
   */
 /** Changelog:
@@ -41,6 +45,11 @@
     13.09.2009  An LMO-Forum übergeben
     02.11.2010  Verwendet nun die LMO4-eigene PDF-Classlib
                 Dadurch unabhängig von PDF-Addon
+    29.11.2026  Version 1.4.0: Anpassung an LMO 4.2.0 und PHP 8
+                Verwendet die mit dem LMO (ab 4.2.0) ausgelieferte PDF-Klassenbibliothek
+    07.12.2026  Team-Icons über HTML_icon() statt der entfernten Funktionen
+    13.12.2026  Klare Fehlermeldung, wenn die PDF-Klassenbibliothek fehlt
+                Link in der Fußzeile auf die neue Projektseite geändert
   */
 
 

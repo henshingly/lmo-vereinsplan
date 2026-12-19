@@ -17,7 +17,7 @@
   *
   * $Id: createvereinsplan.php,v 1.3.0 2009/08/06 $
   */
-/** Vereinsplan 1.3.0
+/** Vereinsplan 1.4.0
   *
   * Credits:
   * Vereinsplan based on and uses following
@@ -37,11 +37,16 @@
     13.09.2009  An LMO-Forum übergeben
     23.11.2010  Version auf 1.3.0 gesetzt
                 Diverse Fehlerabfragen und neue Template-Variablen eingepflegt
+    29.11.2026  Version 1.4.0: Anpassung an LMO 4.2.0 und PHP 8 (Dietmar Kersting)
+                Einbindung in den Admin-Bereich über Hooks im LMO-Kern
+                Entfernte PHP-Funktionen ersetzt, Parameter abgesichert
   */
 
 
 function myown_sort($a, $b) {
-    if ($a == $b) return 0;
+    if ($a == $b) {
+        return 0;
+    }
     return ($a > $b) ? -1 : 1;
 }
 $MyAddonName='vereinsplan';

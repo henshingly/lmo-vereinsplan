@@ -15,6 +15,8 @@ Vereinsplan-Addon 1.4.0 für LMO 4.2.0
     (Cache wird zurückgesetzt)
   + Parameter cfg in showvereinsplan.php gegen Pfadangaben abgesichert
   + Fehlende bzw. beschädigte Bilddateien (Templates, Icons) korrigiert
+  + Quelltext-Kommentare (Credits, Changelog, Versionen) aktualisiert, alle
+    Kontrollstrukturen mit geschweiften Klammern geschrieben
 
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Aktuellste Version unter:

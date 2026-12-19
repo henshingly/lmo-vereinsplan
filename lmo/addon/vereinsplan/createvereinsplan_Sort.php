@@ -17,7 +17,7 @@
   *
    * $Id: createvereinsplan_Sort.php,v 1.3.0 2009/08/06 SVN:598 $
   */
-/** Vereinsplan 1.3.0
+/** Vereinsplan 1.4.0
   *
   * Credits:
   * Vereinsplan is based on and is used following
@@ -38,6 +38,9 @@
     30.11.2011  Version 1.3.0 an LMO-Forum übergeben
     12.12.2010  Forum-ID: 11281 backslash beseitigt, Verlinkungen überprüft
     29.01.2011  Forum-ID: 11322 Torfaktor bei Ergebnis berücksichtigt
+    29.11.2026  Version 1.4.0: Anpassung an LMO 4.2.0 und PHP 8 (Dietmar Kersting)
+                Einbindung in den Admin-Bereich über Hooks im LMO-Kern
+                Entfernte PHP-Funktionen ersetzt, Parameter abgesichert
   */
 
 $MyAddonName = 'vereinsplan';
@@ -61,7 +64,9 @@ function getNameWoTag($tag,$lang) {
  }
 }
 
-if (!defined('VEREINSPLAN_VERSIONSNUMMER'))  define('VEREINSPLAN_VERSIONSNUMMER',$MyAddonVersion);
+if (!defined('VEREINSPLAN_VERSIONSNUMMER')) {
+  define('VEREINSPLAN_VERSIONSNUMMER',$MyAddonVersion);
+}
 if (!defined('VEREINSPLAN_VERSION')) {
    define('VEREINSPLAN_VERSION','[<acronym title="VEREINSPLAN '.$MyAddonVersion.' &copy; LMO-Group">&copy;</acronym>]');
 }

@@ -18,7 +18,7 @@
   * $Id: lmo-adminvereinsplanoptions.php,v 1.3.0 2009/08/26 $
   *  - includes now sortable leagues (extract from lmo-dirlist.php)
   */
-/** Vereinsplan 1.3.0
+/** Vereinsplan 1.4.0
   *
   * Credits:
   * Vereinsplan based on and uses following
@@ -38,6 +38,9 @@
     23.11.2011  Version 1.3.0 gesetzt
                 Unterstützung weiterer Konfigurations-Parameter zur Formatsteuerung, z.B. Tabellen-Link
                 Unterstützung vieler LMO-Ausgabe-Variablen für Template-Dateien
+    29.11.2026  Version 1.4.0: Anpassung an LMO 4.2.0 und PHP 8 (Dietmar Kersting)
+                Einbindung in den Admin-Bereich über Hooks im LMO-Kern
+                Entfernte PHP-Funktionen ersetzt, Parameter abgesichert
   */
 
 require(dirname(__FILE__).'/../../init.php');
@@ -369,7 +372,9 @@ if ($pfad_exists) {
             if($ligadatei[$liga_counter]['liga_name']!="" &&
                $ligadatei[$liga_counter]['favorit']!="" &&
                $ligadatei[$liga_counter]['aktueller_spieltag']!="" &&
-               $ligadatei[$liga_counter]['anz_teams']!='')break;
+               $ligadatei[$liga_counter]['anz_teams']!='') {
+              break;
+            }
          }
         }
         fclose($datei);
@@ -387,7 +392,9 @@ if ($pfad_exists) {
   $_SESSION['liga_sort_direction']=isset($_REQUEST['liga_sort_direction'])?($_REQUEST['liga_sort_direction'] ?? ''):$liga_sort_direction;
   $subdir=str_replace(array('../','./'),array('',''),$subdir);
   usort($ligadatei,'cmp');
-  if (isset($_SESSION['liga_sort_direction']) && $_SESSION['liga_sort_direction']=='desc') $ligadatei=array_reverse($ligadatei);
+  if (isset($_SESSION['liga_sort_direction']) && $_SESSION['liga_sort_direction']=='desc') {
+    $ligadatei=array_reverse($ligadatei);
+  }
 
   $ligadatei_ok=array();
   $ligadatei_ok[0]=0;
@@ -1295,7 +1302,9 @@ if ($vereinsplan_form1 && !$vereinsplan_form2 && !$vereinsplan_form3) {
                       <?php $liga_checked=0; $ii=0;
                         foreach($ligadatei as $liga){
                         $ii++;
-                        if ($ii>$max) break;
+                        if ($ii>$max) {
+                          break;
+                        }
                         $checked ='';
                         if ($ligadatei_ok[$z-1]<>-1) {$checked = 'checked="checked" ';++$liga_checked;}
                       ?>
@@ -1320,9 +1329,13 @@ if ($vereinsplan_form1 && !$vereinsplan_form2 && !$vereinsplan_form3) {
                             ["CaseInsensitiveString","RoundSort", "timeStamp"]);
                       <?php } ?>
                       <?php  if (isset($_SESSION['liga_sort']) && isset($_SESSION['liga_sort_direction'])) {
-                            if ($sortprojection[$_SESSION['liga_sort']]>=0)echo "ligaTable.sort(".$sortprojection[$_SESSION['liga_sort']].",".$sortprojection[$_SESSION['liga_sort_direction']].");".chr(13);
+                            if ($sortprojection[$_SESSION['liga_sort']]>=0) {
+                              echo "ligaTable.sort(".$sortprojection[$_SESSION['liga_sort']].",".$sortprojection[$_SESSION['liga_sort_direction']].");".chr(13);
+                            }
                           } else {
-                            if ($sortprojection[$lmo_liga_sort]>=0) echo "ligaTable.sort(".$sortprojection[$lmo_liga_sort].",".$sortprojection[$lmo_liga_sort_direction].");".chr(13);
+                            if ($sortprojection[$lmo_liga_sort]>=0) {
+                              echo "ligaTable.sort(".$sortprojection[$lmo_liga_sort].",".$sortprojection[$lmo_liga_sort_direction].");".chr(13);
+                            }
                           }
                       ?>
                     </script>
@@ -1431,8 +1444,14 @@ if (!$vereinsplan_form3 && $vereinsplan_form2){
                          $ii=0; $spalte=0; $max=count($liga1->teams);
                          foreach ($liga1->teams as $mannschaft) {
                            $ii++;
-                           if ($ii>$max) break;
-                           $spalte++;if ($spalte > 3) $spalte=1; $ges_teams++;
+                           if ($ii>$max) {
+                             break;
+                           }
+                           $spalte++;
+                           if ($spalte > 3) {
+                             $spalte=1;
+                           }
+                           $ges_teams++;
                            //bestimmen, ob Liga-Team in cfg-Datei definiert ist
                            $fav_prev = -1;
                            if ($ligadatei_ok[$vereinsplanausgewaehlte_ligen[$i]-1]<>-1) {
@@ -1450,13 +1469,25 @@ if (!$vereinsplan_form3 && $vereinsplan_form2){
                            if ($ii==$ligenfavorit[$vereinsplanausgewaehlte_ligen[$i]]) {
                              $fav_highlight = ' style="color:blue;" ';
                            }
-                           if ($spalte==1) echo '<tr>'.chr(13).'<td class="nobr" align="left"'.$fav_highlight.'>';
-                           if ($spalte==2) echo '<td class="nobr" align="left"'.$fav_highlight.'>';
-                           if ($spalte==3) echo '<td class="nobr" align="left"'.$fav_highlight.'>';
+                           if ($spalte==1) {
+                             echo '<tr>'.chr(13).'<td class="nobr" align="left"'.$fav_highlight.'>';
+                           }
+                           if ($spalte==2) {
+                             echo '<td class="nobr" align="left"'.$fav_highlight.'>';
+                           }
+                           if ($spalte==3) {
+                             echo '<td class="nobr" align="left"'.$fav_highlight.'>';
+                           }
                            echo '<input type="checkbox" '.$fav_checked.' name="vereinsplant'.$ges_teams.'" value="'.$ligenfile[$vereinsplanausgewaehlte_ligen[$i]].'['.$ii.']"'.' onclick="cntChkActiv(this)">'.$mannschaft->name;
-                           if ($spalte==1) echo '</td>'.chr(13);
-                           if ($spalte==2) echo '</td>'.chr(13);
-                           if ($spalte==3) echo '</td>'.chr(13)."</tr>".chr(13);
+                           if ($spalte==1) {
+                             echo '</td>'.chr(13);
+                           }
+                           if ($spalte==2) {
+                             echo '</td>'.chr(13);
+                           }
+                           if ($spalte==3) {
+                             echo '</td>'.chr(13)."</tr>".chr(13);
+                           }
                          }
                          if ($spalte <3) {echo"</tr>";}
                      ?>
@@ -1528,7 +1559,9 @@ if (!$vereinsplan_form3 && $vereinsplan_form2){
 function cmp ($a1, $a2) {
   $sort=(isset($_SESSION['liga_sort']) && isset($a1[$_SESSION['liga_sort']]) && isset($a1[$_SESSION['liga_sort']]))?$_SESSION['liga_sort']:'liga_name';
   if (is_numeric($a1[$sort]) && is_numeric($a2[$sort])) {  //Numerischer Vergleich
-    if ($a2[$sort]==$a1[$sort]) return 0;
+    if ($a2[$sort]==$a1[$sort]) {
+      return 0;
+    }
     return ($a1[$sort]>$a2[$sort]) ? 1 : -1;
   }else{ //Stringvergleich
     $a1[$sort]=strtr($a1[$sort],"¥µÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ","YuAAAAAAACEEEEIIIIDNOOOOOOUUUUYsaaaaaaaceeeeiiiionoooooouuuuyy");

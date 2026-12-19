@@ -26,10 +26,16 @@
   * @version 1.4.0
   *
    */
-if (!defined('VEREINSPLAN_VERSIONSNUMMER'))  define('VEREINSPLAN_VERSIONSNUMMER','1.4.0');
+if (!defined('VEREINSPLAN_VERSIONSNUMMER')) {
+  define('VEREINSPLAN_VERSIONSNUMMER','1.4.0');
+}
 
-if (!defined('VEREINSPLAN_VERSION'))  define('VEREINSPLAN_VERSION','[<acronym title="Vereinsplan '.VEREINSPLAN_VERSIONSNUMMER.' &copy; LMO-Group">&copy;</acronym>]');
+if (!defined('VEREINSPLAN_VERSION')) {
+  define('VEREINSPLAN_VERSION','[<acronym title="Vereinsplan '.VEREINSPLAN_VERSIONSNUMMER.' &copy; LMO-Group">&copy;</acronym>]');
+}
 require_once(PATH_TO_ADDONDIR."/classlib/ini.php");
 
-if (!defined('VEREINSPLAN_VERSION')) define('VEREINSPLAN_VERSION',"VEREINSPLAN Version ".VEREINSPLAN_VERSION." Addon for LMO 4<BR>Copyright &#169; 2005 <a href=\"http://www.liga-manager-online.de/\">LMO-Group</a>");
+if (!defined('VEREINSPLAN_VERSION')) {
+  define('VEREINSPLAN_VERSION',"VEREINSPLAN Version ".VEREINSPLAN_VERSION." Addon for LMO 4<BR>Copyright &#169; 2005 <a href=\"http://www.liga-manager-online.de/\">LMO-Group</a>");
+}
 ?>
