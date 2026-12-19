@@ -36,6 +36,9 @@ Vereinsplan-Addon 1.4.0 für LMO 4.2.0
     Fremdbibliothek mehr; Option "MooTools-JS einbinden" heißt jetzt "Slider-JS einbinden"
   + JavaScript der Admin-Seiten (vereinsplan.js) neu geschrieben, die veraltete
     Bibliothek dhtml81.js (Netscape 4/IE 4) wird nicht mehr benötigt
+  + Stylesheets (css/vereinsplan/) modernisiert: CSS-Variablen für Farben und Schrift,
+    zusammengefasste Regeln, einheitliche Formatierung; nicht mehr benötigte
+    Tab-Regeln des Joomla-Moduls entfernt, Darstellung unverändert
 
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Aktuellste Version unter:

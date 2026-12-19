@@ -1,137 +1,594 @@
+/*
+ * Vereinsplan 1.4.0 - Stylesheet
+ *
+ * Aufbau:
+ *   1. Farben und Schrift (Variablen)
+ *   2. Ergebnisliste
+ *   3. Tabellen-Rahmen
+ *   4. Kopfzeilen
+ *   5. Inhaltszeilen
+ *   6. Info- und Fußzeilen, Menü
+ *   7. Links und Popup
+ */
 
-  .result *            {font-family: Verdana, Geneva, Arial, Helvetica, sans-serif; font-size: 11px;}
-  .result       {background-color:#B40000;}
-  .result a             {text-decoration: none; color: black;}
-  .result a:visited        {text-decoration: none; color: black;}
-  .result table             {background-color:#c0c0c0; color:black;}
-  .result h1             {font-size: 8px; color:black;}
-  .result .vRow             {white-space:nowrap; background-color:#FFFFE0; color:black;}
+/* ---------- 1. Farben und Schrift ---------- */
+:root {
+    --vp-font: Verdana, Arial, Helvetica, sans-serif;
+    --vp-bg: #d0f0f0;
+    --vp-bg-alt: #ececec;
+    --vp-bg-hover: #ffff00;
+    --vp-navy: #000066;
+    --vp-yellow: #ffff99;
+    --vp-text: #000000;
+    --vp-text-head: #003366;
+    --vp-border: #808080;
+}
 
-  body                     {background-color:#FFFFFF; }
+body {
+    background-color: #ffffff;
+}
 
-  .Tab_Basis               { width:60%; background-color:#D0F0F0; border-style:outset; border-width:1px; padding:1px; margin:0px;}
-  .Tab_Kopf1               { width:100%; background-color:#000066; border-style:solid; border-width:1px; border-collapse:collapse; padding:2px;  margin:0px;}
-  .Tab_Plan_Menu           { width:100%; padding:1px; margin:0px; border-width:0px;}
-  .Tab_Slider_Menu         { width:100%; padding:1px; margin:0px; border-width:0px;}
-  .Tab_Inhalt0             { background-color:#D0F0F0; border-style:solid; border-width:1px; border-collapse:collapse; }
-  .Tab_Inhalt1             { width:100%; padding:1px; margin:1px; border-style:solid; border-width:1px; background-color:#D0F0F0; border-collapse:collapse; }
-  .Tab_Inhalt2             { width:100%; border-style:none;  border-width:0px; background-color:#D0F0F0; border-collapse:collapse; border-color:#808080; }
-  .Tab_Fuss                { padding:0px; margin:0px; width:100%; border-style:none;  border-width:0px; }
-  .Tab_Info                { width:600px; background-color:#FFFFFF; border-style:none; border-width:0px; margin:auto;}
-  .Tab_InfoInhalt          { width:100%;  background-color:#FFFFFF; border-collapse:collapse; border-style:none; border-width:1px; }
+/* ---------- 2. Ergebnisliste ---------- */
+.result * {
+    font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+    font-size: 11px;
+}
 
-  th.Kopf1_Zelle           { font-family:Verdana, Arial, Helvetica, sans-serif; font-size:9pt; font-weight:bold; background-color:#000066; color:#FFFF99; }
-  th.Kopf1_ZelleLinks      { width:50%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:9pt; font-weight:bold; background-color:#000066; color:#FFFF99; text-align:center; }
-  th.Kopf1_ZelleRechts     { width:50%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:9pt; font-weight:bold; background-color:#000066; color:#FFFF99; text-align:center; }
+.result {
+    background-color: #b40000;
+}
 
-  tr.BackColor1            { background-color:#D0F0F0;}
-  tr.BackColor1:hover      { background-color:#FFFF00;}
-  tr.BackColor2            { background-color:#ECECEC;}
-  tr.BackColor2:hover      { background-color:#FFFF00;}
+.result a,
+.result a:visited {
+    text-decoration: none;
+    color: black;
+}
 
-  td.Zelle_Basis           { width:100%;}
-  td.Zelle_Inhalt1         { width:100%;}
-  td.Kopf2_Rang            { font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U               { border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_Nr            { width:3%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_Wt            { width:4%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_Da            { width:7%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_Ze            { width:6%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_Url           { width:2%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_T             { width:25%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_TL            { width:31%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_TH            { width:24%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_TF            { width:15%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_Img           { width:2%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_Tr            { width:2%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_To            { width:7%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_TG            { width:15%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_L             { width:18%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_LI            { width:6%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_LN            { width:12%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_MN            { width:10%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_N             { width:5%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_No            { width:3%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_U_B             { width:2%; border-style:solid; border-width:0px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_OU              { border-style:solid; border-width:1px 0px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_OUL             { border-style:solid; border-width:1px 0px 1px 1px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.Kopf2_OUR             { border-style:solid; border-width:1px 1px 1px 0px; font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT: bold; FONT-SIZE: 8pt; COLOR: #003366; text-align: center; }
-  td.KreuzInfo             { background-color:#D0F0F0; border-style:none; border-width:0px; width:100%;  border-color:#808080; border-collapse:collapse; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:7pt; font-weight:normal; color:#000000; text-align:left; }
-  td.inhalt                { background-color:#D0F0F0; border-style:solid; border-width:1px; border-color:#808080; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center; }
-  td.fav                   { border-width:0px; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:bold; color:#000000; text-align:center; }
+.result table {
+    background-color: #c0c0c0;
+    color: black;
+}
 
-  td.xinhalt               { font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_Nr            { width:3%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_Wt            { width:4%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_Da            { width:7%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_Ze            { width:6%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_Url           { width:2%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_T             { width:24%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_TH            { width:24%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  .xinhalt_TH a:visited    { text-decoration:underline; }
-  td.xinhalt_TG            { width:24%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  .xinhalt_TG a:visited    { text-decoration:underline; }
-  td.xinhalt_TF            { width:15%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  .xinhalt_TF a:visited    { text-decoration:underline; }
-  td.xinhalt_TL            { width:31%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_Img           { width:2%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_Tr            { width:2%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_Tr_r          { width:2%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:right;}
-  td.xinhalt_To            { width:7%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_L             { width:18%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_LI            { width:6%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_LN            { width:12%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  .xinhalt_LN a:visited    { text-decoration:underline; }
-  td.xinhalt_MN            { width:10%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  .xinhalt_MN a:visited    { text-decoration:underline; }
-  td.xinhalt_N             { width:5%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  .xinhalt_N a:visited     { text-decoration:underline; }
-  td.xinhalt_No            { width:3%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.xinhalt_B             { width:2%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center;  white-space:nowrap;}
-  td.sptzeile              { width:60%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center; border-style:solid; border-width:1px; border-color:#808080; }
-  td.kwzeile               { width:100%; height:1px; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:0pt; font-weight:normal; color:#000000; text-align:center; border-top-style:dotted; border-width:thin; border-color:#808080; }
-  td.xfav                  { font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:bold; color:#000000; text-align:center; }
+.result h1 {
+    font-size: 8px;
+    color: black;
+}
 
-  td.akt                   { font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT:normal; FONT-SIZE:8pt; COLOR:#003366; text-align:center; }
-  .infoL                   { font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT:normal; FONT-SIZE:7pt; COLOR:#003366; text-align:left; }
-  .infoR                   { font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT:normal; FONT-SIZE:7pt; COLOR:#003366; text-align:right; }
-  .infoFL                  { font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT:bold; FONT-SIZE:8pt; background-color:#000066; COLOR:#FFFF99; text-align:center; }
-  .infoFR                  { font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT:bold; FONT-SIZE:8pt; background-color:#FF4C00; COLOR:#FFFF99; text-align:center; }
-  .fehler                  { font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT:bold; FONT-SIZE:9pt; background-color:#FF0000; COLOR:#FFFF99; text-align:center; }
-  .infoR a      {color:blue; }
-  .infoR a:visited         {color:blue; text-decoration:none; }
+.result .vRow {
+    white-space: nowrap;
+    background-color: #ffffe0;
+    color: black;
+}
 
-  td.fk1                   { border-style:solid; border-width:1px; border-color:#808080;font-family:Verdana, Arial, Helvetica, sans-serif; FONT-SIZE:7pt; COLOR:#000000; text-align:center; }
-  td.fkfav                 { font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT:bold; FONT-SIZE:7pt; background-color:#000066; COLOR:#FFFFFF; text-align:center; }
-  td.fkleer                { font-family:Verdana, Arial, Helvetica, sans-serif; background-color:#999999; FONT-WEIGHT:bold; FONT-SIZE:8pt; COLOR:#000000; text-align:center; }
+/* ---------- 3. Tabellen-Rahmen ---------- */
+.Tab_Basis {
+    width: 60%;
+    background-color: var(--vp-bg);
+    border-style: outset;
+    border-width: 1px;
+    padding: 1px;
+    margin: 0;
+}
 
-  td.headline              { font-family:Verdana, Arial, Helvetica, sans-serif; FONT-WEIGHT:bold; FONT-SIZE:10pt; text-align:center; }
-  td.topmenu               { width:34%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:right; }
+.Tab_Kopf1 {
+    width: 100%;
+    background-color: var(--vp-navy);
+    border-style: solid;
+    border-width: 1px;
+    border-collapse: collapse;
+    padding: 2px;
+    margin: 0;
+}
 
-  td.seltext               { font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center; }
-  td.chktext               { width:33%; font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:center; }
-  .chktext a      {color:blue; }
-  .chktext a:visited       {color:blue; text-decoration:none; }
-  td.chgview               { font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#000000; text-align:left; }
-  td.chgview:hover         { font-family:Verdana, Arial, Helvetica, sans-serif; font-size:8pt; font-weight:normal; color:#FFFF00; text-align:left; }
-  select.sel1              { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 8pt; font-weight: normal; color: #000000; text-align:justify;}
+.Tab_Plan_Menu,
+.Tab_Slider_Menu {
+    width: 100%;
+    padding: 1px;
+    margin: 0;
+    border-width: 0;
+}
 
-  img.slideimg             { width:16px; height:16px; vertical-align:middle;}
-  img        {border: none;}
-  a.menu:hover             {font-weight:bold;}
-  a                        {color:black; }
-  a span.popup,
-  a:link span.popup        {display: none;}
-  a:visited                {color:black; text-decoration:none; }
+.Tab_Inhalt0 {
+    background-color: var(--vp-bg);
+    border-style: solid;
+    border-width: 1px;
+    border-collapse: collapse;
+}
 
-  a:hover span.popup       { display: inline; font-size:90%; position: absolute;
-                             background: #FFFF00 repeat; color: #000000;
-                             border-style:solid; border-width:1px;
-                             /*  width: 15em;   */
-                             margin: -0.5em 0 0 -5em;
-                             padding: 0.2em; z-index: 999;
-                             white-space:normal; text-decoration:none !important; text-align:left;
-                           }
+.Tab_Inhalt1 {
+    width: 100%;
+    padding: 1px;
+    margin: 1px;
+    border-style: solid;
+    border-width: 1px;
+    background-color: var(--vp-bg);
+    border-collapse: collapse;
+}
 
-  a:hover>span.popup       { width:auto; /*  max-width:15em; */ }
+.Tab_Inhalt2 {
+    width: 100%;
+    border-style: none;
+    border-width: 0;
+    background-color: var(--vp-bg);
+    border-collapse: collapse;
+    border-color: var(--vp-border);
+}
 
+.Tab_Fuss {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    border-style: none;
+    border-width: 0;
+}
+
+.Tab_Info {
+    width: 600px;
+    background-color: #ffffff;
+    border-style: none;
+    border-width: 0;
+    margin: auto;
+}
+
+.Tab_InfoInhalt {
+    width: 100%;
+    background-color: #ffffff;
+    border-collapse: collapse;
+    border-style: none;
+    border-width: 1px;
+}
+
+/* ---------- 4. Kopfzeilen ---------- */
+
+/* Kopfzeile 1: Titel */
+th.Kopf1_Zelle,
+th.Kopf1_ZelleLinks,
+th.Kopf1_ZelleRechts {
+    font-family: var(--vp-font);
+    font-size: 9pt;
+    font-weight: bold;
+    background-color: var(--vp-navy);
+    color: var(--vp-yellow);
+}
+
+th.Kopf1_ZelleLinks,
+th.Kopf1_ZelleRechts {
+    width: 50%;
+    text-align: center;
+}
+
+/* Zeilenfarben, Hover */
+tr.BackColor1 {
+    background-color: var(--vp-bg);
+}
+
+tr.BackColor2 {
+    background-color: var(--vp-bg-alt);
+}
+
+tr.BackColor1:hover,
+tr.BackColor2:hover {
+    background-color: var(--vp-bg-hover);
+}
+
+td.Zelle_Basis,
+td.Zelle_Inhalt1 {
+    width: 100%;
+}
+
+/* Kopfzeile 2: Spaltenüberschriften */
+td.Kopf2_Rang,
+td.Kopf2_U,
+td.Kopf2_U_Nr,
+td.Kopf2_U_Wt,
+td.Kopf2_U_Da,
+td.Kopf2_U_Ze,
+td.Kopf2_U_Url,
+td.Kopf2_U_T,
+td.Kopf2_U_TL,
+td.Kopf2_U_TH,
+td.Kopf2_U_TF,
+td.Kopf2_U_Img,
+td.Kopf2_U_Tr,
+td.Kopf2_U_To,
+td.Kopf2_U_TG,
+td.Kopf2_U_L,
+td.Kopf2_U_LI,
+td.Kopf2_U_LN,
+td.Kopf2_U_MN,
+td.Kopf2_U_N,
+td.Kopf2_U_No,
+td.Kopf2_U_B,
+td.Kopf2_OU,
+td.Kopf2_OUL,
+td.Kopf2_OUR {
+    font-family: var(--vp-font);
+    font-weight: bold;
+    font-size: 8pt;
+    color: var(--vp-text-head);
+    text-align: center;
+}
+
+/* Linie unter der Überschrift */
+td.Kopf2_U,
+td.Kopf2_U_Nr,
+td.Kopf2_U_Wt,
+td.Kopf2_U_Da,
+td.Kopf2_U_Ze,
+td.Kopf2_U_Url,
+td.Kopf2_U_T,
+td.Kopf2_U_TL,
+td.Kopf2_U_TH,
+td.Kopf2_U_TF,
+td.Kopf2_U_Img,
+td.Kopf2_U_Tr,
+td.Kopf2_U_To,
+td.Kopf2_U_TG,
+td.Kopf2_U_L,
+td.Kopf2_U_LI,
+td.Kopf2_U_LN,
+td.Kopf2_U_MN,
+td.Kopf2_U_N,
+td.Kopf2_U_No,
+td.Kopf2_U_B {
+    border-style: solid;
+    border-width: 0 0 1px 0;
+}
+
+/* Linien oben und unten (links/rechts mit Rand) */
+td.Kopf2_OU,
+td.Kopf2_OUL,
+td.Kopf2_OUR {
+    border-style: solid;
+}
+
+td.Kopf2_OU {
+    border-width: 1px 0 1px 0;
+}
+
+td.Kopf2_OUL {
+    border-width: 1px 0 1px 1px;
+}
+
+td.Kopf2_OUR {
+    border-width: 1px 1px 1px 0;
+}
+
+/* Spaltenbreiten (Kopf und Inhalt) */
+td.Kopf2_U_Nr,  td.xinhalt_Nr  { width: 3%; }
+td.Kopf2_U_Wt,  td.xinhalt_Wt  { width: 4%; }
+td.Kopf2_U_Da,  td.xinhalt_Da  { width: 7%; }
+td.Kopf2_U_Ze,  td.xinhalt_Ze  { width: 6%; }
+td.Kopf2_U_Url, td.xinhalt_Url { width: 2%; }
+td.Kopf2_U_T                   { width: 25%; }
+td.xinhalt_T                   { width: 24%; }
+td.Kopf2_U_TL,  td.xinhalt_TL  { width: 31%; }
+td.Kopf2_U_TH,  td.xinhalt_TH  { width: 24%; }
+td.Kopf2_U_TF,  td.xinhalt_TF  { width: 15%; }
+td.Kopf2_U_Img, td.xinhalt_Img { width: 2%; }
+td.Kopf2_U_Tr,  td.xinhalt_Tr  { width: 2%; }
+td.Kopf2_U_To,  td.xinhalt_To  { width: 7%; }
+td.Kopf2_U_TG                  { width: 15%; }
+td.xinhalt_TG                  { width: 24%; }
+td.Kopf2_U_L,   td.xinhalt_L   { width: 18%; }
+td.Kopf2_U_LI,  td.xinhalt_LI  { width: 6%; }
+td.Kopf2_U_LN,  td.xinhalt_LN  { width: 12%; }
+td.Kopf2_U_MN,  td.xinhalt_MN  { width: 10%; }
+td.Kopf2_U_N,   td.xinhalt_N   { width: 5%; }
+td.Kopf2_U_No,  td.xinhalt_No  { width: 3%; }
+td.Kopf2_U_B,   td.xinhalt_B   { width: 2%; }
+td.xinhalt_Tr_r                { width: 2%; }
+
+/* ---------- 5. Inhaltszeilen ---------- */
+td.KreuzInfo {
+    background-color: var(--vp-bg);
+    border-style: none;
+    border-width: 0;
+    width: 100%;
+    border-color: var(--vp-border);
+    border-collapse: collapse;
+    font-family: var(--vp-font);
+    font-size: 7pt;
+    font-weight: normal;
+    color: var(--vp-text);
+    text-align: left;
+}
+
+td.inhalt {
+    background-color: var(--vp-bg);
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--vp-border);
+    font-family: var(--vp-font);
+    font-size: 8pt;
+    font-weight: normal;
+    color: var(--vp-text);
+    text-align: center;
+}
+
+td.fav {
+    border-width: 0;
+    font-family: var(--vp-font);
+    font-size: 8pt;
+    font-weight: bold;
+    color: var(--vp-text);
+    text-align: center;
+}
+
+td.xfav {
+    font-family: var(--vp-font);
+    font-size: 8pt;
+    font-weight: bold;
+    color: var(--vp-text);
+    text-align: center;
+}
+
+/* Spielzeilen */
+td.xinhalt,
+td.xinhalt_Nr,
+td.xinhalt_Wt,
+td.xinhalt_Da,
+td.xinhalt_Ze,
+td.xinhalt_Url,
+td.xinhalt_T,
+td.xinhalt_TH,
+td.xinhalt_TG,
+td.xinhalt_TF,
+td.xinhalt_TL,
+td.xinhalt_Img,
+td.xinhalt_Tr,
+td.xinhalt_Tr_r,
+td.xinhalt_To,
+td.xinhalt_L,
+td.xinhalt_LI,
+td.xinhalt_LN,
+td.xinhalt_MN,
+td.xinhalt_N,
+td.xinhalt_No,
+td.xinhalt_B {
+    font-family: var(--vp-font);
+    font-size: 8pt;
+    font-weight: normal;
+    color: var(--vp-text);
+    text-align: center;
+    white-space: nowrap;
+}
+
+td.xinhalt_Tr_r {
+    text-align: right;
+    white-space: normal;
+}
+
+.xinhalt_TH a:visited,
+.xinhalt_TG a:visited,
+.xinhalt_TF a:visited,
+.xinhalt_LN a:visited,
+.xinhalt_MN a:visited,
+.xinhalt_N a:visited {
+    text-decoration: underline;
+}
+
+/* Spieltag-Zeile und Kalenderwochen-Linie */
+td.sptzeile {
+    width: 60%;
+    font-family: var(--vp-font);
+    font-size: 8pt;
+    font-weight: normal;
+    color: var(--vp-text);
+    text-align: center;
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--vp-border);
+}
+
+td.kwzeile {
+    width: 100%;
+    height: 1px;
+    font-family: var(--vp-font);
+    font-size: 0;
+    font-weight: normal;
+    color: var(--vp-text);
+    text-align: center;
+    border-top-style: dotted;
+    border-width: thin;
+    border-color: var(--vp-border);
+}
+
+/* ---------- 6. Info- und Fußzeilen, Menü ---------- */
+td.akt {
+    font-family: var(--vp-font);
+    font-weight: normal;
+    font-size: 8pt;
+    color: var(--vp-text-head);
+    text-align: center;
+}
+
+.infoL,
+.infoR {
+    font-family: var(--vp-font);
+    font-weight: normal;
+    font-size: 7pt;
+    color: var(--vp-text-head);
+}
+
+.infoL {
+    text-align: left;
+}
+
+.infoR {
+    text-align: right;
+}
+
+.infoFL,
+.infoFR {
+    font-family: var(--vp-font);
+    font-weight: bold;
+    font-size: 8pt;
+    color: var(--vp-yellow);
+    text-align: center;
+}
+
+.infoFL {
+    background-color: var(--vp-navy);
+}
+
+.infoFR {
+    background-color: #ff4c00;
+}
+
+.fehler {
+    font-family: var(--vp-font);
+    font-weight: bold;
+    font-size: 9pt;
+    background-color: #ff0000;
+    color: var(--vp-yellow);
+    text-align: center;
+}
+
+.infoR a {
+    color: blue;
+}
+
+.infoR a:visited {
+    color: blue;
+    text-decoration: none;
+}
+
+td.fk1 {
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--vp-border);
+    font-family: var(--vp-font);
+    font-size: 7pt;
+    color: var(--vp-text);
+    text-align: center;
+}
+
+td.fkfav {
+    font-family: var(--vp-font);
+    font-weight: bold;
+    font-size: 7pt;
+    background-color: var(--vp-navy);
+    color: #ffffff;
+    text-align: center;
+}
+
+td.fkleer {
+    font-family: var(--vp-font);
+    background-color: #999999;
+    font-weight: bold;
+    font-size: 8pt;
+    color: var(--vp-text);
+    text-align: center;
+}
+
+td.headline {
+    font-family: var(--vp-font);
+    font-weight: bold;
+    font-size: 10pt;
+    text-align: center;
+}
+
+td.topmenu {
+    width: 34%;
+    font-family: var(--vp-font);
+    font-size: 8pt;
+    font-weight: normal;
+    color: var(--vp-text);
+    text-align: right;
+}
+
+td.seltext {
+    font-family: var(--vp-font);
+    font-size: 8pt;
+    font-weight: normal;
+    color: var(--vp-text);
+    text-align: center;
+}
+
+td.chktext {
+    width: 33%;
+    font-family: var(--vp-font);
+    font-size: 8pt;
+    font-weight: normal;
+    color: var(--vp-text);
+    text-align: center;
+}
+
+.chktext a {
+    color: blue;
+}
+
+.chktext a:visited {
+    color: blue;
+    text-decoration: none;
+}
+
+td.chgview {
+    font-family: var(--vp-font);
+    font-size: 8pt;
+    font-weight: normal;
+    color: var(--vp-text);
+    text-align: left;
+}
+
+td.chgview:hover {
+    color: var(--vp-bg-hover);
+}
+
+select.sel1 {
+    font-family: var(--vp-font);
+    font-size: 8pt;
+    font-weight: normal;
+    color: var(--vp-text);
+    text-align: justify;
+}
+
+img.slideimg {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+}
+
+/* ---------- 7. Links und Popup ---------- */
+img {
+    border: none;
+}
+
+a {
+    color: black;
+}
+
+a:visited {
+    color: black;
+    text-decoration: none;
+}
+
+a.menu:hover {
+    font-weight: bold;
+}
+
+a span.popup,
+a:link span.popup {
+    display: none;
+}
+
+a:hover span.popup {
+    display: inline;
+    font-size: 90%;
+    position: absolute;
+    background: var(--vp-bg-hover) repeat;
+    color: #000000;
+    border-style: solid;
+    border-width: 1px;
+    margin: -0.5em 0 0 -5em;
+    padding: 0.2em;
+    z-index: 999;
+    white-space: normal;
+    text-decoration: none !important;
+    text-align: left;
+}
+
+a:hover > span.popup {
+    width: auto;
+}
