@@ -35,7 +35,7 @@
 7042=Výstupní soubory
 7043=Zobrazení slider
 7044=Vytvořit soubory na konci
-7045=Zahrnout MooTools JS
+7045=Zahrnout Slider-JS
 7046=Zobrazit ikonu poznámky
 7047=Poznámka
 7048=Zpráva

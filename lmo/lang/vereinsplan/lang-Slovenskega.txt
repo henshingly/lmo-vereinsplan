@@ -35,7 +35,7 @@
 7042=Izhodne datoteke
 7043=Prikaz drsnika
 7044=Ustvari datoteke na koncu
-7045=Vključi MooTools JS
+7045=Vključi Slider-JS
 7046=Prikaži ikono opombe
 7047=Opomba
 7048=Poročilo

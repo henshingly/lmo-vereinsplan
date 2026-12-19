@@ -35,7 +35,7 @@
 7042=Ausgabe-Dateien
 7043=Slider-Ansicht
 7044=Dateien am Ende erstellen
-7045=MooTools-JS einbinden
+7045=Slider-JS einbinden
 7046=Notiz-Icon anzeigen
 7047=Notiz
 7048=Bericht

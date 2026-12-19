@@ -35,7 +35,7 @@
 7042=Kimeneti fájlok
 7043=Csúszkás nézet
 7044=Fájlok létrehozása a végén
-7045=MooTools JS beillesztése
+7045=Slider-JS beillesztése
 7046=Jegyzet ikon megjelenítése
 7047=Jegyzet
 7048=Jelentés

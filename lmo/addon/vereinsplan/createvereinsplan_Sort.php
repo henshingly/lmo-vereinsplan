@@ -739,7 +739,7 @@ if ($xx_tmpNr>=0) {
                 $EventId = $JahrNeu . $MonatAltG;
                 $EventHide = sprintf("%04d",$JahrNeu . $MonatAltG);
                 $EventHideG .= ',"' . $EventHide . '"';
-                $EventzeileG .= "window.addEvent('domready', function(){ fplan_" . $EventId . " = new Fx.Slide('plan_" . $EventId . "' ); if (show=='" . $EventHide . "' || show=='9999') {fplan_" . $EventId . ".show();} else {fplan_" . $EventId . ".hide();}  $('toggleplan_" . $EventId . "').addEvent('mousedown', function(e){ e = new Event(e); fplan_" . $EventId . ".toggle(); e.stop(); }); });" . "\n";
+                $EventzeileG .= "document.addEventListener('DOMContentLoaded', function(){ fplan_" . $EventId . " = new VpSlide('plan_" . $EventId . "' ); if (show=='" . $EventHide . "' || show=='9999') {fplan_" . $EventId . ".show();} else {fplan_" . $EventId . ".hide();}  document.getElementById('toggleplan_" . $EventId . "').addEventListener('mousedown', function(e){ fplan_" . $EventId . ".toggle(); e.preventDefault(); }); });" . "\n";
 
                 if ($Slider==1) { //Slider-Ausgabe
                     if ($SpNr>0 ) {
@@ -991,7 +991,7 @@ if ($xx_tmpNr>=0) {
                     $EventId = $JahrNeu . $MonatAltH;
                     $EventHide = sprintf("%04d",$JahrNeu . $MonatAltH);
                     $EventHideH .= ',"' . $EventHide . '"';
-                    $EventzeileH .= "window.addEvent('domready', function(){ fplan_" . $EventId . " = new Fx.Slide('plan_" . $EventId . "' ); if (show=='" . $EventHide . "' || show=='9999') {fplan_" . $EventId . ".show();} else {fplan_" . $EventId . ".hide();}  $('toggleplan_" . $EventId . "').addEvent('mousedown', function(e){ e = new Event(e); fplan_" . $EventId . ".toggle(); e.stop(); }); });" . "\n";
+                    $EventzeileH .= "document.addEventListener('DOMContentLoaded', function(){ fplan_" . $EventId . " = new VpSlide('plan_" . $EventId . "' ); if (show=='" . $EventHide . "' || show=='9999') {fplan_" . $EventId . ".show();} else {fplan_" . $EventId . ".hide();}  document.getElementById('toggleplan_" . $EventId . "').addEventListener('mousedown', function(e){ fplan_" . $EventId . ".toggle(); e.preventDefault(); }); });" . "\n";
 
                     if ($Slider==1) { //Slider-Ausgabe
                         if ($SpNrH>0 ) {
@@ -1237,7 +1237,7 @@ if ($xx_tmpNr>=0) {
                     $EventId = $JahrNeu . $MonatAltA;
                     $EventHide = sprintf("%04d",$JahrNeu . $MonatAltA);
                     $EventHideA .= ',"' . $EventHide . '"';
-                    $EventzeileA .= "window.addEvent('domready', function(){ fplan_" . $EventId . " = new Fx.Slide('plan_" . $EventId . "' ); if (show=='" . $EventHide . "' || show=='9999') {fplan_" . $EventId . ".show();} else {fplan_" . $EventId . ".hide();}  $('toggleplan_" . $EventId . "').addEvent('mousedown', function(e){ e = new Event(e); fplan_" . $EventId . ".toggle(); e.stop(); }); });" . "\n";
+                    $EventzeileA .= "document.addEventListener('DOMContentLoaded', function(){ fplan_" . $EventId . " = new VpSlide('plan_" . $EventId . "' ); if (show=='" . $EventHide . "' || show=='9999') {fplan_" . $EventId . ".show();} else {fplan_" . $EventId . ".hide();}  document.getElementById('toggleplan_" . $EventId . "').addEventListener('mousedown', function(e){ fplan_" . $EventId . ".toggle(); e.preventDefault(); }); });" . "\n";
 
                     if ($Slider==1) { //Slider-Ausgabe
                         if ($SpNrA>0 ) {

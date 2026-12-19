@@ -35,7 +35,7 @@
 7042=Utdatafiler
 7043=Sliderviser
 7044=Opprett filer til slutt
-7045=Ta med MooTools-JS
+7045=Ta med Slider-JS
 7046=Vis notatikon
 7047=Notat
 7048=Kamprapport

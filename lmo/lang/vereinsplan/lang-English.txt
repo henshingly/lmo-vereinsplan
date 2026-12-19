@@ -35,7 +35,7 @@
 7042=Output files
 7043=Slider view
 7044=Create files at the end
-7045=Include MooTools JS
+7045=Include Slider-JS
 7046=Show note icon
 7047=Note
 7048=Report

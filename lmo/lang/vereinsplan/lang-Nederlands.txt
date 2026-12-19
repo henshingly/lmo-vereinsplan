@@ -35,7 +35,7 @@
 7042=Uitvoerbestanden
 7043=Sliderweergave
 7044=Bestanden aan het einde aanmaken
-7045=MooTools-JS insluiten
+7045=Slider-JS insluiten
 7046=Notitie-icoon tonen
 7047=Notitie
 7048=Verslag

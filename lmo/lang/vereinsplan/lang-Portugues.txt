@@ -35,7 +35,7 @@
 7042=Ficheiros de saída
 7043=Vista deslizante
 7044=Criar os ficheiros no fim
-7045=Incluir MooTools JS
+7045=Incluir Slider-JS
 7046=Mostrar ícone de nota
 7047=Nota
 7048=Relatório

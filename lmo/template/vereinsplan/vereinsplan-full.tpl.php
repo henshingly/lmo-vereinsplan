@@ -13,7 +13,7 @@
 <style type="text/css" media="screen">
         @import "<!--urlCss1-->/<!--BasisCssNameSlider-->_slides.css";
 </style>
-<!-- BEGIN MooTools --><script type="text/javascript" src="<!--urlVereinsJs-->/mootools.js"></script><!-- END MooTools -->
+<!-- BEGIN MooTools --><script type="text/javascript" src="<!--urlVereinsJs-->/vereinsplan-slide.js"></script><!-- END MooTools -->
 <script type="text/javascript" <!--EventJs-->>
   <!--EventZeile-->
 </script>

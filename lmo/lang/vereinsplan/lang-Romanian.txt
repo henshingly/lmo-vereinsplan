@@ -35,7 +35,7 @@
 7042=Fișiere de ieșire
 7043=Vizualizare slider
 7044=Creare fișiere la final
-7045=Includere MooTools JS
+7045=Includere Slider-JS
 7046=Afișare pictogramă notă
 7047=Notă
 7048=Raport

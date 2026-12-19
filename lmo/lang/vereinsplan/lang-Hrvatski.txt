@@ -35,7 +35,7 @@
 7042=Izlazne datoteke
 7043=Prikaz klizača
 7044=Izradi datoteke na kraju
-7045=Uključi MooTools JS
+7045=Uključi Slider-JS
 7046=Prikaži ikonu bilješke
 7047=Bilješka
 7048=Izvješće
