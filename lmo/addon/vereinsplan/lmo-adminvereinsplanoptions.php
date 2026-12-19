@@ -67,7 +67,6 @@ $Url_To_OutputDir = URL_TO_LMO . '/output';
 
 ?>
 <script src="<?php echo $ThisJsUrl;?>/<?php echo $MyAddonName;?>.js" type="text/javascript"></script>
-<script src="<?php echo $ThisJsUrl;?>/dhtml81.js" type="text/javascript"></script>
 <?php
 
 if($_SESSION['lmouserok']==2) {

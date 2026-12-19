@@ -34,6 +34,8 @@ Vereinsplan-Addon 1.4.0 für LMO 4.2.0
   + MooTools (74 KB, Version 1.11 von 2006) durch die eigene kleine Datei
     vereinsplan-slide.js (1 KB) ersetzt, die Slider-Ansicht benötigt keine
     Fremdbibliothek mehr; Option "MooTools-JS einbinden" heißt jetzt "Slider-JS einbinden"
+  + JavaScript der Admin-Seiten (vereinsplan.js) neu geschrieben, die veraltete
+    Bibliothek dhtml81.js (Netscape 4/IE 4) wird nicht mehr benötigt
 
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Aktuellste Version unter:
