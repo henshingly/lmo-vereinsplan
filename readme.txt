@@ -24,8 +24,8 @@ Template-Ausgabe.
 Voraussetzungen
 ************************************************************
 - LMO ab Version 4.2.0 (PHP 8.2 oder neuer)
-- PHP-Erweiterungen wie beim LMO (mbstring, session, json); fuer das PDF
-  zusaetzlich iconv, optional gd, zlib, bcmath
+- PHP-Erweiterungen wie beim LMO (mbstring, session, json); für das PDF
+  zusätzlich iconv, optional gd, zlib, bcmath
   Die Einbindung in die Admin-Oberfläche (Menü, Optionen,
   Liga-Bearbeitung, Speichern) ist im LMO 4.2.0 bereits
   enthalten. Die früher nötigen Änderungen an

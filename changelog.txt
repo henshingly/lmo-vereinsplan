@@ -2,7 +2,7 @@
 Vereinsplan-Addon 1.4.0 für LMO 4.2.0
 ************************************************************
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-Änderungen in Version 1.4.0:
+Änderungen in Version 1.4.0: (Henshingly)
 + Allgemein
   + Anpassung an LMO 4.2.0 und PHP 8 (Mindestanforderung LMO 4.2.0)
   + Einbindung in die Admin-Oberfläche erfolgt über Hooks im LMO-Kern,
