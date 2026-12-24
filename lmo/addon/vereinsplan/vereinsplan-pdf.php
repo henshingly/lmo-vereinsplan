@@ -15,14 +15,14 @@
   *
   * REMOVING OR CHANGING THE COPYRIGHT NOTICES IS NOT ALLOWED!
   *
-  * $Id: vereinsplan-pdf.php,v 1.4.0 2026/12/19 $
+  * $Id: vereinsplan-pdf.php,v 1.4.1 2026/12/19 $
   *
   * parms: cfg=<cfg:filename>            default: vereinsplan
   *        planart=gesamt | heim | gast  default: gesamt
   *        format=0 | 1                  default: 0 (Hochformat)
   *        page=0 | 1                    default: 1 (neue Seite pro Monat)
   */
-/** Vereinsplan 1.4.0
+/** Vereinsplan 1.4.1
   *
   * Credits:
   * Vereinsplan is based on and is used following
@@ -70,11 +70,15 @@ require_once(PATH_TO_ADDONDIR . '/classlib/classes/pdf/Cezpdf.php');
 
 $MyAddonName = 'vereinsplan';
 
-$cfgoutput = $_REQUEST["cfg"] ?? 'vereinsplan';
+// Name der Konfiguration: nur Buchstaben, Ziffern, "_" und "-"
+$cfgoutput = (isset($_REQUEST['cfg']) && is_string($_REQUEST['cfg'])) ? preg_replace('/[^\p{L}\p{N}_\-]/u', '', $_REQUEST['cfg']) : '';
+if ($cfgoutput === '') {
+    $cfgoutput = 'vereinsplan';
+}
 $filename = $cfgoutput . '.pdf.txt';
 $file = PATH_TO_LMO . "/output/" . $filename;
 
-$cfgplanart = $_REQUEST["planart"] ?? 'gesamt';
+$cfgplanart = (isset($_REQUEST['planart']) && is_string($_REQUEST['planart']) && in_array($_REQUEST['planart'], ['gesamt', 'heim', 'gast', 'result'], true)) ? $_REQUEST['planart'] : 'gesamt';
 switch ($cfgplanart) {
     case "heim":
         // Heimspielplan
@@ -111,12 +115,16 @@ if ($filename != '') {
             $version = $spielplan['basics']['version'];
             $cfgkopf = $spielplan['basics']['kopf'];
             $cfgformat = $spielplan['basics']['pdfformat'] ?? 0;
-            $cfgformat = $_REQUEST["format"] ?? $cfgformat;
+            if (isset($_REQUEST['format']) && is_string($_REQUEST['format']) && ctype_digit($_REQUEST['format'])) {
+                $cfgformat = (int)$_REQUEST['format'];
+            }
             if ($cfgformat< 0 || $cfgformat > 1) {
                 $cfgformat = 0;
             }
             $cfgseitejemonat = $spielplan['basics']['seitejemonat'] ?? 1;
-            $cfgseitejemonat = $_REQUEST["page"] ?? $cfgseitejemonat;
+            if (isset($_REQUEST['page']) && is_string($_REQUEST['page']) && ctype_digit($_REQUEST['page'])) {
+                $cfgseitejemonat = (int)$_REQUEST['page'];
+            }
             if ($cfgseitejemonat< 0 || $cfgseitejemonat > 1) {
                 $cfgseitejemonat = 0;
             }

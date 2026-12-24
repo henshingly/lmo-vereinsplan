@@ -1,5 +1,5 @@
 7000=Raspored kluba
-7001=Konfiguracija rasporeda kluba LMO 1.4.0
+7001=Konfiguracija rasporeda kluba LMO 1.4.1
 7010=Korak 1 od 4 - Odabir konfiguracijske datoteke
 7011=Konfiguracijska datoteka
 7012=dalje
@@ -152,4 +152,4 @@
 7197=sve
 7198=Završi
 7199=Posljednje ažuriranje:
-7200=Raspored kluba 1.4.0 dodatak za LMO 4.2.0 © LMO-Group
+7200=Raspored kluba 1.4.1 dodatak za LMO 4.2.0 © LMO-Group

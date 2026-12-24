@@ -18,7 +18,7 @@
   * $Id: lmo-adminvereinsplanoptions.php,v 1.3.0 2009/08/26 $
   *  - includes now sortable leagues (extract from lmo-dirlist.php)
   */
-/** Vereinsplan 1.4.0
+/** Vereinsplan 1.4.1
   *
   * Credits:
   * Vereinsplan based on and uses following
@@ -70,6 +70,90 @@ $Url_To_OutputDir = URL_TO_LMO . '/output';
 <?php
 
 if($_SESSION['lmouserok']==2) {
+
+    // --- Eingabeprüfung: Array-Werte, Sicherheits-Token, Namen, Pfade und Konfigurationszeilen ---
+    if (!function_exists('vp_clean_name')) {
+        /** Name einer Konfiguration: nur Buchstaben, Ziffern, "_" und "-" */
+        function vp_clean_name($wert)
+        {
+            return is_string($wert) ? preg_replace('/[^\p{L}\p{N}_\-]/u', '', $wert) : '';
+        }
+
+        /** Name einer Konfiguration, mit oder ohne ".cfg"; alles andere wird verworfen */
+        function vp_clean_cfgfile($wert)
+        {
+            $wert = is_string($wert) ? preg_replace('/[^\p{L}\p{N}_\-.]/u', '', $wert) : '';
+            return (preg_match('/^[\p{L}\p{N}_\-]+(\.cfg)?$/iu', $wert) === 1) ? $wert : '';
+        }
+
+        /** Relativer Pfad (Ligenverzeichnis): keine Rückwärtsschritte, kein führender Schrägstrich */
+        function vp_clean_path($wert)
+        {
+            $wert = is_string($wert) ? preg_replace('/[^\p{L}\p{N}_\-.\/ ]/u', '', $wert) : '';
+            $wert = str_replace('..', '', $wert);
+            return ltrim($wert, '/');
+        }
+
+        /** Konfigurationszeile "vereinsplan_name=wert": ohne Steuerzeichen und Semikolon, sonst leer */
+        function vp_clean_cfgline($zeile)
+        {
+            $zeile = is_string($zeile) ? preg_replace('/[\x00-\x1F\x7F;]/', ' ', $zeile) : '';
+            return (preg_match('/^vereinsplan_[A-Za-z0-9_]+=/', $zeile) === 1) ? trim($zeile) : '';
+        }
+
+        /** Konfigurationszeilen als ";"-getrennte Zeichenkette prüfen */
+        function vp_clean_cfgarray($wert)
+        {
+            $zeilen = [];
+            foreach (explode(';', is_string($wert) ? $wert : '') as $zeile) {
+                $zeile = vp_clean_cfgline($zeile);
+                if ($zeile !== '') {
+                    $zeilen[] = $zeile;
+                }
+            }
+            return implode(';', $zeilen);
+        }
+    }
+    foreach ($_POST as $vp_k => $vp_v) {
+        if (is_array($vp_v)) {
+            unset($_POST[$vp_k]);
+        }
+    }
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (!lmo_csrf_check(isset($_POST['vp_token']) ? $_POST['vp_token'] : '')) {
+            // ohne gültiges Token werden die Eingaben des Addons verworfen
+            foreach (array_keys($_POST) as $vp_k) {
+                if (strpos((string)$vp_k, 'vereinsplan') === 0) {
+                    unset($_POST[$vp_k]);
+                }
+            }
+            echo getMessage($text[5076], true);
+        }
+    }
+    foreach (['vereinsplancfg_auswahl', 'vereinsplancfgAktiv_auswahl', 'vereinsplancfgAktiv_def'] as $vp_k) {
+        if (isset($_POST[$vp_k])) {
+            $_POST[$vp_k] = vp_clean_name($_POST[$vp_k]);
+        }
+    }
+    if (isset($_POST['vereinsplandateiname'])) {
+        $_POST['vereinsplandateiname'] = vp_clean_cfgfile($_POST['vereinsplandateiname']);
+    }
+    foreach (['vereinsplanligapfad', 'vereinsplanvpdirliga'] as $vp_k) {
+        if (isset($_POST[$vp_k])) {
+            $_POST[$vp_k] = vp_clean_path($_POST[$vp_k]);
+        }
+    }
+    if (isset($_POST['vereinsplanconfig_array'])) {
+        $_POST['vereinsplanconfig_array'] = vp_clean_cfgarray($_POST['vereinsplanconfig_array']);
+    }
+    foreach (['vereinsplanzaehler', 'vereinsplancfg_exists', 'vereinsplancfgAktiv_exists'] as $vp_k) {
+        if (isset($_POST[$vp_k])) {
+            $_POST[$vp_k] = (string)min(max((int)$_POST[$vp_k], -2), 1000);
+        }
+    }
+    if (isset($_POST['vereinsplanhidesection'])) {
+        $_POST['vereinsplanhidesection'] = ((string)$_POST['vereinsplanhidesection'] === '1') ? '1' : '0';
+    }
 
     $vereinsplan_form0 = isset($_POST['vereinsplanform0']);  // formular 0 ausgefüllt?
     $vereinsplan_form01 = isset($_POST['vereinsplanform01']);  // formular 01 ausgefüllt?
@@ -440,9 +524,12 @@ if($_SESSION['lmouserok']==2) {
         }
         closedir($verz);
 
-        $_SESSION['liga_sort'] = $_REQUEST['liga_sort'] ?? $liga_sort;
-        $_SESSION['liga_sort_direction'] = $_REQUEST['liga_sort_direction'] ?? $liga_sort_direction;
-        $subdir = str_replace(['../','./'],['',''],$subdir);
+        // Sortierung: nur bekannte Spalten und Richtungen
+        $vp_sort = (isset($_REQUEST['liga_sort']) && is_string($_REQUEST['liga_sort'])) ? $_REQUEST['liga_sort'] : (isset($liga_sort) && is_string($liga_sort) ? $liga_sort : 'liga_name');
+        $vp_dir = (isset($_REQUEST['liga_sort_direction']) && is_string($_REQUEST['liga_sort_direction'])) ? $_REQUEST['liga_sort_direction'] : (isset($liga_sort_direction) && is_string($liga_sort_direction) ? $liga_sort_direction : 'asc');
+        $_SESSION['liga_sort'] = in_array($vp_sort, ['liga_name', 'file_name', 'file_date'], true) ? $vp_sort : 'liga_name';
+        $_SESSION['liga_sort_direction'] = ($vp_dir === 'desc') ? 'desc' : 'asc';
+        $subdir = vp_clean_path(isset($subdir) ? $subdir : '');
         usort($ligadatei,'cmp');
         if (isset($_SESSION['liga_sort_direction']) && $_SESSION['liga_sort_direction']=='desc') {
             $ligadatei = array_reverse($ligadatei);
@@ -569,8 +656,9 @@ if($_SESSION['lmouserok']==2) {
         $config_array[69] = isset($_POST['vereinsplanpdftarget']) ? 'vereinsplan_pdftarget=1' : 'vereinsplan_pdftarget=0';
         $config_array[70] = isset($_POST['vereinsplandatumshow']) ? 'vereinsplan_datumshow=1' : 'vereinsplan_datumshow=0';
 
-        $output_file = ($_POST['vereinsplanplanoutputname'] ?? '');
-        $save_config_array = implode(';',$config_array);
+        $output_file = vp_clean_name($_POST['vereinsplanplanoutputname'] ?? '');
+        $save_config_array = vp_clean_cfgarray(implode(';', $config_array));
+        $config_array = explode(';', $save_config_array);
     }
 
     if ($vereinsplan_form2) {
@@ -611,11 +699,15 @@ if($_SESSION['lmouserok']==2) {
 
         for ($i = 0; $i<=$z; $i++) {
             $h = 'vereinsplant' . $i;
-            if (isset ($_POST[$h])) {
+            if (isset ($_POST[$h]) && is_string($_POST[$h]) && strrpos($_POST[$h], '[') !== false) {
                 $ldn = $_POST[$h];
-                $ligen_datei = substr($ldn,0,strrpos($ldn,'['));
+                // Eintrag "Ligadatei.l98[Teamnummer]": Datei ohne Pfadteile nach oben, Teamnummer nur Ziffern
+                $ligen_datei = vp_clean_path(substr($ldn,0,strrpos($ldn,'[')));
                 $team = substr($ldn,strrpos($ldn,'[')+1);
                 $team = substr($team,0,strrpos($team,']'));
+                if (preg_match('/^[\p{L}\p{N}_\-. \/]+\.l98$/iu', $ligen_datei) !== 1 || ctype_digit($team) === false) {
+                    continue;
+                }
                 $liga1 = new liga();
                 if ($liga1->loadFile(PATH_TO_LMO . '/' . $vp_dirliga . $ligen_datei) == true) { // Ligenfile vorhanden?
                     $file_ligen_datei = file(chop(PATH_TO_LMO . '/' . $vp_dirliga . $ligen_datei));
@@ -635,7 +727,7 @@ if($_SESSION['lmouserok']==2) {
         $savedateiname = PATH_TO_CONFIGDIR . '/' . $MyProgPathName . '/' . $save_file_name;
         $error_dateiopen = false;
         $createplan_msg = "";
-        if(!$fp = fopen($savedateiname,"w")) {
+        if (preg_match('/^[\p{L}\p{N}_\-]+\.cfg$/iu', $save_file_name) !== 1 || !$fp = fopen($savedateiname,"w")) {
             $error_dateiopen = true; echo $MyAddonName . ': ' . $text[$MyAddonName][7067];
         } else  {
             $config_array = explode(';',($_POST['vereinsplanconfig_array'] ?? ''));
@@ -658,6 +750,9 @@ if($_SESSION['lmouserok']==2) {
             $cfg_arg = '?cfg=' . substr($save_file_name,0,-4);
             if (strtolower(substr($save_file_name,-4))==".cfg" && $createplan) {
                 $cfg_name = substr($save_file_name,0,-4);
+                if (!defined('VEREINSPLAN_CFG')) {
+                    define('VEREINSPLAN_CFG', $cfg_name);
+                }
                 $vereinsplansave = $ThisAddonDir . "/createvereinsplan.php";
                 include($vereinsplansave);
                 if (!WriteIniValue($ThisConfigDir . '/vereinsplan.generalcfg', 'general','vereinsplan_lastcfg', substr($save_file_name,0,-4))) {
@@ -753,6 +848,7 @@ if($_SESSION['lmouserok']==2) {
         <tr>
           <td class="nobr">
             <form name="vereinsplanB0" method="POST" action="<?php echo $_SERVER['PHP_SELF'] . '?action=admin&todo=vereinsplanoptions'; ?>">
+              <input type="hidden" name="vp_token" value="<?php echo htmlspecialchars(lmo_csrf_token()); ?>">
               <table class="lmoInner" cellspacing="0" cellpadding="0" border="0" width="100%">
                 <tr>
                   <th colspan="2" align="center"><?php echo $text[$MyAddonName][7010]; ?></th>
@@ -767,17 +863,17 @@ if($_SESSION['lmouserok']==2) {
         }?>><?php echo $text[$MyAddonName][7011]; ?>&nbsp;</td>
                         <td class="nobr" align="left"><select class="lmo-formular-input" id="vereinsplancfg_auswahl" name="vereinsplancfg_auswahl" onChange="chkinput(this,this.options[this.selectedIndex].value,'0')"> size="1">
                         <?php if ($cfgLast_exists==-1) {
-            echo '<option selected="selected" disabled="disabled">' . $cfgLast_name . '</option>' . chr(13);
+            echo '<option selected="selected" disabled="disabled">' . htmlspecialchars((string)$cfgLast_name, ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
         }
         ?>
                         <?php if ($cfg_counter==0) {
-            echo '<option selected="selected">' . $MyCfgNameEdit . '</option>' . chr(13);
+            echo '<option selected="selected">' . htmlspecialchars((string)$MyCfgNameEdit, ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
         }
         for($cfg = 0; $cfg<$cfg_counter; $cfg++) {
             if ($cfg==$cfgLast_exists) {
-                echo '<option selected="selected">' . $cfg_files[$cfg] . '</option>' . chr(13);
+                echo '<option selected="selected">' . htmlspecialchars((string)$cfg_files[$cfg], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
             } else {
-                echo '<option>' . $cfg_files[$cfg] . '</option>' . chr(13);
+                echo '<option>' . htmlspecialchars((string)$cfg_files[$cfg], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
             }
         }
         ?>
@@ -830,17 +926,17 @@ if($_SESSION['lmouserok']==2) {
         }?>><?php echo $text[$MyAddonName][7011] . ' ' . $text[$MyAddonName][7026]; ?>&nbsp;</td>
                         <td class="nobr" align="left"><select class="lmo-formular-input" id="vereinsplancfgAktiv_auswahl" name="vereinsplancfgAktiv_auswahl" onChange="chkinput(this,this.options[this.selectedIndex].value,'0')"> size="1">
                         <?php if ($cfgAktiv_exists==-1 && $cfgAktiv_name !="") {
-            echo '<option selected="selected" disabled="disabled">' . $cfgAktiv_name . '</option>' . chr(13);
+            echo '<option selected="selected" disabled="disabled">' . htmlspecialchars((string)$cfgAktiv_name, ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
         }
         ?>
                         <?php if ($cfg_counter==0) {
-            echo '<option selected="selected">' . $MyCfgFileNameAktiv . '</option>' . chr(13);
+            echo '<option selected="selected">' . htmlspecialchars((string)$MyCfgFileNameAktiv, ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
         }
         for($cfg = 0; $cfg<$cfg_counter; $cfg++) {
             if ($cfg==$cfgAktiv_exists) {
-                echo '<option selected="selected">' . $cfg_files[$cfg] . '</option>' . chr(13);
+                echo '<option selected="selected">' . htmlspecialchars((string)$cfg_files[$cfg], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
             } else {
-                echo '<option>' . $cfg_files[$cfg] . '</option>' . chr(13);
+                echo '<option>' . htmlspecialchars((string)$cfg_files[$cfg], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
             }
         }
         ?>
@@ -883,6 +979,7 @@ if($_SESSION['lmouserok']==2) {
         <tr>
           <td class="nobr">
             <form  name="vereinsplanB1" method="POST" action="<?php echo $_SERVER['PHP_SELF'] . '?action=admin&todo=vereinsplanoptions'; ?>">
+              <input type="hidden" name="vp_token" value="<?php echo htmlspecialchars(lmo_csrf_token()); ?>">
               <table class="lmoInner" cellspacing="0" cellpadding="0" border="0" width="100%">
                 <tr>
                   <th colspan="2" align="center"><?php echo $text[$MyAddonName][7020]; ?></th>
@@ -905,7 +1002,7 @@ if($_SESSION['lmouserok']==2) {
         }?>><?php echo $text[$MyAddonName][7024]; ?>&nbsp;</td>
                         <td class="nobr" align="left" height="22"><input class="lmo-formular-input" type="text" id="vereinsplandateiname" name="vereinsplandateiname" size="20" <?php if ($MyCfg_array['vereinsplan_cfg_ueberschreiben']==1) {
             echo 'disabled="disabled" '; echo 'style="color:gray"';
-        } ?> onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" value="<?php echo $MyCfgNameEdit;  ?>"></td>
+        } ?> onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" value="<?php echo htmlspecialchars((string)$MyCfgNameEdit, ENT_QUOTES, 'UTF-8'); ?>"></td>
                         <td class="nobr" align="left" id="vereinsplancfgnew2"<?php if ($MyCfg_array['vereinsplan_cfg_ueberschreiben']==1) {
             echo ' style="color:gray"';
         }?>><?php echo $text[$MyAddonName][7025]; ?> </td>
@@ -921,7 +1018,7 @@ if($_SESSION['lmouserok']==2) {
                         <td class="nobr" align="right" width="23%"  id="vereinsplanligapfadtxt" <?php  if (!$pfad_exists) {
             echo ' style="color:red"';
         }?>><?php echo $text[$MyAddonName][7058]; ?>:&nbsp;lmo/&nbsp;</td>
-                        <td class="nobr" align="left" colspan="3" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplanligapfad" size="30" onkeyup="chkinput(this,this.value,'0')" onBlur="trimpfad(this,this.value)" value="<?php echo $MyCfg_array['vereinsplan_ligapfad']; ?>"></td>
+                        <td class="nobr" align="left" colspan="3" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplanligapfad" size="30" onkeyup="chkinput(this,this.value,'0')" onBlur="trimpfad(this,this.value)" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_ligapfad'], ENT_QUOTES, 'UTF-8'); ?>"></td>
                       </tr>
                     </table>
                     <br>
@@ -932,13 +1029,13 @@ if($_SESSION['lmouserok']==2) {
                       </tr>
                       <tr>  <!-- Vereinsnamen -->
                         <td class="nobr" align="right"><?php echo $text[$MyAddonName][7030]; ?>&nbsp;</td>
-                        <td class="nobr" align="left" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplanvereinsnamelang" size="20" value="<?php echo $MyCfg_array['vereinsplan_vereinsnamelang']; ?>"></td>
+                        <td class="nobr" align="left" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplanvereinsnamelang" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_vereinsnamelang'], ENT_QUOTES, 'UTF-8'); ?>"></td>
                         <td class="nobr" align="right"><?php echo $text[$MyAddonName][7031]; ?>&nbsp;</td>
-                        <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanvereinsnamekurz" size="5" value="<?php echo $MyCfg_array['vereinsplan_vereinsnamekurz']; ?>"> </td>
+                        <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanvereinsnamekurz" size="5" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_vereinsnamekurz'], ENT_QUOTES, 'UTF-8'); ?>"> </td>
                       </tr>
                       <tr>
                         <td class="nobr" align="right"><?php echo $text[$MyAddonName][7032]; ?>&nbsp;</td>
-                        <td class="nobr" align="left" colspan="3" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplanvereinshalle" size="20" value="<?php echo $MyCfg_array['vereinsplan_vereinshalle']; ?>"></td>
+                        <td class="nobr" align="left" colspan="3" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplanvereinshalle" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_vereinshalle'], ENT_QUOTES, 'UTF-8'); ?>"></td>
                       </tr>
                     </table>
                     <br>
@@ -952,7 +1049,7 @@ if($_SESSION['lmouserok']==2) {
                           <table class="lmoInner"cellspacing="1" cellpadding="0" border="0" width="100%">
                             <tr> <!-- datum / immer anzeigen  -->
                               <td class="nobr" align="right"><?php echo $text[$MyAddonName][7036]; ?>&nbsp;</td>
-                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplandatumsformat" size="6" value="<?php echo $MyCfg_array['vereinsplan_datumsformat']; ?>"></td>
+                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplandatumsformat" size="6" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_datumsformat'], ENT_QUOTES, 'UTF-8'); ?>"></td>
                               <td class="nobr" align="right"><?php echo $text[$MyAddonName][7075];  ?>&nbsp;</td>
                               <td class="nobr" align="left"><input class="lmo-formular-input" type="checkbox" name="vereinsplandatumshow" <?php if ($MyCfg_array['vereinsplan_datumshow']==1) {
             echo 'checked="checked" ';
@@ -960,12 +1057,12 @@ if($_SESSION['lmouserok']==2) {
                             </tr>
                             <tr> <!-- zeit  tordummy (cache) -->
                               <td class="nobr" align="right"><?php echo $text[$MyAddonName][7037];  ?>&nbsp;</td>
-                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanuhrzeitformat" size="6" value="<?php echo $MyCfg_array['vereinsplan_uhrzeitformat']; ?>"></td>
+                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanuhrzeitformat" size="6" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_uhrzeitformat'], ENT_QUOTES, 'UTF-8'); ?>"></td>
                               <td class="nobr" align="right"><?php echo $text[$MyAddonName][7038];  ?>&nbsp;</td>
-                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplantordummy" size="1" value="<?php echo $MyCfg_array['vereinsplan_tordummy']; ?>"></td>
+                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplantordummy" size="1" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_tordummy'], ENT_QUOTES, 'UTF-8'); ?>"></td>
 <!--
                               <td class="nobr" align="right"><acronym title="<?php echo $text[$MyAddonName][7040]; ?>"><?php echo $text[$MyAddonName][7039]; ?>&nbsp;</acronym></td>
-                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplancache_refresh" size="3" value="<?php echo $MyCfg_array['vereinsplan_cache_refresh']; ?>"></td>
+                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplancache_refresh" size="3" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_cache_refresh'], ENT_QUOTES, 'UTF-8'); ?>"></td>
 -->
                             </tr>
                           </table>
@@ -982,16 +1079,16 @@ if($_SESSION['lmouserok']==2) {
                                 <select class="lmo-formular-input"  name="vereinsplantemplate" size="1">
                                   <?php
         if ($tpl_exists==-1) {
-            echo '<option disabled="disabled">' . $MyCfg_array['vereinsplan_template'] . '</option>' . chr(13);
+            echo '<option disabled="disabled">' . htmlspecialchars((string)$MyCfg_array['vereinsplan_template'], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
         }
         for($tpl = 0; $tpl<$tmpl_counter; $tpl++) {
             if ($tpl==$tpl_exists) {
-                echo '<option selected="selected">' . $tpl_files[$tpl] . '</option>' . chr(13);
+                echo '<option selected="selected">' . htmlspecialchars((string)$tpl_files[$tpl], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
             } else {
                 if ( $DefaultCfg_array['vereinsplan_template']==$tpl_files[$tpl] && $tpl_exists==-1) {
-                    echo '<option selected="selected">' . $tpl_files[$tpl] . '</option>' . chr(13);
+                    echo '<option selected="selected">' . htmlspecialchars((string)$tpl_files[$tpl], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
                 } else {
-                    echo '<option>' . $tpl_files[$tpl] . '</option>' . chr(13);
+                    echo '<option>' . htmlspecialchars((string)$tpl_files[$tpl], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
                 }
             }
         } ?>
@@ -1006,16 +1103,16 @@ if($_SESSION['lmouserok']==2) {
                                 <select class="lmo-formular-input"  name="vereinsplancssname" size="1">
                                   <?php
         if ($css_exists==-1) {
-            echo '<option disabled="disabled">' . $MyCfg_array['vereinsplan_cssname'] . '</option>' . chr(13);
+            echo '<option disabled="disabled">' . htmlspecialchars((string)$MyCfg_array['vereinsplan_cssname'], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
         }
         for($tpl = 0; $tpl<$css_counter; $tpl++) {
             if ($tpl==$css_exists) {
-                echo '<option selected="selected">' . $css_files[$tpl] . '</option>' . chr(13);
+                echo '<option selected="selected">' . htmlspecialchars((string)$css_files[$tpl], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
             } else {
                 if ( $DefaultCfg_array['vereinsplan_cssname']==$css_files[$tpl]  && $css_exists==-1) {
-                    echo '<option selected="selected">' . $css_files[$tpl] . '</option>' . chr(13);
+                    echo '<option selected="selected">' . htmlspecialchars((string)$css_files[$tpl], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
                 } else {
-                    echo '<option>' . $css_files[$tpl] . '</option>' . chr(13);
+                    echo '<option>' . htmlspecialchars((string)$css_files[$tpl], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
                 }
             }
         } ?>
@@ -1031,16 +1128,16 @@ if($_SESSION['lmouserok']==2) {
                                 <select class="lmo-formular-input"  name="vereinsplantemplate_erg" size="1">
                                   <?php
         if ($tpl_erg_exists==-1) {
-            echo '<option disabled="disabled">' . $MyCfg_array['vereinsplan_template_erg'] . '</option>' . chr(13);
+            echo '<option disabled="disabled">' . htmlspecialchars((string)$MyCfg_array['vereinsplan_template_erg'], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
         }
         for($tpl = 0; $tpl<$tmpl_erg_counter; $tpl++) {
             if ($tpl==$tpl_erg_exists) {
-                echo '<option selected="selected">' . $tpl_erg_files[$tpl] . '</option>' . chr(13);
+                echo '<option selected="selected">' . htmlspecialchars((string)$tpl_erg_files[$tpl], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
             } else {
                 if ( $DefaultCfg_array['vereinsplan_template_erg']==$tpl_erg_files[$tpl] && $tpl_erg_exists==-1) {
-                    echo '<option selected="selected">' . $tpl_erg_files[$tpl] . '</option>' . chr(13);
+                    echo '<option selected="selected">' . htmlspecialchars((string)$tpl_erg_files[$tpl], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
                 } else {
-                    echo '<option>' . $tpl_erg_files[$tpl] . '</option>' . chr(13);
+                    echo '<option>' . htmlspecialchars((string)$tpl_erg_files[$tpl], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
                 }
             }
         } ?>
@@ -1055,16 +1152,16 @@ if($_SESSION['lmouserok']==2) {
                                 <select class="lmo-formular-input"  name="vereinsplancssname_slider" size="1">
                                   <?php
         if ($css_slider_exists==-1) {
-            echo '<option disabled="disabled">' . $MyCfg_array['vereinsplan_cssname_slider'] . '</option>' . chr(13);
+            echo '<option disabled="disabled">' . htmlspecialchars((string)$MyCfg_array['vereinsplan_cssname_slider'], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
         }
         for($tpl = 0; $tpl<$css_slider_counter; $tpl++) {
             if ($tpl==$css_slider_exists) {
-                echo '<option selected="selected">' . $css_slider_files[$tpl] . '</option>' . chr(13);
+                echo '<option selected="selected">' . htmlspecialchars((string)$css_slider_files[$tpl], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
             } else {
                 if ( $DefaultCfg_array['vereinsplan_cssname_slider']==$css_slider_files[$tpl] && $css_slider_exists==-1) {
-                    echo '<option selected="selected">' . $css_slider_files[$tpl] . '</option>' . chr(13);
+                    echo '<option selected="selected">' . htmlspecialchars((string)$css_slider_files[$tpl], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
                 } else {
-                    echo '<option>' . $css_slider_files[$tpl] . '</option>' . chr(13);
+                    echo '<option>' . htmlspecialchars((string)$css_slider_files[$tpl], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
                 }
             }
         } ?>
@@ -1145,7 +1242,7 @@ if($_SESSION['lmouserok']==2) {
                             </tr>
                             <tr>  <!-- Team-HP-Symbol klein, groß, mit Alttext / TeamHomepage verlinken  -->
                               <td class="nobr" align="right" id="vereinsplanteamhpsymboltxt"><?php echo $text[$MyAddonName][7176] . ' ' . $text[$MyAddonName][7187]; ?>&nbsp;</td>
-                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanteamhpsymbol" size="20" value="<?php echo $MyCfg_array['vereinsplan_teamhpsymbol']; ?>" onChange="document.getElementById('vereinsplanteamhpsymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplanteamhpsymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_teamhpsymbol']; ?>" alt=""/></td>
+                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanteamhpsymbol" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_teamhpsymbol'], ENT_QUOTES, 'UTF-8'); ?>" onChange="document.getElementById('vereinsplanteamhpsymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplanteamhpsymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_teamhpsymbol']; ?>" alt=""/></td>
                               <td class="nobr" align="right"><input class="lmo-formular-input" type="checkbox" name="vereinsplanteamhplink" <?php if ($MyCfg_array['vereinsplan_teamhplink']==1) {
             echo 'checked="checked" ';
         } ?>></td>
@@ -1182,7 +1279,7 @@ if($_SESSION['lmouserok']==2) {
                                 </select>
                               </td>
                               <td class="nobr" align="right" id="vereinsplanligakopftxt1"><?php echo $text[$MyAddonName][7190] . ' ' . $text[$MyAddonName][7189]; ?>&nbsp;</td>
-                              <td class="nobr" align="left" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplanligakopftext" size="20" value="<?php echo $MyCfg_array['vereinsplan_ligakopftext']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" ></td>
+                              <td class="nobr" align="left" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplanligakopftext" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_ligakopftext'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" ></td>
                             <tr>  <!-- Liga verlinken / Imagedatei  -->
                               <td class="nobr" align="right"><?php echo $text[$MyAddonName][7120] . ' ' . $text[$MyAddonName][7186];  ?>&nbsp;</td>
                               <td class="nobr" align="left"><input class="lmo-formular-input" type="checkbox" name="vereinsplanligalink" <?php if ($MyCfg_array['vereinsplan_ligalink']==1) {
@@ -1191,7 +1288,7 @@ if($_SESSION['lmouserok']==2) {
             echo 'checked="checked" ';
         } ?>></td>
                               <td class="nobr" align="right" id="vereinsplanligasymboltxt"><?php echo $text[$MyAddonName][7187]; ?>&nbsp;</td>
-                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanligasymbol" size="20" value="<?php echo $MyCfg_array['vereinsplan_ligasymbol']; ?>" onChange="document.getElementById('vereinsplanligasymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplanligasymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_ligasymbol']; ?>" alt=""/></td>
+                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanligasymbol" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_ligasymbol'], ENT_QUOTES, 'UTF-8'); ?>" onChange="document.getElementById('vereinsplanligasymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplanligasymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_ligasymbol']; ?>" alt=""/></td>
                             </tr>
                           </table>
                         </td>
@@ -1220,12 +1317,12 @@ if($_SESSION['lmouserok']==2) {
                                 </select>
                               </td>
                               <td class="nobr" align="right" id="vereinsplannotizkopftxt"><?php echo $text[$MyAddonName][7190] . ' ' . $text[$MyAddonName][7189]; ?>&nbsp;</td>
-                              <td class="nobr" align="left" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplannotizkopftext" size="20" value="<?php echo $MyCfg_array['vereinsplan_notizkopftext']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" ></td>
+                              <td class="nobr" align="left" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplannotizkopftext" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_notizkopftext'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" ></td>
                             </tr>
                             <tr>  <!-- dummy / Notiz Imagedatei  -->
                               <td class="nobr" align="right" colspan="2">&nbsp;</td>
                               <td class="nobr" align="right" id="vereinsplannotizsymboltxt"><?php echo $text[$MyAddonName][7187]; ?>&nbsp;</td>
-                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplannotizsymbol" size="20" value="<?php echo $MyCfg_array['vereinsplan_notizsymbol']; ?>" onChange="document.getElementById('vereinsplannotizsymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplannotizsymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_notizsymbol']; ?>" alt=""/></td>
+                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplannotizsymbol" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_notizsymbol'], ENT_QUOTES, 'UTF-8'); ?>" onChange="document.getElementById('vereinsplannotizsymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplannotizsymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_notizsymbol']; ?>" alt=""/></td>
                             </tr>
                           </table>
                         </td>
@@ -1250,7 +1347,7 @@ if($_SESSION['lmouserok']==2) {
                                 </select>
                               </td>
                               <td class="nobr" align="right" id="vereinsplanberichtkopftxt"><?php echo $text[$MyAddonName][7190] . ' ' . $text[$MyAddonName][7189]; ?>&nbsp;</td>
-                              <td class="nobr" align="left" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplanberichtkopftext" size="20" value="<?php echo $MyCfg_array['vereinsplan_berichtkopftext']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" ></td>
+                              <td class="nobr" align="left" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplanberichtkopftext" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_berichtkopftext'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" ></td>
                             </tr>
                             <tr>  <!-- dummy / Imagedatei  -->
                               <td class="nobr" align="right" ><?php echo $text[$MyAddonName][7144];  ?>&nbsp;</td>
@@ -1258,7 +1355,7 @@ if($_SESSION['lmouserok']==2) {
             echo 'checked="checked" ';
         } ?>></td>
                               <td class="nobr" align="right" id="vereinsplanberichtsymboltxt"><?php echo $text[$MyAddonName][7187]; ?>&nbsp;</td>
-                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanberichtsymbol" size="20" value="<?php echo $MyCfg_array['vereinsplan_berichtsymbol']; ?>" onChange="document.getElementById('vereinsplanberichtsymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplanberichtsymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_berichtsymbol']; ?>" alt=""/></td>
+                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanberichtsymbol" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_berichtsymbol'], ENT_QUOTES, 'UTF-8'); ?>" onChange="document.getElementById('vereinsplanberichtsymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplanberichtsymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_berichtsymbol']; ?>" alt=""/></td>
                             </tr>
                           </table>
                         </td>
@@ -1350,48 +1447,48 @@ if($_SESSION['lmouserok']==2) {
                       </tr>
                       <tr>  <!-- Vereinslogo Datei -->
                         <td class="nobr" align="right" id="vereinsplanpdflogo1txt"><?php echo '1. ' . $text[$MyAddonName][7124]; ?>&nbsp;</td>
-                        <td class="nobr" align="left" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1" size="20" value="<?php echo $MyCfg_array['vereinsplan_pdflogo1']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >&nbsp;.png</td>
+                        <td class="nobr" align="left" height="22"><input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo1'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >&nbsp;.png</td>
                         <td class="nobr" align="right" id="vereinsplanpdflogo2txt"><?php echo '2. ' . $text[$MyAddonName][7124]; ?>&nbsp;</td>
-                        <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanpdflogo2" size="20" value="<?php echo $MyCfg_array['vereinsplan_pdflogo2']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >&nbsp;.png</td>
+                        <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanpdflogo2" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo2'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >&nbsp;.png</td>
                       </tr>
                       <tr>  <!-- Vereinslogo Breite / Höhe -->
                         <td class="nobr" align="right" id="vereinsplanpdflogo1wtxt" ><img src="<?php echo $ThisImgUrl?>/breit.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7110]; ?> &nbsp;</td>
                         <td class="nobr" align="left" height="22" id="vereinsplanpdflogo1htxt">
-                            <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1w" size="4" value="<?php echo $MyCfg_array['vereinsplan_pdflogo1w']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
+                            <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1w" size="4" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo1w'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
                             &nbsp;&nbsp;<img src="<?php echo $ThisImgUrl?>/hoch.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7111]; ?>&nbsp;
-                            <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1h" size="4" value="<?php echo $MyCfg_array['vereinsplan_pdflogo1h']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
+                            <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1h" size="4" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo1h'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
                         </td>
                         <td class="nobr" align="right" id="vereinsplanpdflogo2wtxt"><?php echo $text[$MyAddonName][7110]; ?>&nbsp;</td>
                         <td class="nobr" align="left" height="22" id="vereinsplanpdflogo2htxt">
-                            <input class="lmo-formular-input" type="text" name="vereinsplanpdflogo2w" size="4" value="<?php echo $MyCfg_array['vereinsplan_pdflogo2w']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
+                            <input class="lmo-formular-input" type="text" name="vereinsplanpdflogo2w" size="4" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo2w'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
                             &nbsp;&nbsp;<?php echo $text[$MyAddonName][7111]; ?>&nbsp;
-                            <input class="lmo-formular-input" type="text" name="vereinsplanpdflogo2h" size="4" value="<?php echo $MyCfg_array['vereinsplan_pdflogo2h']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
+                            <input class="lmo-formular-input" type="text" name="vereinsplanpdflogo2h" size="4" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo2h'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
                         </td>
                       </tr>
                       <tr>  <!-- Vereinslogo x/y-Position -->
                         <td class="nobr" align="right" id="vereinsplanpdflogo1xtxt"><img src="<?php echo $ThisImgUrl?>/posx.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7112]; ?>&nbsp;</td>
                         <td class="nobr" align="left" height="22" id="vereinsplanpdflogo1ytxt">
-                            <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1x" size="4" value="<?php echo $MyCfg_array['vereinsplan_pdflogo1x']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
+                            <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1x" size="4" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo1x'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
                             &nbsp;&nbsp;<img src="<?php echo $ThisImgUrl?>/posy.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7113]; ?>&nbsp;
-                            <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1y" size="4" value="<?php echo $MyCfg_array['vereinsplan_pdflogo1y']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
+                            <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1y" size="4" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo1y'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
                         </td>
                         <td class="nobr" align="right" id="vereinsplanpdflogo2xtxt"><?php echo $text[$MyAddonName][7112]; ?>&nbsp;</td>
                         <td class="nobr" align="left" height="22" id="vereinsplanpdflogo2ytxt">
-                            <input class="lmo-formular-input" type="text" name="vereinsplanpdflogo2x" size="4" value="<?php echo $MyCfg_array['vereinsplan_pdflogo2x']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
+                            <input class="lmo-formular-input" type="text" name="vereinsplanpdflogo2x" size="4" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo2x'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
                             &nbsp;&nbsp;<?php echo $text[$MyAddonName][7113]; ?>&nbsp;
-                            <input class="lmo-formular-input" type="text" name="vereinsplanpdflogo2y" size="4" value="<?php echo $MyCfg_array['vereinsplan_pdflogo2y']; ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
+                            <input class="lmo-formular-input" type="text" name="vereinsplanpdflogo2y" size="4" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo2y'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
                         </td>
                       </tr>
                       <tr>  <!-- Vereinslogo x/y-Position hoch/quer -->
                         <td class="nobr" align="left">
-                            <input type="hidden" name="vereinsplanpdflogo1xh" size="5" value="<?php echo $MyCfg_array['vereinsplan_pdflogo1xh']; ?>">
-                            <input type="hidden" name="vereinsplanpdflogo1yh" size="5" value="<?php echo $MyCfg_array['vereinsplan_pdflogo1yh']; ?>">
-                            <input type="hidden" name="vereinsplanpdflogo1xq" size="5" value="<?php echo $MyCfg_array['vereinsplan_pdflogo1xq']; ?>">
-                            <input type="hidden" name="vereinsplanpdflogo1yq" size="5" value="<?php echo $MyCfg_array['vereinsplan_pdflogo1yq']; ?>">
-                            <input type="hidden" name="vereinsplanpdflogo2xh" size="5" value="<?php echo $MyCfg_array['vereinsplan_pdflogo2xh']; ?>">
-                            <input type="hidden" name="vereinsplanpdflogo2yh" size="5" value="<?php echo $MyCfg_array['vereinsplan_pdflogo2yh']; ?>">
-                            <input type="hidden" name="vereinsplanpdflogo2xq" size="5" value="<?php echo $MyCfg_array['vereinsplan_pdflogo2xq']; ?>">
-                            <input type="hidden" name="vereinsplanpdflogo2yq" size="5" value="<?php echo $MyCfg_array['vereinsplan_pdflogo2yq']; ?>">
+                            <input type="hidden" name="vereinsplanpdflogo1xh" size="5" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo1xh'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <input type="hidden" name="vereinsplanpdflogo1yh" size="5" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo1yh'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <input type="hidden" name="vereinsplanpdflogo1xq" size="5" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo1xq'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <input type="hidden" name="vereinsplanpdflogo1yq" size="5" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo1yq'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <input type="hidden" name="vereinsplanpdflogo2xh" size="5" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo2xh'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <input type="hidden" name="vereinsplanpdflogo2yh" size="5" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo2yh'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <input type="hidden" name="vereinsplanpdflogo2xq" size="5" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo2xq'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <input type="hidden" name="vereinsplanpdflogo2yq" size="5" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo2yq'], ENT_QUOTES, 'UTF-8'); ?>">
                         </td>
                       </tr>
                     </table>
@@ -1432,7 +1529,7 @@ if($_SESSION['lmouserok']==2) {
                     <input type="submit" class="lmo-formular-button" value="<?php echo $text[$MyAddonName][7012];  ?> >>" name="vereinsplanB1">
                     <input type="hidden" name="vereinsplanaction" value="admin">
                     <input type="hidden" name="vereinsplanform1" value="1">
-                    <input type="hidden" name="vereinsplancfg_auswahl" value="<?php echo $MyCfgNameEdit;?>">
+                    <input type="hidden" name="vereinsplancfg_auswahl" value="<?php echo htmlspecialchars((string)$MyCfgNameEdit, ENT_QUOTES, 'UTF-8'); ?>">
                     <input type="hidden" name="vereinsplancfg_exists" value=<?php echo $cfg_exists;?>>
                   </td>
                 </tr>
@@ -1453,7 +1550,7 @@ if($_SESSION['lmouserok']==2) {
         if (($_POST['vereinsplancfg_ueberschreiben'] ?? '')==1) {
             $save_file_name = $MyCfgFileExt;
         } else {
-            $save_file_name .= '.tvh';
+            $save_file_name .= '.cfg';
         }
         $createplan = ($_POST['vereinsplanplan_erstellen'] ?? '');
         $createpdf = ($_POST['vereinsplanpdf'] ?? '');
@@ -1468,6 +1565,7 @@ if($_SESSION['lmouserok']==2) {
         <tr>
           <td class="nobr">
             <form name="vereinsplanB2" method="POST" action="<?php echo $_SERVER['PHP_SELF'] . '?action=admin&todo=vereinsplanoptions'; ?>">
+              <input type="hidden" name="vp_token" value="<?php echo htmlspecialchars(lmo_csrf_token()); ?>">
               <table class="lmoInner" cellspacing="0" cellpadding="0" border="0" width="100%">
                 <tr>
                   <th colspan="2" align="center"><?php echo $text[$MyAddonName][7050]; ?></th>
@@ -1592,15 +1690,15 @@ if($_SESSION['lmouserok']==2) {
                     <input type="hidden" name="vereinsplanaction" value="admin">
                     <input type="hidden" name="vereinsplanform2" value="1">
                     <input type="hidden" name="vereinsplandateinameok" value="1">
-                    <input type="hidden" name="vereinsplandateiname" value="<?php echo $save_file_name; ?>">
-                    <input type="hidden" name="vereinsplanplanoutputname" value="<?php echo $output_file; ?>">
-                    <input type="hidden" name="vereinsplanplan_erstellen" value="<?php echo $createplan; ?>">
-                    <input type="hidden" name="vereinsplanconfig_array" value="<?php echo $save_config_array; ?>">
+                    <input type="hidden" name="vereinsplandateiname" value="<?php echo htmlspecialchars((string)$save_file_name, ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="hidden" name="vereinsplanplanoutputname" value="<?php echo htmlspecialchars((string)$output_file, ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="hidden" name="vereinsplanplan_erstellen" value="<?php echo htmlspecialchars((string)$createplan, ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="hidden" name="vereinsplanconfig_array" value="<?php echo htmlspecialchars($save_config_array, ENT_QUOTES, 'UTF-8'); ?>">
                     <input type="hidden" name="vereinsplanzaehler" value="<?php echo $z; ?>">
-                    <input type="hidden" name="vereinsplancfg_auswahl" value="<?php echo $MyCfgNameEdit;?>">
-                    <input type="hidden" name="vereinsplancfgAktiv_auswahl" value="<?php echo $MyCfgFileNameAktiv;?>">
+                    <input type="hidden" name="vereinsplancfg_auswahl" value="<?php echo htmlspecialchars((string)$MyCfgNameEdit, ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="hidden" name="vereinsplancfgAktiv_auswahl" value="<?php echo htmlspecialchars((string)$MyCfgFileNameAktiv, ENT_QUOTES, 'UTF-8'); ?>">
                     <input type="hidden" name="vereinsplancfg_exists" value=<?php echo $cfg_exists;?>>
-                    <input type="hidden" name="vereinsplanligapfad" value=<?php echo $ligapfad;?>>
+                    <input type="hidden" name="vereinsplanligapfad" value="<?php echo htmlspecialchars((string)$ligapfad, ENT_QUOTES, 'UTF-8'); ?>">
                     <input type="hidden" name="vereinsplanvpdirliga" value=<?php echo $vp_dirliga;?>>
                     <input type="hidden" name="vereinsplanpdf" value=<?php echo $createpdf;?>>
                     <input type="hidden" name="vereinsplanpdfformat" value=<?php echo $pdfform;?>>
@@ -1635,6 +1733,7 @@ if($_SESSION['lmouserok']==2) {
          <tr>
            <td class="nobr">
              <form name="vereinsplanB3" method="POST" action="<?php echo $_SERVER['PHP_SELF'] . '?action=admin&todo=vereinsplanoptions'; ?>">
+              <input type="hidden" name="vp_token" value="<?php echo htmlspecialchars(lmo_csrf_token()); ?>">
                <table class="lmoInner" cellspacing="0" cellpadding="0" border="0" width="100%">
                  <tr>
                    <th colspan="2" align="center"><?php echo $text[$MyAddonName][7060]; ?></h1></th>
@@ -1748,14 +1847,14 @@ if($_SESSION['lmouserok']==2) {
                     <input type="hidden" name="vereinsplanausgewaehlte_ligen[]" value="<?php echo (int)$vp_liga_nr; ?>">
 <?php } ?>
                     <input type="hidden" name="vereinsplanzaehler" value="<?php echo $ges_teams; ?>">
-                    <input type="hidden" name="vereinsplandateiname" value="<?php echo $save_file_name; ?>">
-                    <input type="hidden" name="vereinsplancfgAktiv" value="<?php echo $MyCfgNameEdit;?>">
-                    <input type="hidden" name="vereinsplanplanoutputname" value="<?php echo $output_file; ?>">
-                    <input type="hidden" name="vereinsplanplan_erstellen" value="<?php echo $createplan; ?>">
-                    <input type="hidden" name="vereinsplanconfig_array" value="<?php echo $save_config_array; ?>">
-                    <input type="hidden" name="vereinsplanvpdirliga" value="<?php echo $vp_dirliga;?>">
-                    <input type="hidden" name="vereinsplanpdf" value="<?php echo $createpdf;?>">
-                    <input type="hidden" name="vereinsplanpdfformat" value="<?php echo $pdfform;?>">
+                    <input type="hidden" name="vereinsplandateiname" value="<?php echo htmlspecialchars((string)$save_file_name, ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="hidden" name="vereinsplancfgAktiv" value="<?php echo htmlspecialchars((string)$MyCfgNameEdit, ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="hidden" name="vereinsplanplanoutputname" value="<?php echo htmlspecialchars((string)$output_file, ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="hidden" name="vereinsplanplan_erstellen" value="<?php echo htmlspecialchars((string)$createplan, ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="hidden" name="vereinsplanconfig_array" value="<?php echo htmlspecialchars($save_config_array, ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="hidden" name="vereinsplanvpdirliga" value="<?php echo htmlspecialchars((string)$vp_dirliga, ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="hidden" name="vereinsplanpdf" value="<?php echo htmlspecialchars((string)$createpdf, ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="hidden" name="vereinsplanpdfformat" value="<?php echo htmlspecialchars((string)$pdfform, ENT_QUOTES, 'UTF-8'); ?>">
                     <input type="submit" class="lmo-formular-button" <?php if ($teams_checked==0) {
             echo 'disabled="disabled" style="color:gray" ';
         } ?>value="<?php echo $text[$MyAddonName][7061]; ?> >>" name="vereinsplanB3"></p>

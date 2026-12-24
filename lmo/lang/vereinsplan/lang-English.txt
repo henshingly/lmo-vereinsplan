@@ -1,5 +1,5 @@
 7000=Club schedule
-7001=Configuration LMO club schedule 1.4.0
+7001=Configuration LMO club schedule 1.4.1
 7010=Step 1 of 4 - Choose configuration file
 7011=Configuration file
 7012=next
@@ -152,4 +152,4 @@
 7197=all
 7198=Finish
 7199=Last update:
-7200=Club schedule 1.4.0 addon for LMO 4.2.0 © LMO-Group
+7200=Club schedule 1.4.1 addon for LMO 4.2.0 © LMO-Group

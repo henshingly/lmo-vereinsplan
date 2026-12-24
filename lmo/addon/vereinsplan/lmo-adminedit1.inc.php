@@ -78,8 +78,8 @@ if($_SESSION['lmouserok']>0 ) {
         $cfgAktiv_exists = -1;
         $MyCfgNameAuswahl = $cfgAktiv_name;
     }
-    if (isset($_POST['vereinsplan_cfg_auswahl'])) {
-        $MyCfgNameAuswahl = $_POST['vereinsplan_cfg_auswahl'];
+    if (isset($_POST['vereinsplan_cfg_auswahl']) && is_string($_POST['vereinsplan_cfg_auswahl'])) {
+        $MyCfgNameAuswahl = preg_replace('/[^\p{L}\p{N}_\-]/u', '', $_POST['vereinsplan_cfg_auswahl']);
     }
 
     //Vereinsplan-cfg-Datei
@@ -150,13 +150,13 @@ if($_SESSION['lmouserok']>0 ) {
                       <select class="lmo-formular-input" name="vereinsplan_cfg_auswahl" size="1">
                       <?php
         if ($cfgAktiv_exists==-1) {
-            echo '            <option disabled="disabled">' . $cfgAktiv_name . '</option>' . chr(13);
+            echo '            <option disabled="disabled">' . htmlspecialchars((string)$cfgAktiv_name, ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
         }
         for ($cfg = 0; $cfg<$cfg_counter; $cfg++) {
             if ($cfg==$cfg_exists) {
-                echo '              <option selected="selected">' . $cfg_files[$cfg] . '</option>' . chr(13) . '          ';
+                echo '              <option selected="selected">' . htmlspecialchars((string)$cfg_files[$cfg], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13) . '          ';
             } else {
-                echo '              <option>' . $cfg_files[$cfg] . '</option>' . chr(13) . '          ';
+                echo '              <option>' . htmlspecialchars((string)$cfg_files[$cfg], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13) . '          ';
             }
         }
         ?>

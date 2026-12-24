@@ -1,5 +1,5 @@
 7000=Plan du club
-7001=Configuration du plan du club LMO 1.4.0
+7001=Configuration du plan du club LMO 1.4.1
 7010=Étape 1 sur 4 - Choisir le fichier de configuration
 7011=Fichier de configuration
 7012=suivant
@@ -152,4 +152,4 @@
 7197=tous
 7198=Terminer
 7199=Dernière mise à jour :
-7200=Plan du club 1.4.0 Addon pour LMO 4.2.0 © LMO-Group
+7200=Plan du club 1.4.1 Addon pour LMO 4.2.0 © LMO-Group

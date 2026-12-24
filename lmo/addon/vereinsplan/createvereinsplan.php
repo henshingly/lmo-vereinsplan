@@ -17,7 +17,7 @@
   *
   * $Id: createvereinsplan.php,v 1.3.0 2009/08/06 $
   */
-/** Vereinsplan 1.4.0
+/** Vereinsplan 1.4.1
   *
   * Credits:
   * Vereinsplan based on and uses following
@@ -62,10 +62,13 @@ $Url_To_OutputDir = URL_TO_LMO . '/output';
 $MyProgNameExt = basename(__FILE__);
 $MyProgName = substr($MyProgNameExt,0,strlen($MyProgNameExt)-4);
 $MyPath = basename(dirname(__FILE__));
-if (isset($_REQUEST["cfg"])) {
-    $cfg_name = $_REQUEST["cfg"];
+// Name der Konfiguration: nur Buchstaben, Ziffern, "_" und "-" (verhindert Pfadangaben und Fremdwerte aus $_GET/$_POST)
+// Beim Einbinden aus dem Adminbereich steht der Name in der Konstante VEREINSPLAN_CFG (eine Konstante kann nicht über die URL gesetzt werden)
+$vp_cfg_in = defined('VEREINSPLAN_CFG') ? VEREINSPLAN_CFG : ((isset($_REQUEST['cfg']) && is_string($_REQUEST['cfg'])) ? $_REQUEST['cfg'] : '');
+$MyConfigFileName = preg_replace('/[^\p{L}\p{N}_\-]/u', '', (string)$vp_cfg_in);
+if ($MyConfigFileName === '') {
+    $MyConfigFileName = $MyAddonName;
 }
-$MyConfigFileName = $cfg_name ?? $MyAddonName;
 
 
 $MyOutputPath = $Path_To_OutputDir;
@@ -135,7 +138,12 @@ if (!file_exists($MyConfigFile)) {
     // in Array lesen & mit Hauptscript zusammenlegen
     $multi_cfgarray += $main_cfgarray;
     // Array in Variablen transformieren - bestehende werden überschrieben
-    extract ($multi_cfgarray);
+    // nur die Einstellungen des Addons werden zu Variablen (keine fremden Variablen überschreiben)
+    foreach ($multi_cfgarray as $vp_key => $vp_val) {
+        if (is_string($vp_key) && preg_match('/^vereinsplan_[A-Za-z0-9_]+$/', $vp_key) === 1) {
+            ${$vp_key} = $vp_val;
+        }
+    }
 
     $useBS = '';$targetBlank = ' target="_blank" ';
     $use_XHTML = $multi_cfgarray['vereinsplan_xhtml'] ?? 0;

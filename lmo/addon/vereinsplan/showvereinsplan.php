@@ -36,11 +36,11 @@ $startzeit = getmicrotime();
 
 require(dirname(__FILE__) . '/../../init.php');
 
-$cfgoutput = isset($_REQUEST["cfg"])?preg_replace('/[^\p{L}\p{N}_\-]/u','',(string)$_REQUEST["cfg"]):'vereinsplan';
+$cfgoutput = (isset($_REQUEST['cfg']) && is_string($_REQUEST['cfg'])) ? preg_replace('/[^\p{L}\p{N}_\-]/u', '', $_REQUEST['cfg']) : '';
 if ($cfgoutput === '') {
     $cfgoutput = 'vereinsplan';
 }
-$showplan = $_REQUEST["planart"] ?? 'gesamt';
+$showplan = (isset($_REQUEST['planart']) && is_string($_REQUEST['planart']) && in_array($_REQUEST['planart'], ['gesamt', 'heim', 'gast', 'result'], true)) ? $_REQUEST['planart'] : 'gesamt';
 
 switch ($showplan) {
     case "heim":
@@ -67,7 +67,7 @@ if (file_exists($ShowMe)) {
         fclose($vereinsplan_cache_file);
     }
 } else {
-    echo getMessage($text['vereinsplan'][7130] . ' ' . $showplan . ': ' . $cfgoutput . $outext,true);
+    echo getMessage(htmlspecialchars($text['vereinsplan'][7130] . ' ' . $showplan . ': ' . $cfgoutput . $outext, ENT_QUOTES, 'UTF-8'), true);
 }
 
 ?>

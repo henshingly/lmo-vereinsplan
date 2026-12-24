@@ -17,7 +17,7 @@
   *
    * $Id: createvereinsplan_Sort.php,v 1.3.0 2009/08/06 SVN:598 $
   */
-/** Vereinsplan 1.4.0
+/** Vereinsplan 1.4.1
   *
   * Credits:
   * Vereinsplan is based on and is used following
@@ -44,7 +44,7 @@
   */
 
 $MyAddonName = 'vereinsplan';
-$MyAddonVersion = '1.4.0';
+$MyAddonVersion = '1.4.1';
 $jetzt = date("d.m.y H:i:s");
 $planupdate = ' ' . $text[$MyAddonName][7199] . ' ' . $jetzt;
 $MonatsNamen = [$text[160],$text[161],$text[162],$text[163],$text[164],$text[165],$text[166],$text[167],$text[168],$text[169],$text[170],$text[171]];

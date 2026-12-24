@@ -1,6 +1,23 @@
 ************************************************************
-Vereinsplan-Addon 1.4.0 für LMO 4.2.0
+Vereinsplan-Addon 1.4.1 für LMO 4.2.0
 ************************************************************
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+Änderungen in Version 1.4.1: (Henshingly)
++ Sicherheit
+  + Eingabeprüfung in allen Skripten: Parameter cfg, planart, format und page
+    (showvereinsplan.php, vereinsplan-pdf.php, createvereinsplan.php) werden
+    auf erlaubte Zeichen bzw. Werte geprüft, Arrays werden verworfen
+  + Konfigurationsdateien werden nur noch mit Namen aus Buchstaben, Ziffern,
+    "_" und "-" und der Endung .cfg gespeichert (kein Schreiben außerhalb des
+    Konfigurationsverzeichnisses mehr möglich)
+  + Konfigurationszeilen, Ligadateien und Teamnummern werden geprüft, Zeilenumbrüche
+    und Steuerzeichen können keine zusätzlichen Einträge mehr einschleusen
+  + Admin-Formulare des Addons mit Sicherheits-Token (CSRF-Schutz) abgesichert
+  + Ausgaben in Formularfeldern und Auswahllisten werden maskiert
+  + Beim Einlesen der Konfiguration werden nur noch Variablen mit dem Präfix
+    vereinsplan_ übernommen
++ Fehlerbehebung
+  + Neue Konfigurationen wurden mit der Endung .tvh statt .cfg gespeichert
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Änderungen in Version 1.4.0: (Henshingly)
 + Allgemein
