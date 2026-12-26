@@ -18,7 +18,7 @@
   * $Id: lmo-adminvereinsplanoptions.php,v 1.3.0 2009/08/26 $
   *  - includes now sortable leagues (extract from lmo-dirlist.php)
   */
-/** Vereinsplan 1.4.2
+/** Vereinsplan 1.4.3
   *
   * Credits:
   * Vereinsplan based on and uses following
@@ -632,19 +632,19 @@ if($_SESSION['lmouserok']==2) {
         $config_array[45] = isset($_POST['vereinsplanpdflogo2xq']) ? 'vereinsplan_pdflogo2xq=' . $_POST['vereinsplanpdflogo2xq'] : 'vereinsplan_pdflogo2xq=' . $MyCfg_array['vereinsplan_pdflogo2xq'];
         $config_array[46] = isset($_POST['vereinsplanpdflogo2yq']) ? 'vereinsplan_pdflogo2yq=' . $_POST['vereinsplanpdflogo2yq'] : 'vereinsplan_pdflogo2yq=' . $MyCfg_array['vereinsplan_pdflogo2yq'];
         $config_array[47] = isset($_POST['vereinsplansliderstart']) ? 'vereinsplan_sliderstart=' . $_POST['vereinsplansliderstart'] : 'vereinsplan_sliderstart=' . $MyCfg_array['vereinsplan_sliderstart'];
-        $config_array[48] = isset($_POST['vereinsplannotizsymbol']) ? 'vereinsplan_notizsymbol=' . $_POST['vereinsplannotizsymbol'] : 'vereinsplan_notiz=lmo-st2.gif';
+        $config_array[48] = isset($_POST['vereinsplannotizsymbol']) ? 'vereinsplan_notizsymbol=' . $_POST['vereinsplannotizsymbol'] : 'vereinsplan_notizsymbol=lmo-st2.svg';
         $config_array[49] = isset($_POST['vereinsplannotizkopftext']) ? 'vereinsplan_notizkopftext=' . $_POST['vereinsplannotizkopftext'] : 'vereinsplan_notizkopftext=Notiz';
         $config_array[50] = isset($_POST['vereinsplanbericht']) ? 'vereinsplan_bericht=' . $_POST['vereinsplanbericht'] : 'vereinsplan_bericht=1';
-        $config_array[51] = isset($_POST['vereinsplanberichtsymbol']) ? 'vereinsplan_berichtsymbol=' . $_POST['vereinsplanberichtsymbol'] : 'vereinsplan_berichtsymbol=lmo-st1.gif';
+        $config_array[51] = isset($_POST['vereinsplanberichtsymbol']) ? 'vereinsplan_berichtsymbol=' . $_POST['vereinsplanberichtsymbol'] : 'vereinsplan_berichtsymbol=lmo-st1.svg';
         $config_array[52] = isset($_POST['vereinsplanberichtkopftext']) ? 'vereinsplan_berichtkopftext=' . $_POST['vereinsplanberichtkopftext'] : 'vereinsplan_berichtkopftext=Bericht';
-        $config_array[53] = isset($_POST['vereinsplanligasymbol']) ? 'vereinsplan_ligasymbol=' . $_POST['vereinsplanligasymbol'] : 'vereinsplan_ligasymbol=tabelle.gif';
+        $config_array[53] = isset($_POST['vereinsplanligasymbol']) ? 'vereinsplan_ligasymbol=' . $_POST['vereinsplanligasymbol'] : 'vereinsplan_ligasymbol=tabelle.svg';
         $config_array[54] = isset($_POST['vereinsplanligakopftext']) ? 'vereinsplan_ligakopftext=' . $_POST['vereinsplanligakopftext'] : 'vereinsplan_ligakopftext=Klasse';
         $config_array[55] = isset($_POST['vereinsplanligalink']) ? 'vereinsplan_ligalink=1' : 'vereinsplan_ligalink=0';
         $config_array[56] = isset($_POST['vereinsplanteamhplink']) ? 'vereinsplan_teamhplink=1' : 'vereinsplan_teamhplink=0';
         $config_array[57] = isset($_POST['vereinsplanteamname']) ? 'vereinsplan_teamname=' . $_POST['vereinsplanteamname'] : 'vereinsplan_teamname=0';
         $config_array[58] = isset($_POST['vereinsplanteamlogo']) ? 'vereinsplan_teamlogo=' . $_POST['vereinsplanteamlogo'] : 'vereinsplan_teamlogo=1';
         $config_array[59] = isset($_POST['vereinsplanteamplan']) ? 'vereinsplan_teamplan=1' : 'vereinsplan_teamplan=0';
-        $config_array[60] = isset($_POST['vereinsplanteamhpsymbol']) ? 'vereinsplan_teamhpsymbol=' . $_POST['vereinsplanteamhpsymbol'] : 'vereinsplan_teamhpsymbol=url.png';
+        $config_array[60] = isset($_POST['vereinsplanteamhpsymbol']) ? 'vereinsplan_teamhpsymbol=' . $_POST['vereinsplanteamhpsymbol'] : 'vereinsplan_teamhpsymbol=url.svg';
         $config_array[61] = isset($_POST['vereinsplanusemootools']) ? 'vereinsplan_usemootools=1' : 'vereinsplan_usemootools=0';
         $config_array[62] = isset($_POST['vereinsplancssname']) ? 'vereinsplan_cssname=' . $_POST['vereinsplancssname'] : 'vereinsplan_cssname=' . $MyCfg_array['vereinsplan_cssname'];
         $config_array[63] = isset($_POST['vereinsplancssname_slider']) ? 'vereinsplan_cssname_slider=' . $_POST['vereinsplancssname_slider'] : 'vereinsplan_cssname_slider=' . $MyCfg_array['vereinsplan_cssname_slider'];
@@ -1452,10 +1452,10 @@ if($_SESSION['lmouserok']==2) {
                         <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanpdflogo2" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo2'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >&nbsp;.png</td>
                       </tr>
                       <tr>  <!-- Vereinslogo Breite / Höhe -->
-                        <td class="nobr" align="right" id="vereinsplanpdflogo1wtxt" ><img src="<?php echo $ThisImgUrl?>/breit.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7110]; ?> &nbsp;</td>
+                        <td class="nobr" align="right" id="vereinsplanpdflogo1wtxt" ><img src="<?php echo $ThisImgUrl?>/breit.svg" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7110]; ?> &nbsp;</td>
                         <td class="nobr" align="left" height="22" id="vereinsplanpdflogo1htxt">
                             <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1w" size="4" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo1w'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
-                            &nbsp;&nbsp;<img src="<?php echo $ThisImgUrl?>/hoch.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7111]; ?>&nbsp;
+                            &nbsp;&nbsp;<img src="<?php echo $ThisImgUrl?>/hoch.svg" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7111]; ?>&nbsp;
                             <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1h" size="4" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo1h'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
                         </td>
                         <td class="nobr" align="right" id="vereinsplanpdflogo2wtxt"><?php echo $text[$MyAddonName][7110]; ?>&nbsp;</td>
@@ -1466,10 +1466,10 @@ if($_SESSION['lmouserok']==2) {
                         </td>
                       </tr>
                       <tr>  <!-- Vereinslogo x/y-Position -->
-                        <td class="nobr" align="right" id="vereinsplanpdflogo1xtxt"><img src="<?php echo $ThisImgUrl?>/posx.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7112]; ?>&nbsp;</td>
+                        <td class="nobr" align="right" id="vereinsplanpdflogo1xtxt"><img src="<?php echo $ThisImgUrl?>/posx.svg" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7112]; ?>&nbsp;</td>
                         <td class="nobr" align="left" height="22" id="vereinsplanpdflogo1ytxt">
                             <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1x" size="4" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo1x'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
-                            &nbsp;&nbsp;<img src="<?php echo $ThisImgUrl?>/posy.gif" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7113]; ?>&nbsp;
+                            &nbsp;&nbsp;<img src="<?php echo $ThisImgUrl?>/posy.svg" width="32" height="32" style="vertical-align:middle">&nbsp;<?php echo $text[$MyAddonName][7113]; ?>&nbsp;
                             <input class="lmo-formular-input"  type="text" name="vereinsplanpdflogo1y" size="4" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_pdflogo1y'], ENT_QUOTES, 'UTF-8'); ?>" onkeyup="chkinput(this,this.value,'0')" onblur="chkinput(this,this.value,'1')" >
                         </td>
                         <td class="nobr" align="right" id="vereinsplanpdflogo2xtxt"><?php echo $text[$MyAddonName][7112]; ?>&nbsp;</td>

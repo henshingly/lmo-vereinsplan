@@ -45,8 +45,8 @@
         <table class="Tab_Slider_Menu">
           <tr>
             <td class="topmenu">&nbsp;<!--slidermenutxt1-->&nbsp;</td>
-            <td class="chktext" onclick="OpenClose('show')"><img class="slideimg" src="<!--urlImg-->/open.gif" alt="<!--imgTitel1-->"><a class="menu" title="<!--imgTitel1-->">&nbsp;<!--imgText1-->&nbsp;</a>&nbsp;</td>
-            <td class="chktext" onclick="OpenClose('hide')"><img class="slideimg" src="<!--urlImg-->/close.gif"alt="<!--imgTitel2-->"><a class="menu" title="<!--imgTitel2-->">&nbsp;<!--imgText2-->&nbsp;</a>&nbsp;</td>
+            <td class="chktext" onclick="OpenClose('show')"><img class="slideimg" src="<!--urlImg-->/open.svg" alt="<!--imgTitel1-->"><a class="menu" title="<!--imgTitel1-->">&nbsp;<!--imgText1-->&nbsp;</a>&nbsp;</td>
+            <td class="chktext" onclick="OpenClose('hide')"><img class="slideimg" src="<!--urlImg-->/close.svg" alt="<!--imgTitel2-->"><a class="menu" title="<!--imgTitel2-->">&nbsp;<!--imgText2-->&nbsp;</a>&nbsp;</td>
           </tr>
         </table>
         <!-- END SliderMenu -->
