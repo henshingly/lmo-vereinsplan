@@ -38,4 +38,29 @@ require_once(PATH_TO_ADDONDIR . "/classlib/ini.php");
 if (!defined('VEREINSPLAN_VERSION')) {
     define('VEREINSPLAN_VERSION',"VEREINSPLAN Version " . VEREINSPLAN_VERSION . " Addon for LMO 4<BR>Copyright &#169; 2005 <a href=\"http://www.liga-manager-online.de/\">LMO-Group</a>");
 }
+
+if (!function_exists('vp_template_alias')) {
+    /** Ersetzt Namen entfernter Templates (bis Version 1.4) durch das passende aktuelle Template.
+      * $art: 'plan' für Spielplan-Templates, 'erg' für Ergebnis-Templates */
+    function vp_template_alias($name, $art = 'plan')
+    {
+        $name = (string)$name;
+        $alt = array(
+            'plan' => array(
+                'vereinsplan-v112' => 'vereinsplan',
+                'vereinsplan-xhtml1-strict' => 'vereinsplan',
+                'vereinsplan-xhtml1-trans' => 'vereinsplan',
+                'vereinsplan-xhtml1-strict-full' => 'vereinsplan-full'
+            ),
+            'erg' => array(
+                'vereinsplan-v112' => 'vereinsplan'
+            )
+        );
+        $key = strtolower($name);
+        if (isset($alt[$art][$key])) {
+            return $alt[$art][$key];
+        }
+        return $name;
+    }
+}
 ?>

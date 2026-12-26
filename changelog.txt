@@ -14,8 +14,8 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
     den Stylesheets "vereinsplan-karten" (Spiele als Karten), "vereinsplan-tabelle"
     (kompakte Tabelle, auf dem Handy als Karten) und "vereinsplan-zeitleiste"
     (Zeitleiste). Alle mit hellem und dunklem Modus (automatisch nach Einstellung
-    des Geräts), Heimspiele des Vereins sind markiert. Die bisherigen Templates
-    und Stylesheets bleiben unverändert erhalten
+    des Geräts), Heimspiele des Vereins sind markiert. Die bisherigen Stylesheets
+    bleiben unverändert erhalten
   + Letzte Ergebnisse: Ergebnis-Template "vereinsplan-modern" als Liste statt
     Auswahlfeld
   + Neue Konfigurationen verwenden als Vorgabe das Template "vereinsplan-modern" mit dem
@@ -23,6 +23,15 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
   + Schritt 2: Vorschaubilder zur Auswahl von Template und Stylesheet
     (img/vereinsplan/preview/tpl und /css, Name der Datei = Name der Auswahl.png)
   + Auf- und zuklappbare Monate setzen aria-expanded am Monatstitel
++ Aufgeräumt
+  + Templates zusammengefasst: Entfernt wurden "vereinsplan-v112", "vereinsplan-xhtml1-strict",
+    "vereinsplan-xhtml1-trans", "vereinsplan-xhtml1-strict-full" (nur andere DOCTYPE-Zeile bzw.
+    Meta-Zeilen) und das Ergebnis-Template "vereinsplan-v112". Vorhandene Konfigurationen mit
+    den alten Namen funktionieren weiter: "-v112", "-xhtml1-strict" und "-xhtml1-trans" werden durch
+    "vereinsplan", "-xhtml1-strict-full" durch "vereinsplan-full" ersetzt (Funktion vp_template_alias)
+  + Die Templates "vereinsplan", "vereinsplan-mid" und "vereinsplan-full" sind auf HTML5 und UTF-8
+    umgestellt (vorher HTML 4/ISO-8859-1), mit viewport-Angabe für Handys und Kleinbuchstaben-Tags.
+    Platzhalter und Aufbau sind unverändert
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Änderungen in Version 1.4.2: (Henshingly)
 + Allgemein

@@ -179,8 +179,8 @@ if (!file_exists($MyConfigFile)) {
         }
         // Templates laden
         $anzahl_ligen = --$i;
-        $template_file = $multi_cfgarray['vereinsplan_template'];
-        $template_erg_file = $multi_cfgarray['vereinsplan_template_erg'];
+        $template_file = vp_template_alias($multi_cfgarray['vereinsplan_template'], 'plan');
+        $template_erg_file = vp_template_alias($multi_cfgarray['vereinsplan_template_erg'], 'erg');
         if ($anzahl_ligen<=0) {
             $vpRC = 2;  /* keine Ligen definiert */
             $myErrMsg = $text['vereinsplan'][7011] . ' ' . $MyConfigFileName . ': ' . $text[$MyAddonName][7171];

@@ -1,7 +1,7 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html><head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"<!--xmlTag-->>
-<meta http-equiv="Content-Script-Type" content="text/javascript"<!--xmlTag-->>
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8"<!--xmlTag-->>
+<meta name="viewport" content="width=device-width, initial-scale=1"<!--xmlTag-->>
 
 <title><!--FensterTitel--></title>
 <!--TPL-Info-->
@@ -61,7 +61,7 @@
               <!--MonatsInfoSlider-->
               <div class="tvhplan_title_left">
                 <div class="tvhplan_title">
-                  <A class="tvhplan_title_text" id="toggleplan_<!--MonatNameKlein-->" name="toggleplan_<!--MonatNameKlein-->"><!--MonatName--></A>
+                  <a class="tvhplan_title_text" id="toggleplan_<!--MonatNameKlein-->" name="toggleplan_<!--MonatNameKlein-->"><!--MonatName--></a>
                 </div>
               </div>
               <div class="slideText" id="plan_<!--MonatNameKlein-->">

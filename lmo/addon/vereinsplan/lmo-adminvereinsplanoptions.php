@@ -46,6 +46,7 @@
 require(dirname(__FILE__) . '/../../init.php');
 require_once(PATH_TO_LMO . "/ini.fct");
 require_once(PATH_TO_ADDONDIR . "/classlib/ini.php");
+require_once(PATH_TO_ADDONDIR . "/vereinsplan/ini.php");
 
 $MyAddonName = 'vereinsplan';
 $ThisAddonDir = PATH_TO_ADDONDIR . '/' . $MyAddonName;
@@ -391,8 +392,8 @@ if($_SESSION['lmouserok']==2) {
     }
     $planoutput_file = $MyCfg_array['vereinsplan_planoutputname'];
 
-    $tpl_exists = -2;$template_file = $MyCfg_array['vereinsplan_template'];
-    $tpl_erg_exists = -2;$template_erg_file = $MyCfg_array['vereinsplan_template_erg'];
+    $tpl_exists = -2;$template_file = vp_template_alias($MyCfg_array['vereinsplan_template'], 'plan');
+    $tpl_erg_exists = -2;$template_erg_file = vp_template_alias($MyCfg_array['vereinsplan_template_erg'], 'erg');
     if ($template_file  !== '') {
         $tpl_exists = -1;
     }
