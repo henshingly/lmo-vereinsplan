@@ -1,5 +1,5 @@
 7000=Plano do clube
-7001=Configuração do plano do clube LMO 1.4.3
+7001=Configuração do plano do clube LMO 1.4.4
 7010=Passo 1 de 4 - Escolher o ficheiro de configuração
 7011=Ficheiro de configuração
 7012=seguinte
@@ -15,7 +15,7 @@
 7022=configuração atual de:
 7023=substituir diretamente o ficheiro cfg
 7024=nova configuração em:
-7025=.tvh guardar (extensão do ficheiro fixa)
+7025=.cfg guardar (extensão do ficheiro fixa)
 7026=utilizar
 7027=Dados
 7028=Clube
@@ -152,4 +152,4 @@
 7197=todos
 7198=Terminar
 7199=Última atualização:
-7200=Plano do clube 1.4.3 Addon para LMO 4.2.0 © LMO-Group
+7200=Plano do clube 1.4.4 Addon para LMO 4.2.0 © LMO-Group

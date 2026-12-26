@@ -3,7 +3,7 @@
     "type": "lmo-addon",
     "description": "Club schedule for the LMO",
     "homepage": "https://github.com/henshingly/lmo-vereinsplan",
-    "version": "1.4.3",
+    "version": "1.4.4",
     "license": "GPL-2.0-only",
     "authors": [
         {

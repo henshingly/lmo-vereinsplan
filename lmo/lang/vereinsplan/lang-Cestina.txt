@@ -1,5 +1,5 @@
 7000=Plán klubu
-7001=Konfigurace plánu klubu LMO 1.4.3
+7001=Konfigurace plánu klubu LMO 1.4.4
 7010=Krok 1 ze 4 - Výběr konfiguračního souboru
 7011=Konfigurační soubor
 7012=další
@@ -15,7 +15,7 @@
 7022=aktuální konfigurace z:
 7023=přepsat soubor cfg přímo
 7024=nová konfigurace pod:
-7025=.tvh uložit (přípona souboru je pevná)
+7025=.cfg uložit (přípona souboru je pevná)
 7026=použít
 7027=Údaje
 7028=Klub
@@ -152,4 +152,4 @@
 7197=vše
 7198=Ukončit
 7199=Poslední aktualizace:
-7200=Plán klubu 1.4.3 doplněk pro LMO 4.2.0 © LMO-Group
+7200=Plán klubu 1.4.4 doplněk pro LMO 4.2.0 © LMO-Group

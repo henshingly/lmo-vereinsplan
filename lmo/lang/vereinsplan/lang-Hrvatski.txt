@@ -1,5 +1,5 @@
 7000=Raspored kluba
-7001=Konfiguracija rasporeda kluba LMO 1.4.3
+7001=Konfiguracija rasporeda kluba LMO 1.4.4
 7010=Korak 1 od 4 - Odabir konfiguracijske datoteke
 7011=Konfiguracijska datoteka
 7012=dalje
@@ -15,7 +15,7 @@
 7022=trenutačna konfiguracija iz:
 7023=izravno prepiši cfg datoteku
 7024=nova konfiguracija pod:
-7025=.tvh spremi (nastavak datoteke je fiksan)
+7025=.cfg spremi (nastavak datoteke je fiksan)
 7026=koristi
 7027=Podaci
 7028=Klub
@@ -152,4 +152,4 @@
 7197=sve
 7198=Završi
 7199=Posljednje ažuriranje:
-7200=Raspored kluba 1.4.3 dodatak za LMO 4.2.0 © LMO-Group
+7200=Raspored kluba 1.4.4 dodatak za LMO 4.2.0 © LMO-Group

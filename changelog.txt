@@ -1,6 +1,12 @@
 ************************************************************
-Vereinsplan-Addon 1.4.3 für LMO 4.2.0
+Vereinsplan-Addon 1.4.4 für LMO 4.2.0
 ************************************************************
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+Änderungen in Version 1.4.4: (Henshingly)
++ Fehlerbehebung
+  + Beschriftung der Option ".tvh speichern" in Schritt 2 korrigiert zu ".cfg
+    speichern" (neue Konfigurationen werden seit 1.4.1 als .cfg gespeichert),
+    in allen 14 Sprachdateien
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Änderungen in Version 1.4.3: (Henshingly)
 + Allgemein

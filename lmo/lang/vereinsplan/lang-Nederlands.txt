@@ -1,5 +1,5 @@
 7000=Clubschema
-7001=Configuratie LMO-clubschema 1.4.3
+7001=Configuratie LMO-clubschema 1.4.4
 7010=Stap 1 van 4 - Configuratiebestand kiezen
 7011=Configuratiebestand
 7012=verder
@@ -15,7 +15,7 @@
 7022=huidige configuratie uit:
 7023=cfg-bestand direct overschrijven
 7024=nieuwe configuratie onder:
-7025=.tvh opslaan (bestandsextensie vast)
+7025=.cfg opslaan (bestandsextensie vast)
 7026=gebruiken
 7027=Gegevens
 7028=Club
@@ -152,4 +152,4 @@
 7197=alle
 7198=Afsluiten
 7199=Laatste update:
-7200=Clubschema 1.4.3 add-on voor LMO 4.2.0 © LMO-Group
+7200=Clubschema 1.4.4 add-on voor LMO 4.2.0 © LMO-Group

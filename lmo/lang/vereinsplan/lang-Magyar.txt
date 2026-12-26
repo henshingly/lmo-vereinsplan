@@ -1,5 +1,5 @@
 7000=Klubprogram
-7001=LMO klubprogram konfigurálása 1.4.3
+7001=LMO klubprogram konfigurálása 1.4.4
 7010=1. lépés (4-ből) - Konfigurációs fájl kiválasztása
 7011=Konfigurációs fájl
 7012=tovább
@@ -15,7 +15,7 @@
 7022=jelenlegi konfiguráció innen:
 7023=cfg fájl közvetlen felülírása
 7024=új konfiguráció ide:
-7025=.tvh mentése (a fájlkiterjesztés rögzített)
+7025=.cfg mentése (a fájlkiterjesztés rögzített)
 7026=használat
 7027=Adatok
 7028=Klub
@@ -152,4 +152,4 @@
 7197=mind
 7198=Befejezés
 7199=Utolsó frissítés:
-7200=Klubprogram 1.4.3 kiegészítő az LMO 4.2.0-hoz © LMO-Group
+7200=Klubprogram 1.4.4 kiegészítő az LMO 4.2.0-hoz © LMO-Group

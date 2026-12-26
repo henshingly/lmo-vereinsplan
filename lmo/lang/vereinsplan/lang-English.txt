@@ -1,5 +1,5 @@
 7000=Club schedule
-7001=Configuration LMO club schedule 1.4.3
+7001=Configuration LMO club schedule 1.4.4
 7010=Step 1 of 4 - Choose configuration file
 7011=Configuration file
 7012=next
@@ -15,7 +15,7 @@
 7022=current configuration from:
 7023=overwrite cfg file directly
 7024=new configuration as:
-7025=.tvh save (file extension fixed)
+7025=.cfg save (file extension fixed)
 7026=use
 7027=Details
 7028=Club
@@ -152,4 +152,4 @@
 7197=all
 7198=Finish
 7199=Last update:
-7200=Club schedule 1.4.3 addon for LMO 4.2.0 © LMO-Group
+7200=Club schedule 1.4.4 addon for LMO 4.2.0 © LMO-Group

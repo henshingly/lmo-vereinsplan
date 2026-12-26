@@ -23,11 +23,11 @@
   *
   * @author
   * @package vereinsplan
-  * @version 1.4.3
+  * @version 1.4.4
   *
    */
 if (!defined('VEREINSPLAN_VERSIONSNUMMER')) {
-    define('VEREINSPLAN_VERSIONSNUMMER','1.4.3');
+    define('VEREINSPLAN_VERSIONSNUMMER','1.4.4');
 }
 
 if (!defined('VEREINSPLAN_VERSION')) {
