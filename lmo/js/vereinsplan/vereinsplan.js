@@ -4,7 +4,7 @@
  *
  * @package vereinsplan
  * @author  Dietmar Kersting
- * @version 1.4.1
+ * @version 1.4.2
  *
  * Changelog:
  *     19.12.2026  Rewritten without DHTML library (dhtml81.js no longer needed)

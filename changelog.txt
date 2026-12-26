@@ -1,6 +1,13 @@
 ************************************************************
-Vereinsplan-Addon 1.4.1 für LMO 4.2.0
+Vereinsplan-Addon 1.4.2 für LMO 4.2.0
 ************************************************************
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+Änderungen in Version 1.4.2: (Henshingly)
++ Fehlerbehebung
+  + Symbole (Team-Homepage, Liga, Notiz, Bericht): Die Vorschaubilder im Admin-
+    bereich (Schritt 2) und die Symbole im Vereinsplan haben jetzt eine feste Höhe
+    von 12 Pixeln. Das neue SVG-Symbol url.svg (2048 x 2048 Pixel) füllte sonst
+    die ganze Seite
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Änderungen in Version 1.4.1: (Henshingly)
 + Sicherheit

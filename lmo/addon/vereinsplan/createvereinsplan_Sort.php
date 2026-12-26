@@ -17,7 +17,7 @@
   *
    * $Id: createvereinsplan_Sort.php,v 1.3.0 2009/08/06 SVN:598 $
   */
-/** Vereinsplan 1.4.1
+/** Vereinsplan 1.4.2
   *
   * Credits:
   * Vereinsplan is based on and is used following
@@ -44,7 +44,7 @@
   */
 
 $MyAddonName = 'vereinsplan';
-$MyAddonVersion = '1.4.1';
+$MyAddonVersion = '1.4.2';
 $jetzt = date("d.m.y H:i:s");
 $planupdate = ' ' . $text[$MyAddonName][7199] . ' ' . $jetzt;
 $MonatsNamen = [$text[160],$text[161],$text[162],$text[163],$text[164],$text[165],$text[166],$text[167],$text[168],$text[169],$text[170],$text[171]];
@@ -272,7 +272,7 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                                     $liga_link = URL_TO_LMO . '/lmo.php?file=' . $fav_liga[$i] . "&amp;action=results&amp;st=" . $spieltag;
                                     $xtmp_liganame = '&nbsp; <a name="L' . $xx_tmpNr . '" id="L' . $xx_tmpNr . '" href="' . $liga_link . '" ';
                                     $xtmp_liganame .= $tmp_target . ' title="' . $tmp_text . '">';
-                                    $xtmp_liganame .= '<img src="' . URL_TO_IMGDIR . '/' . $cfgligasymbol . '" alt="' . $tmp_text . '" ' . $useBS . '></a>';
+                                    $xtmp_liganame .= '<img src="' . URL_TO_IMGDIR . '/' . $cfgligasymbol . '" height="12" alt="' . $tmp_text . '" ' . $useBS . '></a>';
                                     $tmp_liganame = $xtmp_liganame;
                                 } else {
                                     $xtmp_liganame = '&nbsp; <a name="L' . $xx_tmpNr . '" id="L' . $xx_tmpNr . '" href="#L' . $xx_tmpNr . '" onclick="alert(';
@@ -323,7 +323,7 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                             if ($tmp_bericht=="" || $cfgbericht==0) {
                                 $tmp_bericht = "&nbsp;";
                             } else {
-                                $tmp_bericht = "&nbsp; <a href='" . $tmp_bericht . "' " . $tmp_target . " title='" . $tmp_text . "'><img src='" . URL_TO_IMGDIR . '/' . $cfgberichtsymbol . "' alt='" . $tmp_text . "' " . $useBS . "></a>";
+                                $tmp_bericht = "&nbsp; <a href='" . $tmp_bericht . "' " . $tmp_target . " title='" . $tmp_text . "'><img src='" . URL_TO_IMGDIR . '/' . $cfgberichtsymbol . "' height='12' alt='" . $tmp_text . "' " . $useBS . "></a>";
                             }
 
                             /* Mannschaftsnamen */
@@ -401,10 +401,10 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                                 $tmp_textH .= ' ' . $text[$MyAddonName][7107];
                                 $tmp_textG .= ' ' . $text[$MyAddonName][7107];
                                 if (trim($tmp_heimurl)!="") {
-                                    $tmp_heimurl = "<a " . $tmp_target . " href='" . $heimurl . "' title='" . $tmp_textH . "'><img src='" . URL_TO_IMGDIR . '/' . $cfgteamhpsymbol . "' alt='" . $tmp_textH . "' " . $useBS . "></a>";
+                                    $tmp_heimurl = "<a " . $tmp_target . " href='" . $heimurl . "' title='" . $tmp_textH . "'><img src='" . URL_TO_IMGDIR . '/' . $cfgteamhpsymbol . "' height='12' alt='" . $tmp_textH . "' " . $useBS . "></a>";
                                 }
                                 if (trim($tmp_gasturl)!="") {
-                                    $tmp_gasturl = "<a " . $tmp_target . " href='" . $tmp_gasturl . "' title='" . $tmp_textG . "'><img src='" . URL_TO_IMGDIR . '/' . $cfgteamhpsymbol . "' alt='" . $tmp_textG . "' " . $useBS . "></a>";
+                                    $tmp_gasturl = "<a " . $tmp_target . " href='" . $tmp_gasturl . "' title='" . $tmp_textG . "'><img src='" . URL_TO_IMGDIR . '/' . $cfgteamhpsymbol . "' height='12' alt='" . $tmp_textG . "' " . $useBS . "></a>";
                                 }
                             }
 

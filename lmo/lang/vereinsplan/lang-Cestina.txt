@@ -1,5 +1,5 @@
 7000=Plán klubu
-7001=Konfigurace plánu klubu LMO 1.4.1
+7001=Konfigurace plánu klubu LMO 1.4.2
 7010=Krok 1 ze 4 - Výběr konfiguračního souboru
 7011=Konfigurační soubor
 7012=další
@@ -152,4 +152,4 @@
 7197=vše
 7198=Ukončit
 7199=Poslední aktualizace:
-7200=Plán klubu 1.4.1 doplněk pro LMO 4.2.0 © LMO-Group
+7200=Plán klubu 1.4.2 doplněk pro LMO 4.2.0 © LMO-Group

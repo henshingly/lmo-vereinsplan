@@ -1,5 +1,5 @@
 7000=Planul clubului
-7001=Configurare plan club LMO 1.4.1
+7001=Configurare plan club LMO 1.4.2
 7010=Pasul 1 din 4 - Alegeți fișierul de configurare
 7011=Fișier de configurare
 7012=înainte
@@ -152,4 +152,4 @@
 7197=toate
 7198=Terminare
 7199=Ultima actualizare:
-7200=Planul clubului 1.4.1 Addon pentru LMO 4.2.0 © LMO-Group
+7200=Planul clubului 1.4.2 Addon pentru LMO 4.2.0 © LMO-Group

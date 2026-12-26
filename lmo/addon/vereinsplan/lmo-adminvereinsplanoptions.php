@@ -18,7 +18,7 @@
   * $Id: lmo-adminvereinsplanoptions.php,v 1.3.0 2009/08/26 $
   *  - includes now sortable leagues (extract from lmo-dirlist.php)
   */
-/** Vereinsplan 1.4.1
+/** Vereinsplan 1.4.2
   *
   * Credits:
   * Vereinsplan based on and uses following
@@ -1242,7 +1242,7 @@ if($_SESSION['lmouserok']==2) {
                             </tr>
                             <tr>  <!-- Team-HP-Symbol klein, groß, mit Alttext / TeamHomepage verlinken  -->
                               <td class="nobr" align="right" id="vereinsplanteamhpsymboltxt"><?php echo $text[$MyAddonName][7176] . ' ' . $text[$MyAddonName][7187]; ?>&nbsp;</td>
-                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanteamhpsymbol" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_teamhpsymbol'], ENT_QUOTES, 'UTF-8'); ?>" onChange="document.getElementById('vereinsplanteamhpsymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplanteamhpsymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_teamhpsymbol']; ?>" alt=""/></td>
+                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanteamhpsymbol" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_teamhpsymbol'], ENT_QUOTES, 'UTF-8'); ?>" onChange="document.getElementById('vereinsplanteamhpsymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplanteamhpsymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_teamhpsymbol']; ?>" height="12" alt=""></td>
                               <td class="nobr" align="right"><input class="lmo-formular-input" type="checkbox" name="vereinsplanteamhplink" <?php if ($MyCfg_array['vereinsplan_teamhplink']==1) {
             echo 'checked="checked" ';
         } ?>></td>
@@ -1288,7 +1288,7 @@ if($_SESSION['lmouserok']==2) {
             echo 'checked="checked" ';
         } ?>></td>
                               <td class="nobr" align="right" id="vereinsplanligasymboltxt"><?php echo $text[$MyAddonName][7187]; ?>&nbsp;</td>
-                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanligasymbol" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_ligasymbol'], ENT_QUOTES, 'UTF-8'); ?>" onChange="document.getElementById('vereinsplanligasymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplanligasymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_ligasymbol']; ?>" alt=""/></td>
+                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanligasymbol" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_ligasymbol'], ENT_QUOTES, 'UTF-8'); ?>" onChange="document.getElementById('vereinsplanligasymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplanligasymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_ligasymbol']; ?>" height="12" alt=""></td>
                             </tr>
                           </table>
                         </td>
@@ -1322,7 +1322,7 @@ if($_SESSION['lmouserok']==2) {
                             <tr>  <!-- dummy / Notiz Imagedatei  -->
                               <td class="nobr" align="right" colspan="2">&nbsp;</td>
                               <td class="nobr" align="right" id="vereinsplannotizsymboltxt"><?php echo $text[$MyAddonName][7187]; ?>&nbsp;</td>
-                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplannotizsymbol" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_notizsymbol'], ENT_QUOTES, 'UTF-8'); ?>" onChange="document.getElementById('vereinsplannotizsymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplannotizsymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_notizsymbol']; ?>" alt=""/></td>
+                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplannotizsymbol" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_notizsymbol'], ENT_QUOTES, 'UTF-8'); ?>" onChange="document.getElementById('vereinsplannotizsymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplannotizsymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_notizsymbol']; ?>" height="12" alt=""></td>
                             </tr>
                           </table>
                         </td>
@@ -1355,7 +1355,7 @@ if($_SESSION['lmouserok']==2) {
             echo 'checked="checked" ';
         } ?>></td>
                               <td class="nobr" align="right" id="vereinsplanberichtsymboltxt"><?php echo $text[$MyAddonName][7187]; ?>&nbsp;</td>
-                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanberichtsymbol" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_berichtsymbol'], ENT_QUOTES, 'UTF-8'); ?>" onChange="document.getElementById('vereinsplanberichtsymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplanberichtsymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_berichtsymbol']; ?>" alt=""/></td>
+                              <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplanberichtsymbol" size="20" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_berichtsymbol'], ENT_QUOTES, 'UTF-8'); ?>" onChange="document.getElementById('vereinsplanberichtsymbol').src='<?php echo URL_TO_IMGDIR; ?>/'+this.value;">&nbsp;<img id="vereinsplanberichtsymbol" src="<?php echo URL_TO_IMGDIR; ?>/<?php echo $MyCfg_array['vereinsplan_berichtsymbol']; ?>" height="12" alt=""></td>
                             </tr>
                           </table>
                         </td>
