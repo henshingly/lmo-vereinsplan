@@ -470,3 +470,13 @@ tr.vp-spiel .vp-gasturl img {
         grid-column: 1 / -1;
     }
 }
+
+/* Smartphone: Liganame als Text (ohne Logo) steht in einer eigenen Zeile direkt unter Datum/Uhrzeit */
+@media (max-width: 480px) {
+    tr.vp-spiel td.vp-liga:not(:has(img)) {
+        order: 8;
+        flex: 0 0 100%;
+        margin-left: 0;
+        text-align: left;
+    }
+}

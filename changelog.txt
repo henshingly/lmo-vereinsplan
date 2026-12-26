@@ -29,6 +29,8 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
     ä->ae ö->oe ü->ue ß->ss oder ohne Umlaute. Das Logo gilt damit für alle Saisons. Gibt es keins,
     wird der Dateiname der Ligadatei probiert, sonst erscheint der Liganame als Text (Tooltip und
     Verlinkung wie bei Icon und Text)
+  + Smartphone (bis 480 px): Steht der Liganame als Text in der Karte (ohne Logo), erscheint er in einer
+    eigenen Zeile direkt unter Datum und Uhrzeit statt mit Lücke am rechten Rand. Logos bleiben rechts
 + Korrektur
   + Admin-Bereich: "PDF Link anzeigen" war immer deaktiviert, weil die Prüfung nach der
     alten Datei class.ezpdf.php suchte. Geprüft wird jetzt die vorhandene Cezpdf.php
