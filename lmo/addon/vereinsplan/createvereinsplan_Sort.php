@@ -240,7 +240,7 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                             $HeimTore = applyFactor($myPartie->hToreString($multi_cfgarray['vereinsplan_goal_placeholder']),$goalfaktor);
                             $GastTore = applyFactor($myPartie->gToreString($multi_cfgarray['vereinsplan_goal_placeholder']),$goalfaktor);
 
-                            switch ($absage[$liga_game]) {
+                            switch ($absage[$liga_game] ?? 0) {
                                 case 1:
                                     $tmp_tore = $text[6577]; // Absg. - Absage;
                                     break;
@@ -254,7 +254,7 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                                     $tmp_tore = $HeimTore . ":" . $GastTore . ' ' . $myPartie->spielEndeString($text);
                                     break;
                             }
-                            if ($absage[$xx_tmpNr]==1 || $absage[$xx_tmpNr]==2 || $absage[$xx_tmpNr]==3) {
+                            if (in_array($absage[$xx_tmpNr] ?? 0, [1, 2, 3])) {
                             } else {
                             }
 

@@ -38,6 +38,7 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
     "Attempt to read property on null" und "Undefined array key" mehr. Der Index für Absage/Abbruch/
     Verlegung wird jetzt für jede Begegnung gezählt (auch bei mehr als 9 Spielen je Runde),
     damit er zur Spielnummer passt
+    (Abfrage bei mehreren Ligen zusätzlich abgesichert)
 + Aufgeräumt
   + Templates zusammengefasst: Entfernt wurden "vereinsplan-v112", "vereinsplan-xhtml1-strict",
     "vereinsplan-xhtml1-trans", "vereinsplan-xhtml1-strict-full" (nur andere DOCTYPE-Zeile bzw.
