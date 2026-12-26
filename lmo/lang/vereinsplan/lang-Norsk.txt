@@ -1,5 +1,5 @@
 7000=Klubbplan
-7001=Konfigurasjon LMO-klubbplan 1.4.5
+7001=Konfigurasjon LMO-klubbplan 1.4.2
 7010=Trinn 1 av 4 - Velg konfigurasjonsfil
 7011=Konfigurasjonsfil
 7012=neste
@@ -152,4 +152,4 @@
 7197=alle
 7198=Avslutt
 7199=Siste oppdatering:
-7200=Klubbplan 1.4.5 tillegg for LMO 4.2.0 © LMO-Group
+7200=Klubbplan 1.4.2 tillegg for LMO 4.2.0 © LMO-Group

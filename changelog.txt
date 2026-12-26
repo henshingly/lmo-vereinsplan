@@ -1,33 +1,25 @@
 ************************************************************
-Vereinsplan-Addon 1.4.5 für LMO 4.2.0
+Vereinsplan-Addon 1.4.2 für LMO 4.2.0
 ************************************************************
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-Änderungen in Version 1.4.5: (Henshingly)
-+ Fehlerbehebung
-  + Schritt 2: Die Option "Dateien am Ende erstellen" ist jetzt auch beim Speichern
-    einer neuen Konfiguration wählbar. Vorher war sie ausgegraut, wurde nicht
-    gespeichert und der Plan der neuen Konfiguration nie erzeugt (Meldung
-    "Spielplan bzw. Ergebnisse des Vereins nicht vorhanden")
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-Änderungen in Version 1.4.4: (Henshingly)
-+ Fehlerbehebung
-  + Beschriftung der Option ".tvh speichern" in Schritt 2 korrigiert zu ".cfg
-    speichern" (neue Konfigurationen werden seit 1.4.1 als .cfg gespeichert),
-    in allen 14 Sprachdateien
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-Änderungen in Version 1.4.3: (Henshingly)
+Änderungen in Version 1.4.2: (Henshingly)
 + Allgemein
   + Die GIF-Grafiken (breit, hoch, posx, posy, open, close) sind durch skalierbare
     SVG-Grafiken ersetzt (Admin-Bereich PDF-Logo, Auf-/Zuklappen in den Templates)
   + Standardwerte für die Symbole beim Speichern zeigen auf die SVG-Dateien
-    (Notiz-Symbol wurde bei fehlender Angabe unter falschem Schlüssel gespeichert)
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-Änderungen in Version 1.4.2: (Henshingly)
 + Fehlerbehebung
   + Symbole (Team-Homepage, Liga, Notiz, Bericht): Die Vorschaubilder im Admin-
     bereich (Schritt 2) und die Symbole im Vereinsplan haben jetzt eine feste Höhe
     von 12 Pixeln. Das neue SVG-Symbol url.svg (2048 x 2048 Pixel) füllte sonst
     die ganze Seite
+  + Das Notiz-Symbol wurde bei fehlender Angabe unter falschem Schlüssel gespeichert
+  + Beschriftung der Option ".tvh speichern" in Schritt 2 korrigiert zu ".cfg
+    speichern" (neue Konfigurationen werden seit 1.4.1 als .cfg gespeichert),
+    in allen 14 Sprachdateien
+  + Schritt 2: Die Option "Dateien am Ende erstellen" ist jetzt auch beim Speichern
+    einer neuen Konfiguration wählbar. Vorher war sie ausgegraut, wurde nicht
+    gespeichert und der Plan der neuen Konfiguration nie erzeugt (Meldung
+    "Spielplan bzw. Ergebnisse des Vereins nicht vorhanden")
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Änderungen in Version 1.4.1: (Henshingly)
 + Sicherheit

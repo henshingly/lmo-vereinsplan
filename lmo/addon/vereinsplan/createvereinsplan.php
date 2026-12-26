@@ -17,7 +17,7 @@
   *
   * $Id: createvereinsplan.php,v 1.3.0 2009/08/06 $
   */
-/** Vereinsplan 1.4.5
+/** Vereinsplan 1.4.2
   *
   * Credits:
   * Vereinsplan based on and uses following

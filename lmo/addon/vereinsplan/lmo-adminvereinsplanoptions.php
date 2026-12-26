@@ -18,7 +18,7 @@
   * $Id: lmo-adminvereinsplanoptions.php,v 1.3.0 2009/08/26 $
   *  - includes now sortable leagues (extract from lmo-dirlist.php)
   */
-/** Vereinsplan 1.4.5
+/** Vereinsplan 1.4.2
   *
   * Credits:
   * Vereinsplan based on and uses following
