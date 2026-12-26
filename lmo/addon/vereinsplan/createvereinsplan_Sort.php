@@ -285,7 +285,7 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                                 }
                             }
                             if ($cfgligaicon==3) { /* Liga-Logo aus img/liga, sonst Text */
-                                $tmp_logoalt = htmlspecialchars(trim($akt_liga->name), ENT_QUOTES);
+                                $tmp_logoalt = strtr(trim($akt_liga->name), array('&' => '&amp;', '<' => '&lt;', '>' => '&gt;', "'" => '&#039;', '"' => '&quot;')); /* kodierungsneutral */
                                 /* 1. Name ohne Saison (1FussballBundesliga), 2. Dateiname der Ligadatei */
                                 $tmp_logoname = vp_league_logo_name($akt_liga->name);
                                 $xtmp_logo = $tmp_logoname == '' ? $tmp_logoalt : HTML_icon($tmp_logoname, 'liga', 'small', " alt='" . $tmp_logoalt . "'");

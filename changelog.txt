@@ -23,11 +23,12 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
   + Schritt 2: Vorschaubilder zur Auswahl von Template und Stylesheet
     (img/vereinsplan/preview/tpl und /css, Name der Datei = Name der Auswahl.png)
   + Auf- und zuklappbare Monate setzen aria-expanded am Monatstitel
-  + Spalte Liga: neue Auswahl "Liga-Logo (img/liga), sonst Text". Der Dateiname wird aus dem Liganamen
-    gebildet: Saison weg, Umlaute aufgelöst, nur Buchstaben und Ziffern, z.B. "1. Fussball Bundesliga
-    2026/27" => img/liga/small/1FussballBundesliga.svg (oder big; SVG, PNG, GIF, JPG). Das Logo gilt
-    damit für alle Saisons. Gibt es keins, wird der Dateiname der Ligadatei probiert (wie im LMO),
-    sonst erscheint der Liganame als Text (Tooltip und Verlinkung wie bei Icon und Text)
+  + Spalte Liga: neue Auswahl "Liga-Logo (img/liga), sonst Text". Gesucht wird nach dem Liganamen ohne
+    Saison in img/liga/small oder big (SVG, PNG, GIF, JPG), wie im LMO bei Teamlogos auch mit anderer
+    Schreibweise: "1. Fussball Bundesliga 2026/27" => 1FussballBundesliga.svg, ohne Sonderzeichen,
+    ä->ae ö->oe ü->ue ß->ss oder ohne Umlaute. Das Logo gilt damit für alle Saisons. Gibt es keins,
+    wird der Dateiname der Ligadatei probiert, sonst erscheint der Liganame als Text (Tooltip und
+    Verlinkung wie bei Icon und Text)
 + Korrektur
   + Admin-Bereich: "PDF Link anzeigen" war immer deaktiviert, weil die Prüfung nach der
     alten Datei class.ezpdf.php suchte. Geprüft wird jetzt die vorhandene Cezpdf.php

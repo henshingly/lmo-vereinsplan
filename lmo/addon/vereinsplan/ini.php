@@ -41,13 +41,17 @@ if (!defined('VEREINSPLAN_VERSION')) {
 }
 
 if (!function_exists('vp_league_logo_name')) {
-    /** Bildname für das Liga-Logo aus dem Liganamen: Saison entfernen, Umlaute auflösen,
-      * nur Buchstaben und Ziffern behalten. "1. Fussball Bundesliga 2026/27" => "1FussballBundesliga" */
+    /** Liganame ohne Saison als Suchname für das Liga-Logo (img/liga). Die Dateisuche übernimmt der LMO
+      * (HTML_icon): Original, ä->ae ö->oe ü->ue ß->ss, ohne Sonderzeichen, ohne Umlaute.
+      * "1. Fussball Bundesliga 2026/27" => "1. Fussball Bundesliga" => 1FussballBundesliga.svg */
     function vp_league_logo_name($ligaName)
     {
+        if (!preg_match('//u', $ligaName)) { /* Ligadatei im Format ISO-8859-1 */
+            $ligaName = mb_convert_encoding($ligaName, 'UTF-8', 'ISO-8859-1');
+        }
+        $ligaName = html_entity_decode($ligaName, ENT_QUOTES, 'UTF-8');
         $name = preg_replace('/\b\d{4}\s*[\/\-]\s*\d{2,4}\b|\b\d{2}\s*[\/\-]\s*\d{2}\b|\b(19|20)\d{2}\b/', '', $ligaName);
-        $name = strtr($name, array('ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'Ä' => 'Ae', 'Ö' => 'Oe', 'Ü' => 'Ue', 'ß' => 'ss'));
-        return preg_replace('/[^A-Za-z0-9]/', '', $name);
+        return trim(preg_replace('/\s+/', ' ', $name), " \t-_/");
     }
 }
 
