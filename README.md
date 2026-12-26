@@ -10,6 +10,12 @@ Das Addon **Vereinsplan** erstellt aus allen LMO-Ligen einen Gesamtspielplan Dei
 
 Ursprünglich von Nobs (2009), jetzt für PHP 8 und den aktuellen [LMO](https://github.com/henshingly/lmo_php8) überarbeitet.
 
+### Design
+
+Neue Konfigurationen verwenden das responsive Template `vereinsplan-modern` (HTML5, UTF-8, für Handy und PC) mit dem Stylesheet `vereinsplan-karten`. Zur Wahl stehen außerdem `vereinsplan-tabelle` (kompakte Tabelle, auf dem Handy als Karten) und `vereinsplan-zeitleiste`. Alle drei folgen automatisch dem hellen oder dunklen Modus des Geräts und markieren die Heimspiele des Vereins. Im Admin-Bereich zeigen Vorschaubilder die Auswahl von Template und Stylesheet.
+
+Die klassischen Templates `vereinsplan`, `vereinsplan-mid` und `vereinsplan-full` sowie das Stylesheet `vereinsplan` bleiben erhalten. Die entfernten Templates `vereinsplan-v112` und `vereinsplan-xhtml1-*` werden in bestehenden Konfigurationen automatisch durch `vereinsplan` bzw. `vereinsplan-full` ersetzt.
+
 ### Systemvoraussetzung
 
 - [LMO](https://github.com/henshingly/lmo_php8) **ab Version 4.2.0** (enthält die Anbindung für das Addon; ältere Versionen nicht)
@@ -32,6 +38,12 @@ Weitere Hinweise: [readme.txt](readme.txt), Änderungen: [changelog.txt](changel
 The **Vereinsplan** (club schedule) add-on creates an overall schedule of your club from all LMO leagues, plus a results list for the current match day. Leagues and teams are freely selectable. Output is a dynamic (monthly slider) or static view, as overall, home and away schedule, and optionally as PDF.
 
 Originally by Nobs (2009), now revised for PHP 8 and the current [LMO](https://github.com/henshingly/lmo_php8).
+
+### Design
+
+New configurations use the responsive template `vereinsplan-modern` (HTML5, UTF-8, for mobile and desktop) with the stylesheet `vereinsplan-karten`. `vereinsplan-tabelle` (compact table, shown as cards on mobile) and `vereinsplan-zeitleiste` are available as well. All three follow the light or dark mode of the device automatically and highlight the club's home games. In the admin area, preview images help to choose the template and stylesheet.
+
+The classic templates `vereinsplan`, `vereinsplan-mid` and `vereinsplan-full` and the stylesheet `vereinsplan` are kept. The removed templates `vereinsplan-v112` and `vereinsplan-xhtml1-*` are replaced automatically in existing configurations by `vereinsplan` or `vereinsplan-full`.
 
 ### Requirements
 

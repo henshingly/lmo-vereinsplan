@@ -20,6 +20,16 @@ LMO-Admin-Oberfläche bereitgestellt und unterstützt eine
 Vielzahl von LMO-Variablen zur Formatsteuerung und
 Template-Ausgabe.
 
+Neue Konfigurationen verwenden das responsive Template
+"vereinsplan-modern" (HTML5, UTF-8, für Handy und PC) mit dem
+Stylesheet "vereinsplan-karten". Zur Wahl stehen außerdem
+"vereinsplan-tabelle" und "vereinsplan-zeitleiste". Alle
+folgen dem hellen oder dunklen Modus des Geräts. Im Admin-Bereich
+zeigen Vorschaubilder die Auswahl von Template und Stylesheet.
+Die klassischen Templates "vereinsplan", "vereinsplan-mid" und
+"vereinsplan-full" sowie das Stylesheet "vereinsplan" bleiben
+erhalten.
+
 ************************************************************
 Voraussetzungen
 ************************************************************
@@ -54,6 +64,12 @@ Installation
     ACHTUNG, nicht kompatibel:
     Bis Version 1.0.0: Templates, CSS, z.T. Programmdateien
     Bis Version 1.2.0: Templates
+    Ab Version 1.5.0 entfallen die Templates "vereinsplan-v112",
+    "vereinsplan-xhtml1-strict", "vereinsplan-xhtml1-trans" und
+    "vereinsplan-xhtml1-strict-full". Bestehende Konfigurationen
+    werden automatisch auf "vereinsplan" bzw. "vereinsplan-full"
+    umgestellt. Selbst angepasste Kopien dieser Dateien vorher
+    sichern.
  3. Schreibrechte werden u.a. in lmo/config/vereinsplan und
     lmo/output benötigt.
  4. In der LMO-Admin-Oberfläche erscheint der Menüpunkt
