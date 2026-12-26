@@ -8,6 +8,8 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
     die Mannschaften vorgewählt, deren Name oder Kurzname dem Vereinsnamen (lang)
     oder dem Vereinsnamen (kurz) entspricht. Gibt es keinen Treffer, bleibt die
     bisherige Auswahl erhalten
+  + Schritt 4: "fertigstellen" ist schon mit einer gewählten Mannschaft bedienbar.
+    Ligen ohne gewählte Mannschaft werden beim Speichern weggelassen
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Änderungen in Version 1.4.2: (Henshingly)
 + Allgemein

@@ -242,16 +242,14 @@ function trimpfad(elm, wert) {
 }
 
 /**
- * At least one checked checkbox is needed to continue (on the league page at least
- * one team of every league). Changes the state of the continue button.
+ * At least one checked checkbox is needed to continue. Changes the state of the
+ * continue button.
  *
  * @param {HTMLElement} elm   Changed checkbox element
  */
 function cntChkActiv(elm) {
     const form = elm.form;
-    const isLeaguePage = (form.name === 'vereinsplanB3');
     const button = form[form.name];
-    const leagues = new Map();
     let checkedTotal = 0;
 
     if (!button) {
@@ -259,38 +257,13 @@ function cntChkActiv(elm) {
     }
 
     for (const field of form.elements) {
-        if (field.type !== 'checkbox') {
-            continue;
-        }
-        if (isLeaguePage) {
-            const pos = field.value.indexOf('[');
-
-            if (pos !== -1) {
-                const league = field.value.substr(0, pos);
-
-                if (!leagues.has(league)) {
-                    leagues.set(league, 0);
-                }
-                if (field.checked) {
-                    leagues.set(league, leagues.get(league) + 1);
-                }
-            }
-        }
-        if (field.checked) {
+        if (field.type === 'checkbox' && field.checked) {
             checkedTotal++;
         }
     }
 
-    let enabled = (checkedTotal > 0);
-
-    if (enabled && isLeaguePage) {
-        const leaguesWithTeams = [...leagues.values()].filter(function (count) {
-            return count > 0;
-        }).length;
-
-        enabled = (leaguesWithTeams === leagues.size);
-    }
-    setButton(button, enabled);
+    // Es genügt eine gewählte Mannschaft; Ligen ohne Mannschaft werden beim Speichern weggelassen
+    setButton(button, checkedTotal > 0);
 }
 
 /**

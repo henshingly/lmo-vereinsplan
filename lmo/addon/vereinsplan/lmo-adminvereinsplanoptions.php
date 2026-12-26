@@ -1853,11 +1853,7 @@ if($_SESSION['lmouserok']==2) {
             }
         }
 
-        for ($i = 1; $i<=count($vereinsplanausgewaehlte_ligen);$i++) {
-            if ($liga_is_checked[$i]==0) {
-                $teams_checked = 0;
-            }
-        }
+        // Ligen ohne gewählte Mannschaft werden beim Speichern weggelassen; es genügt eine gewählte Mannschaft
         ?>
                      </td>
                    </tr>
