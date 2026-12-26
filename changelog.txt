@@ -35,6 +35,12 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
   + Die Templates "vereinsplan", "vereinsplan-mid" und "vereinsplan-full" sind auf HTML5 und UTF-8
     umgestellt (vorher HTML 4/ISO-8859-1), mit viewport-Angabe für Handys und Kleinbuchstaben-Tags.
     Platzhalter und Aufbau sind unverändert
+  + Die Schlüssel in config/vereinsplan/*.cfg haben englische Namen (z.B. vereinsplan_vereinsnamelang
+    wird vereinsplan_clubname_long, vereinsplan_datumsformat wird vereinsplan_dateformat,
+    vereinsplan_notiz wird vereinsplan_note, vereinsplan_ligapfad wird vereinsplan_league_path).
+    Bestehende Konfigurationen werden beim ersten Laden automatisch umgestellt, die Werte
+    bleiben erhalten (cfg-migrate.inc.php). Ist eine .cfg-Datei nicht beschreibbar, gelten die
+    Werte trotzdem. Die Namen der Formularfelder und der Ausgabedateien ändern sich nicht
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Änderungen in Version 1.4.2: (Henshingly)
 + Allgemein

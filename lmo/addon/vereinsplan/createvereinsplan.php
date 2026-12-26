@@ -131,10 +131,12 @@ if (!file_exists($MyConfigFile)) {
 
 } else {
     // Ini-Datei in Array lesen
+    vp_cfg_migrate_file($MyConfigFile);  // alte (deutsche) Schlüssel auf die englischen Namen umstellen
     $multi_cfgarray = parse_ini_file($MyConfigFile);
     if ($multi_cfgarray === false) {
         $multi_cfgarray = [];
     }
+    $multi_cfgarray = vp_cfg_migrate_array($multi_cfgarray);
     // in Array lesen & mit Hauptscript zusammenlegen
     $multi_cfgarray += $main_cfgarray;
     // Array in Variablen transformieren - bestehende werden überschrieben
@@ -152,7 +154,7 @@ if (!file_exists($MyConfigFile)) {
         $targetBlank = " onclick=\"window.open(this.href,'_blank'); return false;\" ";
     }
 
-    $Slider = $multi_cfgarray['vereinsplan_slidemodus'] ?? 1;
+    $Slider = $multi_cfgarray['vereinsplan_slidemode'] ?? 1;
     // Falls cache_refresh noch nicht existiert, Defaultwert 0 setzen
     $multi_cfgarray['vereinsplan_cache_refresh'] = $multi_cfgarray['vereinsplan_cache_refresh'] ?? 0;
 
@@ -180,7 +182,7 @@ if (!file_exists($MyConfigFile)) {
         // Templates laden
         $anzahl_ligen = --$i;
         $template_file = vp_template_alias($multi_cfgarray['vereinsplan_template'], 'plan');
-        $template_erg_file = vp_template_alias($multi_cfgarray['vereinsplan_template_erg'], 'erg');
+        $template_erg_file = vp_template_alias($multi_cfgarray['vereinsplan_template_result'], 'erg');
         if ($anzahl_ligen<=0) {
             $vpRC = 2;  /* keine Ligen definiert */
             $myErrMsg = $text['vereinsplan'][7011] . ' ' . $MyConfigFileName . ': ' . $text[$MyAddonName][7171];
@@ -216,14 +218,14 @@ if (!file_exists($MyConfigFile)) {
             $templateH->loadTemplatefile($template_file . '.tpl.php',true,true);
             $templateErg->loadTemplatefile($template_erg_file . '.tpl.result.php',true,true);
 
-            if (isset($multi_cfgarray['vereinsplan_vereinsnamelang'])) {
-                $MyClubNameLong = $multi_cfgarray['vereinsplan_vereinsnamelang'];
+            if (isset($multi_cfgarray['vereinsplan_clubname_long'])) {
+                $MyClubNameLong = $multi_cfgarray['vereinsplan_clubname_long'];
             }
-            if (isset($multi_cfgarray['vereinsplan_vereinsnamekurz'])) {
-                $MyClubNameShort = $multi_cfgarray['vereinsplan_vereinsnamekurz'];
+            if (isset($multi_cfgarray['vereinsplan_clubname_short'])) {
+                $MyClubNameShort = $multi_cfgarray['vereinsplan_clubname_short'];
             }
-            if (isset($multi_cfgarray['vereinsplan_vereinshalle'])) {
-                $MyClubArena = $multi_cfgarray['vereinsplan_vereinshalle'];
+            if (isset($multi_cfgarray['vereinsplan_club_venue'])) {
+                $MyClubArena = $multi_cfgarray['vereinsplan_club_venue'];
             }
 
             $template->setVariable("BasisCssName", $css_file);

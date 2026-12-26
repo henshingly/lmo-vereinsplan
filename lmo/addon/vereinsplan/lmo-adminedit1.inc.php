@@ -164,7 +164,7 @@ if($_SESSION['lmouserok']>0 ) {
                     </td>
                    <td class="nobr" align="right"><input class="lmo-formular-input" type="checkbox" <?php if ($vereinsplancreateplan==1) {
             echo ' checked="checked"';
-        }?> name="vereinsplan_plan_erstellen">&nbsp;&nbsp;</td>
+        }?> name="vereinsplan_plan_create">&nbsp;&nbsp;</td>
                    <td class="nobr" align="left" id="vereinsplan_txtcreateplan"><?php echo $text[$MyAddonName][7019];  ?></td>
                 </table>
             </td>

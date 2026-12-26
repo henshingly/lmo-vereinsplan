@@ -84,7 +84,7 @@ if (!function_exists('vereinsplanSymbol')) {
     }
 }
 $xx_tmpNr = 0; $xx_tmpNrErg = 0; $heim_len = 0; $gast_len = 0; $ShowNotizpdf = 0; $ShowLiganamepdf = 0;
-$cfgdatumshow = $multi_cfgarray['vereinsplan_datumshow'] ?? 0;
+$cfgdatumshow = $multi_cfgarray['vereinsplan_dateshow'] ?? 0;
 
 $cfghighlight = false;
 if (isset($multi_cfgarray['vereinsplan_team_highlight']) && $multi_cfgarray['vereinsplan_team_highlight']==1) {
@@ -92,33 +92,33 @@ if (isset($multi_cfgarray['vereinsplan_team_highlight']) && $multi_cfgarray['ver
 }
 $cfgteamlogo = $multi_cfgarray['vereinsplan_teamlogo'] ?? 1;
 $cfgteamname = $multi_cfgarray['vereinsplan_teamname'] ?? 0;
-$cfgteamplan = $multi_cfgarray['vereinsplan_teamplan'] ?? 1;
-$cfgteamhplink = $multi_cfgarray['vereinsplan_teamhplink'] ?? 1;
-$cfgteamhpsymbol = $multi_cfgarray['vereinsplan_teamhpsymbol'] ?? 'url.svg';
-$cfgteamplantarget = $multi_cfgarray['vereinsplan_teamplantarget'] ?? 1;
-$cfgteamhptarget = $multi_cfgarray['vereinsplan_teamhptarget'] ?? 1;
+$cfgteamplan = $multi_cfgarray['vereinsplan_team_schedule'] ?? 1;
+$cfgteamhplink = $multi_cfgarray['vereinsplan_team_homepage_link'] ?? 1;
+$cfgteamhpsymbol = $multi_cfgarray['vereinsplan_team_homepage_symbol'] ?? 'url.svg';
+$cfgteamplantarget = $multi_cfgarray['vereinsplan_team_schedule_target'] ?? 1;
+$cfgteamhptarget = $multi_cfgarray['vereinsplan_team_homepage_target'] ?? 1;
 
-$cfgligaicon = $multi_cfgarray['vereinsplan_ligaicon'] ?? 1;
-$cfgligasymbol = $multi_cfgarray['vereinsplan_ligasymbol'] ?? 'tabelle.svg';
-$cfgligakopftext = $multi_cfgarray['vereinsplan_ligakopftext'] ?? $text[$MyAddonName][7088];
-$cfgligalink = $multi_cfgarray['vereinsplan_ligalink'] ?? 1;
-$cfgligatarget = $multi_cfgarray['vereinsplan_ligatarget'] ?? 1;
+$cfgligaicon = $multi_cfgarray['vereinsplan_league_icon'] ?? 1;
+$cfgligasymbol = $multi_cfgarray['vereinsplan_league_symbol'] ?? 'tabelle.svg';
+$cfgligakopftext = $multi_cfgarray['vereinsplan_league_header_text'] ?? $text[$MyAddonName][7088];
+$cfgligalink = $multi_cfgarray['vereinsplan_league_link'] ?? 1;
+$cfgligatarget = $multi_cfgarray['vereinsplan_league_target'] ?? 1;
 
-$cfgnotiz = $multi_cfgarray['vereinsplan_notiz'] ?? 1;
-$cfgnotizsymbol = $multi_cfgarray['vereinsplan_notizsymbol'] ?? 'lmo-st2.svg';
-$cfgnotizkopftext = $multi_cfgarray['vereinsplan_notizkopftext'] ?? $text[$MyAddonName][7047];
+$cfgnotiz = $multi_cfgarray['vereinsplan_note'] ?? 1;
+$cfgnotizsymbol = $multi_cfgarray['vereinsplan_note_symbol'] ?? 'lmo-st2.svg';
+$cfgnotizkopftext = $multi_cfgarray['vereinsplan_note_header_text'] ?? $text[$MyAddonName][7047];
 
-$cfgbericht = $multi_cfgarray['vereinsplan_bericht'] ?? 1;
-$cfgberichtsymbol = $multi_cfgarray['vereinsplan_berichtsymbol'] ?? 'lmo-st1.svg';
+$cfgbericht = $multi_cfgarray['vereinsplan_report'] ?? 1;
+$cfgberichtsymbol = $multi_cfgarray['vereinsplan_report_symbol'] ?? 'lmo-st1.svg';
 $cfgteamhpsymbol = vereinsplanSymbol($cfgteamhpsymbol);$cfgligasymbol = vereinsplanSymbol($cfgligasymbol);$cfgnotizsymbol = vereinsplanSymbol($cfgnotizsymbol);$cfgberichtsymbol = vereinsplanSymbol($cfgberichtsymbol);
-$cfgberichtkopftext = $multi_cfgarray['vereinsplan_berichtkopftext'] ?? $text[$MyAddonName][7048];
-$cfgberichttarget = $multi_cfgarray['vereinsplan_berichttarget'] ?? 1;
+$cfgberichtkopftext = $multi_cfgarray['vereinsplan_report_header_text'] ?? $text[$MyAddonName][7048];
+$cfgberichttarget = $multi_cfgarray['vereinsplan_report_target'] ?? 1;
 
 $cfgUseMooTools = $multi_cfgarray['vereinsplan_usemootools'] ?? 1;
 
 $cfgsliderstart = $multi_cfgarray['vereinsplan_sliderstart'] ?? 2;
 
-$vp_dirliga = $multi_cfgarray['vereinsplan_ligapfad'] ?? 'ligen';
+$vp_dirliga = $multi_cfgarray['vereinsplan_league_path'] ?? 'ligen';
 if (substr($vp_dirliga,-1)!=='/') {
     $vp_dirliga = $vp_dirliga . '/';
 }
@@ -231,13 +231,13 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                             $game_used[$xx_tmpNr] = $liga_game;
                             //Anfang Relevante Daten der Begegnung : Falls kein Datum bzw. Zeit vorhanden, dann Anwender ein bißchen stubsen  ...
                             // denn er sollte seine Spielpläne dann schon besser pflegen....
-                            $tmp_datum = $myPartie->datumString(date("11.11.1111"),$multi_cfgarray['vereinsplan_datumsformat']);
+                            $tmp_datum = $myPartie->datumString(date("11.11.1111"),$multi_cfgarray['vereinsplan_dateformat']);
                             $tmp_sort = substr($tmp_datum,6) . substr($tmp_datum,3,2) . substr($tmp_datum,0,2);
-                            $tmp_zeit = $myPartie->zeitString(date("11:11"),$multi_cfgarray['vereinsplan_uhrzeitformat']);
+                            $tmp_zeit = $myPartie->zeitString(date("11:11"),$multi_cfgarray['vereinsplan_timeformat']);
                             $tmp_sort = $tmp_sort . substr($tmp_zeit,0,2) . substr($tmp_zeit,3);
 
-                            $HeimTore = applyFactor($myPartie->hToreString($multi_cfgarray['vereinsplan_tordummy']),$goalfaktor);
-                            $GastTore = applyFactor($myPartie->gToreString($multi_cfgarray['vereinsplan_tordummy']),$goalfaktor);
+                            $HeimTore = applyFactor($myPartie->hToreString($multi_cfgarray['vereinsplan_goal_placeholder']),$goalfaktor);
+                            $GastTore = applyFactor($myPartie->gToreString($multi_cfgarray['vereinsplan_goal_placeholder']),$goalfaktor);
 
                             switch ($absage[$liga_game]) {
                                 case 1:
@@ -1622,11 +1622,11 @@ if (($pdf_needed2+$cfgpdf==2) && $SpNr>0) {
         $error_dateiopen = true; echo $MyAddonName . ': ' . $text[$MyAddonName][7067] . ': ' . $MyPdfDataFileName;
     } else  {
         $cfgpdfliga = 0;
-        if (isset($multi_cfgarray['vereinsplan_pdfliga']) && $multi_cfgarray['vereinsplan_pdfliga']==1) {
+        if (isset($multi_cfgarray['vereinsplan_pdf_league']) && $multi_cfgarray['vereinsplan_pdf_league']==1) {
             $cfgpdfliga = 1;
         }
         $cfgpdfnotiz = 0;
-        if (isset($multi_cfgarray['vereinsplan_pdfnotiz']) && $multi_cfgarray['vereinsplan_pdfnotiz']==1) {
+        if (isset($multi_cfgarray['vereinsplan_pdf_note']) && $multi_cfgarray['vereinsplan_pdf_note']==1) {
             $cfgpdfnotiz = 1;
         }
         $cfgpdfhighlight = 0;
@@ -1635,7 +1635,7 @@ if (($pdf_needed2+$cfgpdf==2) && $SpNr>0) {
         }
 
         $cfgseitejemonat = 0;
-        if (isset($multi_cfgarray['vereinsplan_pdfseitejemonat']) && $multi_cfgarray['vereinsplan_pdfseitejemonat']==1) {
+        if (isset($multi_cfgarray['vereinsplan_pdf_page_per_month']) && $multi_cfgarray['vereinsplan_pdf_page_per_month']==1) {
             $cfgseitejemonat = 1;
         }
         $cfgpdfformat = 0;

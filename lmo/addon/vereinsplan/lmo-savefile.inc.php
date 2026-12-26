@@ -28,7 +28,7 @@
 /* addon vereinsplan start */
 $vereinsplansave = PATH_TO_ADDONDIR . "/vereinsplan/createvereinsplan.php";
 $vp_cfg_post = (isset($_POST['vereinsplan_cfg_auswahl']) && is_string($_POST['vereinsplan_cfg_auswahl'])) ? preg_replace('/[^\p{L}\p{N}_\-]/u', '', $_POST['vereinsplan_cfg_auswahl']) : '';
-if ($lmtype==0 && file_exists($vereinsplansave) && isset($_POST['vereinsplan_plan_erstellen']) && $vp_cfg_post != '' && !defined('VEREINSPLAN_CFG')) {
+if ($lmtype==0 && file_exists($vereinsplansave) && isset($_POST['vereinsplan_plan_create']) && $vp_cfg_post != '' && !defined('VEREINSPLAN_CFG')) {
     /*aktueller Vereinsplan generieren*/
     $cfg_name = $vp_cfg_post;
     define('VEREINSPLAN_CFG', $cfg_name);
