@@ -154,3 +154,4 @@
 7199=Laatste update:
 7200=Clubschema 1.5.0 add-on voor LMO 4.2.0 © LMO-Group
 7201=Voorbeeld
+7202=Competitielogo (img/liga), anders tekst

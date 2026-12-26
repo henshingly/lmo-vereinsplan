@@ -40,6 +40,17 @@ if (!defined('VEREINSPLAN_VERSION')) {
     define('VEREINSPLAN_VERSION',"VEREINSPLAN Version " . VEREINSPLAN_VERSION . " Addon for LMO 4<BR>Copyright &#169; 2005 <a href=\"http://www.liga-manager-online.de/\">LMO-Group</a>");
 }
 
+if (!function_exists('vp_league_logo_name')) {
+    /** Bildname für das Liga-Logo aus dem Liganamen: Saison entfernen, Umlaute auflösen,
+      * nur Buchstaben und Ziffern behalten. "1. Fussball Bundesliga 2026/27" => "1FussballBundesliga" */
+    function vp_league_logo_name($ligaName)
+    {
+        $name = preg_replace('/\b\d{4}\s*[\/\-]\s*\d{2,4}\b|\b\d{2}\s*[\/\-]\s*\d{2}\b|\b(19|20)\d{2}\b/', '', $ligaName);
+        $name = strtr($name, array('ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'Ä' => 'Ae', 'Ö' => 'Oe', 'Ü' => 'Ue', 'ß' => 'ss'));
+        return preg_replace('/[^A-Za-z0-9]/', '', $name);
+    }
+}
+
 if (!function_exists('vp_template_alias')) {
     /** Ersetzt Namen entfernter Templates (bis Version 1.4) durch das passende aktuelle Template.
       * $art: 'plan' für Spielplan-Templates, 'erg' für Ergebnis-Templates */

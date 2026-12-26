@@ -154,3 +154,4 @@
 7199=Dernière mise à jour :
 7200=Plan du club 1.5.0 Addon pour LMO 4.2.0 © LMO-Group
 7201=Aperçu
+7202=Logo de la ligue (img/liga), sinon texte

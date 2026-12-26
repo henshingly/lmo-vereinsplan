@@ -284,6 +284,23 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                                     $tmp_liganame = $xtmp_liganame;
                                 }
                             }
+                            if ($cfgligaicon==3) { /* Liga-Logo aus img/liga, sonst Text */
+                                $tmp_logoalt = htmlspecialchars(trim($akt_liga->name), ENT_QUOTES);
+                                /* 1. Name ohne Saison (1FussballBundesliga), 2. Dateiname der Ligadatei */
+                                $tmp_logoname = vp_league_logo_name($akt_liga->name);
+                                $xtmp_logo = $tmp_logoname == '' ? $tmp_logoalt : HTML_icon($tmp_logoname, 'liga', 'small', " alt='" . $tmp_logoalt . "'");
+                                if ($xtmp_logo == $tmp_logoalt) {
+                                    $xtmp_logo = HTML_icon(strBeforChar(basename($fav_liga[$i]), '.'), 'liga', 'small', " alt='" . $tmp_logoalt . "'");
+                                }
+                                if ($cfgligalink==1) {
+                                    $liga_link = URL_TO_LMO . '/lmo.php?file=' . $fav_liga[$i] . "&amp;action=results&amp;st=" . $spieltag;
+                                    $xtmp_liganame = '&nbsp; <a name="L' . $xx_tmpNr . '" id="L' . $xx_tmpNr . '" href="' . $liga_link . '" ';
+                                    $xtmp_liganame .= $tmp_target . ' title="' . $tmp_text . '">' . $xtmp_logo . '</a>';
+                                    $tmp_liganame = $xtmp_liganame;
+                                } else {
+                                    $tmp_liganame = $xtmp_logo;
+                                }
+                            }
                             if ($cfgligaicon==2) { /* Liga-Text */
                                 if ($cfgligalink==1) {
                                     $liga_link = URL_TO_LMO . '/lmo.php?file=' . $fav_liga[$i] . "&amp;action=results&amp;st=" . $spieltag;

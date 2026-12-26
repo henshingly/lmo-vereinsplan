@@ -154,3 +154,4 @@
 7199=Posljednje ažuriranje:
 7200=Raspored kluba 1.5.0 dodatak za LMO 4.2.0 © LMO-Group
 7201=Pregled
+7202=Logotip lige (img/liga), inače tekst

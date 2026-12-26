@@ -154,3 +154,4 @@
 7199=Ultima actualizare:
 7200=Planul clubului 1.5.0 Addon pentru LMO 4.2.0 © LMO-Group
 7201=Previzualizare
+7202=Logo ligă (img/liga), altfel text

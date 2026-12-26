@@ -154,3 +154,4 @@
 7199=Last update:
 7200=Club schedule 1.5.0 addon for LMO 4.2.0 © LMO-Group
 7201=Preview
+7202=League logo (img/liga), otherwise text

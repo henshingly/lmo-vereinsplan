@@ -1289,6 +1289,10 @@ if($_SESSION['lmouserok']==2) {
             $xsel = ' selected="selected">';
         }
         echo '<option value="2"' . $xsel . $text[$MyAddonName][7190] . ' ' . $text[$MyAddonName][7107] . '</option>' . chr(13);
+        $xsel = '>'; if ($MyCfg_array['vereinsplan_league_icon']==3) {
+            $xsel = ' selected="selected">';
+        }
+        echo '<option value="3"' . $xsel . $text[$MyAddonName][7202] . '</option>' . chr(13);
         $xsel = '>'; if ($MyCfg_array['vereinsplan_league_icon']==0) {
             $xsel = ' selected="selected">';
         }

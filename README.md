@@ -14,6 +14,8 @@ Ursprünglich von Nobs (2009), jetzt für PHP 8 und den aktuellen [LMO](https://
 
 Neue Konfigurationen verwenden das responsive Template `vereinsplan-modern` (HTML5, UTF-8, für Handy und PC) mit dem Stylesheet `vereinsplan-karten`. Zur Wahl stehen außerdem `vereinsplan-tabelle` (kompakte Tabelle, auf dem Handy als Karten) und `vereinsplan-zeitleiste`. Alle drei folgen automatisch dem hellen oder dunklen Modus des Geräts und markieren die Heimspiele des Vereins. Im Admin-Bereich zeigen Vorschaubilder die Auswahl von Template und Stylesheet.
 
+Bei "Spalte Liga" kann das Logo der Liga angezeigt werden ("Liga-Logo (img/liga), sonst Text"): Es wird aus `img/liga/small` (oder `big`) geholt. Der Dateiname entsteht aus dem Liganamen ohne Saison, Leerzeichen und Sonderzeichen, z.B. wird aus "1. Fussball Bundesliga 2026/27" die Datei `1FussballBundesliga.svg` (SVG, PNG, GIF oder JPG). Das Logo gilt so für alle Saisons. Gibt es keins, wird der Dateiname der Ligadatei versucht, sonst steht der Liganame als Text.
+
 Die klassischen Templates `vereinsplan`, `vereinsplan-mid` und `vereinsplan-full` sowie das Stylesheet `vereinsplan` bleiben erhalten. Die entfernten Templates `vereinsplan-v112` und `vereinsplan-xhtml1-*` werden in bestehenden Konfigurationen automatisch durch `vereinsplan` bzw. `vereinsplan-full` ersetzt.
 
 ### Systemvoraussetzung
@@ -42,6 +44,8 @@ Originally by Nobs (2009), now revised for PHP 8 and the current [LMO](https://g
 ### Design
 
 New configurations use the responsive template `vereinsplan-modern` (HTML5, UTF-8, for mobile and desktop) with the stylesheet `vereinsplan-karten`. `vereinsplan-tabelle` (compact table, shown as cards on mobile) and `vereinsplan-zeitleiste` are available as well. All three follow the light or dark mode of the device automatically and highlight the club's home games. In the admin area, preview images help to choose the template and stylesheet.
+
+"Column league" can show the league logo ("League logo (img/liga), otherwise text"): it is taken from `img/liga/small` (or `big`). The file name is built from the league name without season, spaces and special characters, e.g. "1. Fussball Bundesliga 2026/27" becomes `1FussballBundesliga.svg` (SVG, PNG, GIF or JPG), so one logo serves all seasons. If there is none, the file name of the league file is tried, otherwise the league name is shown as text.
 
 The classic templates `vereinsplan`, `vereinsplan-mid` and `vereinsplan-full` and the stylesheet `vereinsplan` are kept. The removed templates `vereinsplan-v112` and `vereinsplan-xhtml1-*` are replaced automatically in existing configurations by `vereinsplan` or `vereinsplan-full`.
 

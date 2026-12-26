@@ -26,6 +26,11 @@ Stylesheet "vereinsplan-karten". Zur Wahl stehen außerdem
 "vereinsplan-tabelle" und "vereinsplan-zeitleiste". Alle
 folgen dem hellen oder dunklen Modus des Geräts. Im Admin-Bereich
 zeigen Vorschaubilder die Auswahl von Template und Stylesheet.
+Bei "Spalte Liga" kann das Liga-Logo angezeigt werden: Es wird aus
+img/liga/small (oder big) geholt. Der Dateiname entsteht aus dem
+Liganamen ohne Saison, Leerzeichen und Sonderzeichen, z.B. wird aus
+"1. Fussball Bundesliga 2026/27" die Datei 1FussballBundesliga.svg.
+Gibt es kein Logo, steht der Liganame als Text.
 Die klassischen Templates "vereinsplan", "vereinsplan-mid" und
 "vereinsplan-full" sowie das Stylesheet "vereinsplan" bleiben
 erhalten.

@@ -154,3 +154,4 @@
 7199=Siste oppdatering:
 7200=Klubbplan 1.5.0 tillegg for LMO 4.2.0 © LMO-Group
 7201=Forhåndsvisning
+7202=Seriologo (img/liga), ellers tekst

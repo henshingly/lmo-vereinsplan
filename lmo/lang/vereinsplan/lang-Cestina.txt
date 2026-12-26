@@ -154,3 +154,4 @@
 7199=Poslední aktualizace:
 7200=Plán klubu 1.5.0 doplněk pro LMO 4.2.0 © LMO-Group
 7201=Náhled
+7202=Logo ligy (img/liga), jinak text

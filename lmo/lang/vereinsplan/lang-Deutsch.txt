@@ -159,3 +159,4 @@
 7199=Letzte Aktualisierung:
 7200=Vereinsplan 1.5.0 Addon für LMO 4.2.0 © LMO-Group
 7201=Vorschau
+7202=Liga-Logo (img/liga), sonst Text
