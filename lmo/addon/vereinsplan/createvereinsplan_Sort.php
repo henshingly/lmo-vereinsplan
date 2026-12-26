@@ -292,6 +292,9 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                                 if ($xtmp_logo == $tmp_logoalt) {
                                     $xtmp_logo = HTML_icon(strBeforChar(basename($fav_liga[$i]), '.'), 'liga', 'small', " alt='" . $tmp_logoalt . "'");
                                 }
+                                if (strncmp($xtmp_logo, '<img ', 5) == 0) { /* Logo lässt sich nicht laden (leere/fehlende Datei): Liganame als Text */
+                                    $xtmp_logo = '<img onerror="this.onerror=null;this.replaceWith(document.createTextNode(this.alt));" ' . substr($xtmp_logo, 5);
+                                }
                                 if ($cfgligalink==1) {
                                     $liga_link = URL_TO_LMO . '/lmo.php?file=' . $fav_liga[$i] . "&amp;action=results&amp;st=" . $spieltag;
                                     $xtmp_liganame = '&nbsp; <a name="L' . $xx_tmpNr . '" id="L' . $xx_tmpNr . '" href="' . $liga_link . '" ';

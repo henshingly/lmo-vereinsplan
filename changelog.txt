@@ -39,6 +39,8 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
     Verlegung wird jetzt für jede Begegnung gezählt (auch bei mehr als 9 Spielen je Runde),
     damit er zur Spielnummer passt
     (Abfrage bei mehreren Ligen zusätzlich abgesichert)
+  + Liga-Logo: Lässt sich die Logo-Datei nicht laden (z.B. leer oder unvollständig hochgeladen), erscheint
+    statt des kaputten Bild-Symbols der Liganame als Text
 + Aufgeräumt
   + Templates zusammengefasst: Entfernt wurden "vereinsplan-v112", "vereinsplan-xhtml1-strict",
     "vereinsplan-xhtml1-trans", "vereinsplan-xhtml1-strict-full" (nur andere DOCTYPE-Zeile bzw.
