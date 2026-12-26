@@ -567,7 +567,7 @@ if($_SESSION['lmouserok']==2) {
     }
     //feststellen, ob PDF-Erstellung ab LMO 4.0.0 möglich ist
     $pdf_ok = 0;
-    if (file_exists(PATH_TO_ADDONDIR . "/classlib/classes/pdf/class.ezpdf.php") ) {
+    if (file_exists(PATH_TO_ADDONDIR . "/classlib/classes/pdf/Cezpdf.php") ) {
         $pdf_ok = 1;
     }
 

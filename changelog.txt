@@ -23,6 +23,9 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
   + Schritt 2: Vorschaubilder zur Auswahl von Template und Stylesheet
     (img/vereinsplan/preview/tpl und /css, Name der Datei = Name der Auswahl.png)
   + Auf- und zuklappbare Monate setzen aria-expanded am Monatstitel
++ Korrektur
+  + Admin-Bereich: "PDF Link anzeigen" war immer deaktiviert, weil die Prüfung nach der
+    alten Datei class.ezpdf.php suchte. Geprüft wird jetzt die vorhandene Cezpdf.php
 + Aufgeräumt
   + Templates zusammengefasst: Entfernt wurden "vereinsplan-v112", "vereinsplan-xhtml1-strict",
     "vereinsplan-xhtml1-trans", "vereinsplan-xhtml1-strict-full" (nur andere DOCTYPE-Zeile bzw.
