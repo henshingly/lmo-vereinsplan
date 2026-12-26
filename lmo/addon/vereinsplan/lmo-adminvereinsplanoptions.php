@@ -18,7 +18,7 @@
   * $Id: lmo-adminvereinsplanoptions.php,v 1.3.0 2009/08/26 $
   *  - includes now sortable leagues (extract from lmo-dirlist.php)
   */
-/** Vereinsplan 1.4.4
+/** Vereinsplan 1.4.5
   *
   * Credits:
   * Vereinsplan based on and uses following
@@ -1513,12 +1513,8 @@ if($_SESSION['lmouserok']==2) {
                         <td class="nobr" align="left" >&nbsp;</td>
                         <td class="nobr" align="right"><input class="lmo-formular-input" type="checkbox" name="vereinsplanplan_erstellen" <?php if ($MyCfg_array['vereinsplan_plan_erstellen']==1) {
             echo 'checked="checked" ';
-        } ?><?php if ($MyCfg_array['vereinsplan_cfg_ueberschreiben']!=1) {
-            echo ' disabled="disabled"';
-        }?>>&nbsp;&nbsp;</td>
-                        <td class="nobr" align="left" id="vereinsplantxtcreateplan"<?php if ($MyCfg_array['vereinsplan_cfg_ueberschreiben']!=1) {
-            echo ' style="color:gray"';
-        }?>><?php echo $text[$MyAddonName][7044];  ?></td>
+        } ?>>&nbsp;&nbsp;</td>
+                        <td class="nobr" align="left" id="vereinsplantxtcreateplan"><?php echo $text[$MyAddonName][7044];  ?></td>
                       </tr>
                     </table>
                   </td>

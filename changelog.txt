@@ -1,6 +1,13 @@
 ************************************************************
-Vereinsplan-Addon 1.4.4 für LMO 4.2.0
+Vereinsplan-Addon 1.4.5 für LMO 4.2.0
 ************************************************************
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+Änderungen in Version 1.4.5: (Henshingly)
++ Fehlerbehebung
+  + Schritt 2: Die Option "Dateien am Ende erstellen" ist jetzt auch beim Speichern
+    einer neuen Konfiguration wählbar. Vorher war sie ausgegraut, wurde nicht
+    gespeichert und der Plan der neuen Konfiguration nie erzeugt (Meldung
+    "Spielplan bzw. Ergebnisse des Vereins nicht vorhanden")
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Änderungen in Version 1.4.4: (Henshingly)
 + Fehlerbehebung

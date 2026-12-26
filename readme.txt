@@ -1,5 +1,5 @@
 ************************************************************
-Vereinsplan-Addon 1.4.4 für LMO 4.2.0
+Vereinsplan-Addon 1.4.5 für LMO 4.2.0
 ************************************************************
 Das Addon Vereinsplan kann aus allen Ligen einen
 Gesamtspielplan des Vereins und eine Ergebnisliste nur

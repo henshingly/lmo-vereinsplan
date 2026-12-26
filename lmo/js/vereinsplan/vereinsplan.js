@@ -4,7 +4,7 @@
  *
  * @package vereinsplan
  * @author  Dietmar Kersting
- * @version 1.4.4
+ * @version 1.4.5
  *
  * Changelog:
  *     19.12.2026  Rewritten without DHTML library (dhtml81.js no longer needed)
@@ -145,16 +145,12 @@ function useCfg(elm, wert) {
         form.vereinsplandateiname.disabled = true;
         setColor('vereinsplancfgnew', 'gray');
         setColor('vereinsplancfgnew2', 'gray');
-        setColor('vereinsplantxtcreateplan', 'black');
         showOutputFiles(form.vereinsplancfg_auswahl.value);
-        form.vereinsplanplan_erstellen.disabled = false;
         setButton(form.vereinsplanB1, true);
     } else {
         form.vereinsplandateiname.style.color = 'black';
         form.vereinsplandateiname.disabled = false;
-        form.vereinsplanplan_erstellen.disabled = true;
         showOutputFiles(form.vereinsplandateiname.value);
-        setColor('vereinsplantxtcreateplan', 'gray');
         if (content === '') {
             setColor('vereinsplancfgnew', 'red');
             setColor('vereinsplancfgnew2', 'red');

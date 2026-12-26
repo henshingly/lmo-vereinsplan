@@ -15,14 +15,14 @@
   *
   * REMOVING OR CHANGING THE COPYRIGHT NOTICES IS NOT ALLOWED!
   *
-  * $Id: vereinsplan-pdf.php,v 1.4.4 2026/12/19 $
+  * $Id: vereinsplan-pdf.php,v 1.4.5 2026/12/19 $
   *
   * parms: cfg=<cfg:filename>            default: vereinsplan
   *        planart=gesamt | heim | gast  default: gesamt
   *        format=0 | 1                  default: 0 (Hochformat)
   *        page=0 | 1                    default: 1 (neue Seite pro Monat)
   */
-/** Vereinsplan 1.4.4
+/** Vereinsplan 1.4.5
   *
   * Credits:
   * Vereinsplan is based on and is used following
