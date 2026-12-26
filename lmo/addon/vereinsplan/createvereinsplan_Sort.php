@@ -150,11 +150,12 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                         $prop = explode("=",$zeile,2);
                         $prop_name = $prop[0];
                         $prop_wert = $prop[1] ?? '0';
-                        if (substr($prop_name,0,-1)=="TA" && $prop_wert>0) {
+                        // jede Begegnung zählt (auch noch nicht ausgeloste mit Team 0), damit der Index zu $liga_game passt
+                        if (preg_match('/^TA\d+$/', $prop_name) === 1) {
                             ++$propnr;$absage[$propnr] = 0;
                         }
 
-                        if (substr($prop_name,0,-1)=="BR") {
+                        if (preg_match('/^BR\d+$/', $prop_name) === 1) {
                             $absage[$propnr] = $prop_wert;
                         }
                     }
@@ -208,12 +209,12 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                     $tmp_liganame = $Liganamepdf;
                     $mhp_hl_s = $mgp_hl_s = $mhp_hl_e = $mgp_hl_e = "";
                     $heimspiel = 0;$gastspiel = 0;
-                    $heimnr = $myPartie->heim->nr;$gastnr = $myPartie->gast->nr;
+                    $heimnr = $myPartie->heim?->nr;$gastnr = $myPartie->gast?->nr;
 
-                    if ($akt_team == $myPartie->heim->nr) {
+                    if ($akt_team == $myPartie->heim?->nr) {
                         $heimspiel = 1;
                     }
-                    if ($akt_team == $myPartie->gast->nr) {
+                    if ($akt_team == $myPartie->gast?->nr) {
                         $gastspiel = 1;
                     }
                     if ($heimspiel==1 || $gastspiel==1) {
@@ -327,12 +328,12 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                             }
 
                             /* Mannschaftsnamen */
-                            $HeimKurz = $myPartie->heim->kurz; $Heimkurzpdf = $HeimKurz;
-                            $GastKurz = $myPartie->gast->kurz; $Gastkurzpdf = $GastKurz;
-                            $HeimMittel = $myPartie->heim->mittel; $Heimmittelpdf = $HeimMittel;
-                            $GastMittel = $myPartie->gast->mittel; $Gastmittelpdf = $GastMittel;
-                            $HeimLang = $myPartie->heim->name; $Heimmittelpdf = $HeimLang;
-                            $GastLang = $myPartie->gast->name; $Gastmittelpdf = $GastLang;
+                            $HeimKurz = $myPartie->heim?->kurz; $Heimkurzpdf = $HeimKurz;
+                            $GastKurz = $myPartie->gast?->kurz; $Gastkurzpdf = $GastKurz;
+                            $HeimMittel = $myPartie->heim?->mittel; $Heimmittelpdf = $HeimMittel;
+                            $GastMittel = $myPartie->gast?->mittel; $Gastmittelpdf = $GastMittel;
+                            $HeimLang = $myPartie->heim?->name; $Heimmittelpdf = $HeimLang;
+                            $GastLang = $myPartie->gast?->name; $Gastmittelpdf = $GastLang;
 
                             $Heim = $HeimLang; $Heimpdf = $HeimLang;
                             $Gast = $GastLang; $Gastpdf = $GastLang;
@@ -384,8 +385,8 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                                 $tmp_heimlogo = $Heimlogoalt;$tmp_gastlogo = $Gastlogoalt;
                             }
 
-                            $heimurl = $myPartie->heim->keyValues["URL"];$tmp_heimurl = $heimurl;
-                            $gasturl = $myPartie->gast->keyValues["URL"];$tmp_gasturl = $gasturl;
+                            $heimurl = $myPartie->heim?->keyValues["URL"];$tmp_heimurl = $heimurl;
+                            $gasturl = $myPartie->gast?->keyValues["URL"];$tmp_gasturl = $gasturl;
 
                             if ($cfgteamhplink==0) {
                                 $tmp_heimurl = "";$tmp_gasturl = "";

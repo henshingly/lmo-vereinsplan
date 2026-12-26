@@ -26,6 +26,10 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
 + Korrektur
   + Admin-Bereich: "PDF Link anzeigen" war immer deaktiviert, weil die Prüfung nach der
     alten Datei class.ezpdf.php suchte. Geprüft wird jetzt die vorhandene Cezpdf.php
+  + Ligen mit noch nicht ausgelosten Begegnungen (z.B. DFB-Pokal, Mannschaft 0): keine PHP-Warnungen
+    "Attempt to read property on null" und "Undefined array key" mehr. Der Index für Absage/Abbruch/
+    Verlegung wird jetzt für jede Begegnung gezählt (auch bei mehr als 9 Spielen je Runde),
+    damit er zur Spielnummer passt
 + Aufgeräumt
   + Templates zusammengefasst: Entfernt wurden "vereinsplan-v112", "vereinsplan-xhtml1-strict",
     "vereinsplan-xhtml1-trans", "vereinsplan-xhtml1-strict-full" (nur andere DOCTYPE-Zeile bzw.
