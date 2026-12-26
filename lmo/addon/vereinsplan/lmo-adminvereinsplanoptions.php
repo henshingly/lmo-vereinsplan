@@ -18,7 +18,7 @@
   * $Id: lmo-adminvereinsplanoptions.php,v 1.3.0 2009/08/26 $
   *  - includes now sortable leagues (extract from lmo-dirlist.php)
   */
-/** Vereinsplan 1.4.2
+/** Vereinsplan 1.5.0
   *
   * Credits:
   * Vereinsplan based on and uses following
@@ -77,6 +77,13 @@ if($_SESSION['lmouserok']==2) {
         function vp_clean_name($wert)
         {
             return is_string($wert) ? preg_replace('/[^\p{L}\p{N}_\-]/u', '', $wert) : '';
+        }
+
+        /** Gehört die Mannschaft zum Verein? (Vereinsname lang oder kurz, ohne Beachtung der Groß-/Kleinschreibung) */
+        function vp_team_ist_verein($name, $kurz, $vereinlang, $vereinkurz)
+        {
+            $namen = array_filter([mb_strtolower(trim((string)$vereinlang)), mb_strtolower(trim((string)$vereinkurz))], 'strlen');
+            return $namen !== [] && (in_array(mb_strtolower(trim((string)$name)), $namen, true) || in_array(mb_strtolower(trim((string)$kurz)), $namen, true));
         }
 
         /** Name einer Konfiguration, mit oder ohne ".cfg"; alles andere wird verworfen */
@@ -1740,6 +1747,37 @@ if($_SESSION['lmouserok']==2) {
                      <?php
 
         $ges_teams = 0;$teams_checked = 0;$liga_is_checked = [];
+
+        // Neue Konfiguration: Mannschaften, die dem Vereinsnamen entsprechen, werden vorgewählt
+        $vp_vereinlang = '';$vp_vereinkurz = '';$vp_vorwahl = false;$vp_treffer = [];
+        foreach ($config_array as $vp_zeile) {
+            if (strpos($vp_zeile, 'vereinsplan_vereinsnamelang=') === 0) {
+                $vp_vereinlang = substr($vp_zeile, strlen('vereinsplan_vereinsnamelang='));
+            }
+            if (strpos($vp_zeile, 'vereinsplan_vereinsnamekurz=') === 0) {
+                $vp_vereinkurz = substr($vp_zeile, strlen('vereinsplan_vereinsnamekurz='));
+            }
+            if ($vp_zeile === 'vereinsplan_cfg_ueberschreiben=0') {
+                $vp_vorwahl = true;
+            }
+        }
+        if ($vp_vorwahl) {
+            for ($i = 1; $i<=count($vereinsplanausgewaehlte_ligen) ;$i++ ) {
+                $liga_vw = new liga();
+                if ($liga_vw->loadFile(PATH_TO_LMO . '/' . $vp_dirliga . $ligenfile[$vereinsplanausgewaehlte_ligen[$i]]) == true) {
+                    $nr_vw = 0;
+                    foreach ($liga_vw->teams as $team_vw) {
+                        $nr_vw++;
+                        if (vp_team_ist_verein($team_vw->name, $team_vw->kurz, $vp_vereinlang, $vp_vereinkurz)) {
+                            $vp_treffer[$i][$nr_vw] = true;
+                        }
+                    }
+                }
+            }
+            if ($vp_treffer === []) {
+                $vp_vorwahl = false; // kein Treffer: bisherige Auswahl beibehalten
+            }
+        }
         for ($i = 1; $i<=count($vereinsplanausgewaehlte_ligen) ;$i++ ) {
             $liga1 = new liga(); $liga_is_checked[$i] = 0;
             if ($liga1->loadFile(PATH_TO_LMO . '/' . $vp_dirliga . $ligenfile[$vereinsplanausgewaehlte_ligen[$i]]) == true) { // Ligenfile vorhanden?
@@ -1773,6 +1811,9 @@ if($_SESSION['lmouserok']==2) {
                     }
                     $liga_checked = 0;
                     $fav_checked = ''; $fav_highlight = '';
+                    if ($vp_vorwahl) {
+                        $fav_prev = isset($vp_treffer[$i][$ii]) ? $ii : -1;
+                    }
                     if ($ii==$fav_prev) {
                         $fav_checked = ' checked="checked" ';
                         $fav_highlight = ' style="font-weight:bold;" ';

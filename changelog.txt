@@ -1,6 +1,13 @@
 ************************************************************
-Vereinsplan-Addon 1.4.2 für LMO 4.2.0
+Vereinsplan-Addon 1.5.0 für LMO 4.2.0
 ************************************************************
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+Änderungen in Version 1.5.0: (Henshingly)
++ Neu
+  + Schritt 4 (Mannschaftsauswahl): Beim Speichern einer neuen Konfiguration werden
+    die Mannschaften vorgewählt, deren Name oder Kurzname dem Vereinsnamen (lang)
+    oder dem Vereinsnamen (kurz) entspricht. Gibt es keinen Treffer, bleibt die
+    bisherige Auswahl erhalten
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Änderungen in Version 1.4.2: (Henshingly)
 + Allgemein
