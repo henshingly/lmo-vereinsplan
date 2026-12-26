@@ -153,3 +153,4 @@
 7198=Završi
 7199=Posljednje ažuriranje:
 7200=Raspored kluba 1.5.0 dodatak za LMO 4.2.0 © LMO-Group
+7201=Pregled

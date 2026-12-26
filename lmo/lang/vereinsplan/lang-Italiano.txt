@@ -153,3 +153,4 @@
 7198=Termina
 7199=Ultimo aggiornamento:
 7200=Piano del club 1.5.0 Addon per LMO 4.2.0 © LMO-Group
+7201=Anteprima

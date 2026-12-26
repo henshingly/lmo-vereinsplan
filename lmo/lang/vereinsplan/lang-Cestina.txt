@@ -153,3 +153,4 @@
 7198=Ukončit
 7199=Poslední aktualizace:
 7200=Plán klubu 1.5.0 doplněk pro LMO 4.2.0 © LMO-Group
+7201=Náhled

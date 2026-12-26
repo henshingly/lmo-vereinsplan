@@ -16,6 +16,7 @@ function VpSlide(id) {
     this.element = document.getElementById(id);
     this.duration = '0.3s';
     this.isOpen = true;
+    this.trigger = document.getElementById('toggle' + id);
 
     this.wrapper = document.createElement('div');
     this.wrapper.style.overflow = 'hidden';
@@ -29,16 +30,25 @@ function VpSlide(id) {
     });
 }
 
+/* Zustand am Auslöser vermerken (Barrierefreiheit, Pfeil im Stylesheet) */
+VpSlide.prototype.mark = function () {
+    if (this.trigger) {
+        this.trigger.setAttribute('aria-expanded', this.isOpen ? 'true' : 'false');
+    }
+};
+
 VpSlide.prototype.show = function () {
     this.wrapper.style.transition = 'none';
     this.wrapper.style.height = 'auto';
     this.isOpen = true;
+    this.mark();
 };
 
 VpSlide.prototype.hide = function () {
     this.wrapper.style.transition = 'none';
     this.wrapper.style.height = '0px';
     this.isOpen = false;
+    this.mark();
 };
 
 VpSlide.prototype.toggle = function () {
@@ -49,9 +59,11 @@ VpSlide.prototype.toggle = function () {
         this.wrapper.style.transition = 'height ' + this.duration;
         this.wrapper.style.height = '0px';
         this.isOpen = false;
+        this.mark();
     } else {
         this.wrapper.style.transition = 'height ' + this.duration;
         this.wrapper.style.height = this.element.offsetHeight + 'px';
         this.isOpen = true;
+        this.mark();
     }
 };

@@ -291,3 +291,20 @@ function chgProps(elm, wert) {
         form[field].value = form[field + loadSuffix].value;
     }
 }
+
+/**
+ * Preview image for the selected template or stylesheet.
+ * The image is expected at <data-base>/<name>.png; it is hidden if it does not exist.
+ *
+ * @param {HTMLSelectElement} select  Template or stylesheet selection
+ * @param {string}            id      ID of the preview image
+ */
+function vpPreview(select, id) {
+    const img = document.getElementById(id);
+
+    if (!img) {
+        return;
+    }
+    img.style.display = '';
+    img.src = img.getAttribute('data-base') + '/' + encodeURIComponent(select.value) + '.png';
+}

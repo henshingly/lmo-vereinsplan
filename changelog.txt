@@ -10,6 +10,19 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
     bisherige Auswahl erhalten
   + Schritt 4: "fertigstellen" ist schon mit einer gewählten Mannschaft bedienbar.
     Ligen ohne gewählte Mannschaft werden beim Speichern weggelassen
+  + Neues Design: Template "vereinsplan-modern" (HTML5, UTF-8, für Handy und PC) mit
+    den Stylesheets "vereinsplan-karten" (Spiele als Karten), "vereinsplan-tabelle"
+    (kompakte Tabelle, auf dem Handy als Karten) und "vereinsplan-zeitleiste"
+    (Zeitleiste). Alle mit hellem und dunklem Modus (automatisch nach Einstellung
+    des Geräts), Heimspiele des Vereins sind markiert. Die bisherigen Templates
+    und Stylesheets bleiben unverändert erhalten
+  + Letzte Ergebnisse: Ergebnis-Template "vereinsplan-modern" als Liste statt
+    Auswahlfeld
+  + Neue Konfigurationen verwenden als Vorgabe das Template "vereinsplan-modern" mit dem
+    Stylesheet "vereinsplan-karten"
+  + Schritt 2: Vorschaubilder zur Auswahl von Template und Stylesheet
+    (img/vereinsplan/preview/tpl und /css, Name der Datei = Name der Auswahl.png)
+  + Auf- und zuklappbare Monate setzen aria-expanded am Monatstitel
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Änderungen in Version 1.4.2: (Henshingly)
 + Allgemein

@@ -1,0 +1,66 @@
+/*
+ * Vereinsplan 1.5.0 - Stylesheet der Slider-Ansicht (auf- und zuklappbare Monate), modernes Design
+ * Farben kommen aus den Variablen des Basis-Stylesheets (heller und dunkler Modus).
+ */
+
+.tvhplan_title_left,
+.tvhplan_title {
+    margin: 0;
+    padding: 0;
+    background: none;
+}
+
+.tvhplan_title {
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+a.tvhplan_title_text,
+a.tvhplan_title_text:link,
+a.tvhplan_title_text:visited,
+a.tvhplan_title_text:hover {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 10px 14px;
+    background: var(--vp-card);
+    color: var(--vp-text);
+    border: 1px solid var(--vp-border);
+    border-radius: var(--vp-radius);
+    font-family: var(--vp-font, system-ui, sans-serif);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: var(--vp-shadow);
+    user-select: none;
+}
+
+a.tvhplan_title_text:hover {
+    border-color: var(--vp-accent);
+    color: var(--vp-accent);
+}
+
+/* Pfeil: zeigt nach unten bei geöffnetem, nach rechts bei geschlossenem Monat */
+a.tvhplan_title_text::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-left: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+}
+
+a.tvhplan_title_text[aria-expanded="false"]::after {
+    transform: rotate(-45deg);
+}
+
+.tvhplan_slidecontent {
+    padding: 4px 0 8px 0;
+    margin: 0;
+    background: none;
+    border: none;
+}

@@ -153,3 +153,4 @@
 7198=Končaj
 7199=Zadnja posodobitev:
 7200=Načrt kluba 1.5.0 dodatek za LMO 4.2.0 © LMO-Group
+7201=Predogled

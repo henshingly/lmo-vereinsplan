@@ -1,0 +1,502 @@
+/*
+ * Vereinsplan 1.5.0 - Stylesheet "zeitleiste" (modern, heller und dunkler Modus)
+ *
+ * Aufbau:
+ *   1. Farben, Schrift, Abstände
+ *   2. Kopf und Menü
+ *   3. Spiele als Karten
+ *   4. Ergebnisliste
+ *   5. Variante
+ */
+
+/* ---------- 1. Farben, Schrift, Abstände (hell und dunkel) ---------- */
+:root {
+    color-scheme: light dark;
+    --vp-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --vp-bg: #f3f5f8;
+    --vp-card: #ffffff;
+    --vp-text: #1b1f24;
+    --vp-muted: #5b6572;
+    --vp-border: #dfe3e8;
+    --vp-accent: #1b5fd6;
+    --vp-accent-text: #ffffff;
+    --vp-accent-soft: #e6eefc;
+    --vp-home: #1b5fd6;
+    --vp-radius: 12px;
+    --vp-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --vp-bg: #0f1318;
+        --vp-card: #181d24;
+        --vp-text: #e8ebef;
+        --vp-muted: #98a2af;
+        --vp-border: #2a313a;
+        --vp-accent: #6ea8ff;
+        --vp-accent-text: #0b1220;
+        --vp-accent-soft: #1d2a40;
+        --vp-home: #6ea8ff;
+        --vp-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.vp {
+    margin: 0;
+    padding: 12px;
+    background: var(--vp-bg);
+    color: var(--vp-text);
+    font-family: var(--vp-font);
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.vp-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+a,
+a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+    text-decoration: underline;
+}
+
+img {
+    border: 0;
+}
+
+/* ---------- 2. Kopf und Menü ---------- */
+.vp-kopf {
+    padding: 14px 16px;
+    background: var(--vp-accent);
+    color: var(--vp-accent-text);
+    border-radius: var(--vp-radius);
+    box-shadow: var(--vp-shadow);
+}
+
+.vp-art {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.vp-verein {
+    margin: 2px 0 0 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.vp-menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 0 0;
+}
+
+.vp-menutext {
+    color: var(--vp-muted);
+    font-size: 13px;
+    margin-right: 2px;
+}
+
+.vp-chip,
+a.vp-chip,
+a.vp-chip:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--vp-border);
+    border-radius: 999px;
+    background: var(--vp-card);
+    color: var(--vp-text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.vp-chip:hover,
+.vp-chip:focus-visible {
+    border-color: var(--vp-accent);
+    color: var(--vp-accent);
+    text-decoration: none;
+}
+
+.vp-chip .slideimg {
+    width: 14px;
+    height: 14px;
+    filter: grayscale(1);
+}
+
+@media (prefers-color-scheme: dark) {
+    .vp-chip .slideimg {
+        filter: grayscale(1) invert(1);
+    }
+}
+
+.vp-inhalt {
+    margin-top: 12px;
+}
+
+.vp-fuss {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    color: var(--vp-muted);
+    font-size: 12px;
+}
+
+/* ---------- 3. Spiele als Karten (Grundlage aller Varianten) ---------- */
+table.vp-monat {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: none;
+}
+
+table.vp-monat tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 0 12px 0;
+}
+
+tr.vp-kopfzeile,
+tr.vp-kwzeile {
+    display: none;
+}
+
+tr.vp-monatzeile {
+    display: block;
+    margin-top: 10px;
+    font-weight: 700;
+}
+
+tr.vp-monatzeile td {
+    display: block;
+    padding: 4px 2px;
+    border: 0;
+    background: none;
+}
+
+tr.vp-spiel,
+tr.BackColor1.vp-spiel,
+tr.BackColor2.vp-spiel {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 6px;
+    padding: 10px 12px;
+    background: var(--vp-card);
+    border: 1px solid var(--vp-border);
+    border-radius: var(--vp-radius);
+    box-shadow: var(--vp-shadow);
+}
+
+tr.vp-spiel:hover {
+    border-color: var(--vp-accent);
+}
+
+/* Heimspiele des eigenen Vereins (nur mit "Team hervorheben") */
+tr.vp-spiel:has(.vp-heim strong) {
+    border-left: 4px solid var(--vp-home);
+}
+
+tr.vp-spiel td {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    width: auto;
+    text-align: left;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+tr.vp-spiel td:empty,
+tr.vp-spiel td.vp-nr,
+tr.vp-spiel td.vp-ergebnis,
+tr.vp-spiel td.vp-ligadatum {
+    display: none;
+}
+
+/* Zeile 1: Spieltag, Datum, Uhrzeit, Liga, Notiz, Bericht */
+tr.vp-spiel .vp-tag {
+    order: 1;
+    font-weight: 600;
+}
+
+tr.vp-spiel .vp-datum {
+    order: 2;
+    font-weight: 600;
+}
+
+tr.vp-spiel .vp-zeit {
+    order: 3;
+    color: var(--vp-muted);
+}
+
+tr.vp-spiel .vp-st {
+    order: 4;
+    color: var(--vp-muted);
+    font-size: 12px;
+}
+
+tr.vp-spiel .vp-st::before {
+    content: "ST ";
+}
+
+tr.vp-spiel .vp-liga {
+    order: 5;
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--vp-muted);
+}
+
+tr.vp-spiel .vp-notiz {
+    order: 6;
+}
+
+tr.vp-spiel .vp-bericht {
+    order: 7;
+}
+
+tr.vp-spiel .vp-liga img,
+tr.vp-spiel .vp-notiz img,
+tr.vp-spiel .vp-bericht img {
+    height: 16px;
+    width: auto;
+    vertical-align: middle;
+}
+
+/* Zeilenumbruch zwischen Info-Zeile und Begegnung */
+tr.vp-spiel::after {
+    content: "";
+    order: 10;
+    flex: 0 0 100%;
+    height: 0;
+}
+
+/* Zeile 2: Heim - Tore - Gast */
+tr.vp-spiel .vp-heim {
+    order: 11;
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: right;
+    font-size: 15px;
+}
+
+tr.vp-spiel .vp-heimurl {
+    order: 12;
+}
+
+tr.vp-spiel .vp-heimlogo {
+    order: 13;
+}
+
+tr.vp-spiel .vp-heimtore {
+    order: 14;
+}
+
+tr.vp-spiel .vp-trenn {
+    order: 15;
+    color: var(--vp-muted);
+}
+
+tr.vp-spiel .vp-gasttore {
+    order: 16;
+}
+
+tr.vp-spiel .vp-gastlogo {
+    order: 17;
+}
+
+tr.vp-spiel .vp-gasturl {
+    order: 18;
+}
+
+tr.vp-spiel .vp-gast {
+    order: 19;
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 15px;
+}
+
+tr.vp-spiel .vp-heimtore,
+tr.vp-spiel .vp-gasttore {
+    min-width: 1.2em;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+tr.vp-spiel .vp-heimtore {
+    text-align: right;
+}
+
+tr.vp-spiel .vp-gasttore {
+    text-align: left;
+}
+
+tr.vp-spiel .vp-heim strong,
+tr.vp-spiel .vp-gast strong {
+    font-weight: 700;
+}
+
+tr.vp-spiel .vp-heimlogo img,
+tr.vp-spiel .vp-gastlogo img {
+    display: block;
+    height: 30px;
+    width: auto;
+    max-width: 44px;
+    object-fit: contain;
+}
+
+tr.vp-spiel .vp-heimurl img,
+tr.vp-spiel .vp-gasturl img {
+    height: 13px;
+    width: auto;
+    opacity: 0.6;
+}
+
+@media (max-width: 480px) {
+    body.vp {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    tr.vp-spiel .vp-heim,
+    tr.vp-spiel .vp-gast {
+        font-size: 14px;
+    }
+
+    tr.vp-spiel .vp-heimlogo img,
+    tr.vp-spiel .vp-gastlogo img {
+        height: 24px;
+        max-width: 32px;
+    }
+
+    tr.vp-spiel .vp-heimtore,
+    tr.vp-spiel .vp-gasttore {
+        font-size: 18px;
+    }
+}
+
+/* ---------- 4. Ergebnisliste (Template "modern", letzte Ergebnisse) ---------- */
+.vp-ergebnisse {
+    max-width: 520px;
+    margin: 0;
+    padding: 12px 14px;
+    background: var(--vp-card);
+    color: var(--vp-text);
+    border: 1px solid var(--vp-border);
+    border-radius: var(--vp-radius);
+    font-family: var(--vp-font);
+    font-size: 14px;
+}
+
+.vp-ergebnisse-titel {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.vp-ergebnisse-titel small {
+    margin-left: 6px;
+    color: var(--vp-muted);
+    font-weight: 400;
+}
+
+.vp-ergebnisliste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.vp-ergebnisliste li {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    padding: 5px 0;
+    border-top: 1px solid var(--vp-border);
+}
+
+.vp-edatum {
+    color: var(--vp-muted);
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.vp-espiel {
+    flex: 1 1 auto;
+}
+
+.vp-etore {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 5. Variante "Zeitleiste": senkrechte Linie mit Punkten ---------- */
+table.vp-monat tbody {
+    position: relative;
+    gap: 10px;
+    margin-left: 10px;
+    padding: 6px 0 14px 22px;
+    border-left: 2px solid var(--vp-border);
+}
+
+tr.vp-spiel,
+tr.BackColor1.vp-spiel,
+tr.BackColor2.vp-spiel {
+    box-shadow: none;
+}
+
+tr.vp-spiel::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 14px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--vp-card);
+    border: 3px solid var(--vp-muted);
+}
+
+tr.vp-spiel:has(.vp-heim strong)::before {
+    border-color: var(--vp-home);
+    background: var(--vp-home);
+}
+
+tr.vp-spiel:has(.vp-heim strong) {
+    border-left: 1px solid var(--vp-border);
+}
+
+tr.vp-spiel .vp-datum {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--vp-accent-soft);
+    color: var(--vp-accent);
+}

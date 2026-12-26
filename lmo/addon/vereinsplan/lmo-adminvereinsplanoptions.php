@@ -184,10 +184,10 @@ if($_SESSION['lmouserok']==2) {
     $DefaultCfg_array['vereinsplan_vereinsnamelang'] = 'TV Herbolzheim';
     $DefaultCfg_array['vereinsplan_vereinsnamekurz'] = 'TVH';
     $DefaultCfg_array['vereinsplan_vereinshalle'] = 'Breisgau';
-    $DefaultCfg_array['vereinsplan_template'] = $MyAddonName;
+    $DefaultCfg_array['vereinsplan_template'] = $MyAddonName . '-modern';
     $DefaultCfg_array['vereinsplan_template_erg'] = $DefaultCfg_array['vereinsplan_template'];
-    $DefaultCfg_array['vereinsplan_cssname'] = $DefaultCfg_array['vereinsplan_template'];
-    $DefaultCfg_array['vereinsplan_cssname_slider'] = $DefaultCfg_array['vereinsplan_template'];
+    $DefaultCfg_array['vereinsplan_cssname'] = $MyAddonName . '-karten';
+    $DefaultCfg_array['vereinsplan_cssname_slider'] = $DefaultCfg_array['vereinsplan_cssname'];
     $DefaultCfg_array['vereinsplan_datumsformat'] = 'd.m.y' ;
     $DefaultCfg_array['vereinsplan_datumshow'] = '0';
     $DefaultCfg_array['vereinsplan_uhrzeitformat'] = 'H:i';
@@ -1083,7 +1083,7 @@ if($_SESSION['lmouserok']==2) {
             echo ' style="color:red"';
         }?>><?php echo $text[$MyAddonName][7033]; ?>&nbsp;<?php echo $text[$MyAddonName][7035]; ?>&nbsp;</td>
                               <td class="nobr" align="left">
-                                <select class="lmo-formular-input"  name="vereinsplantemplate" size="1">
+                                <select class="lmo-formular-input"  name="vereinsplantemplate" size="1" onchange="vpPreview(this, 'vereinsplanprevtpl')">
                                   <?php
         if ($tpl_exists==-1) {
             echo '<option disabled="disabled">' . htmlspecialchars((string)$MyCfg_array['vereinsplan_template'], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
@@ -1107,7 +1107,7 @@ if($_SESSION['lmouserok']==2) {
             echo ' style="color:red"';
         }?>><?php echo $text[$MyAddonName][7166]; ?>&nbsp;</td>
                               <td class="nobr" align="left">
-                                <select class="lmo-formular-input"  name="vereinsplancssname" size="1">
+                                <select class="lmo-formular-input"  name="vereinsplancssname" size="1" onchange="vpPreview(this, 'vereinsplanprevcss')">
                                   <?php
         if ($css_exists==-1) {
             echo '<option disabled="disabled">' . htmlspecialchars((string)$MyCfg_array['vereinsplan_cssname'], ENT_QUOTES, 'UTF-8') . '</option>' . chr(13);
@@ -1175,6 +1175,15 @@ if($_SESSION['lmouserok']==2) {
                                 </select>
                               </td>
                               <td class="nobr" align="left" colspan="1">_slides.css&nbsp;</td>
+                            </tr>
+                            <tr> <!-- Vorschau Template und Stylesheet -->
+                              <td class="nobr" align="right"><?php echo $text[$MyAddonName][7201]; ?>&nbsp;</td>
+                              <td class="nobr" align="left" colspan="2">
+                                <img id="vereinsplanprevtpl" class="vp-vorschau" data-base="<?php echo htmlspecialchars($ThisImgUrl . '/preview/tpl', ENT_QUOTES, 'UTF-8'); ?>" src="<?php echo htmlspecialchars($ThisImgUrl . '/preview/tpl/' . rawurlencode((string)$MyCfg_array['vereinsplan_template']) . '.png', ENT_QUOTES, 'UTF-8'); ?>" alt="" style="max-width:100%;height:auto;" onerror="this.style.display='none'">
+                              </td>
+                              <td class="nobr" align="left" colspan="3">
+                                <img id="vereinsplanprevcss" class="vp-vorschau" data-base="<?php echo htmlspecialchars($ThisImgUrl . '/preview/css', ENT_QUOTES, 'UTF-8'); ?>" src="<?php echo htmlspecialchars($ThisImgUrl . '/preview/css/' . rawurlencode((string)$MyCfg_array['vereinsplan_cssname']) . '.png', ENT_QUOTES, 'UTF-8'); ?>" alt="" style="max-width:100%;height:auto;" onerror="this.style.display='none'">
+                              </td>
                             </tr>
                             <tr>  <!-- XHTML-Unterstützung -->
                               <td class="nobr" align="right"><?php echo $text[$MyAddonName][7049];  ?>&nbsp;</td>

@@ -153,3 +153,4 @@
 7198=Befejezés
 7199=Utolsó frissítés:
 7200=Klubprogram 1.5.0 kiegészítő az LMO 4.2.0-hoz © LMO-Group
+7201=Előnézet
