@@ -32,6 +32,8 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
   + Smartphone (bis 480 px): Steht der Liganame als Text in der Karte (ohne Logo), erscheint er in einer
     eigenen Zeile direkt unter Datum und Uhrzeit statt mit Lücke am rechten Rand. Logos bleiben rechts
 + Korrektur
+  + Ausgabedatei: In den HTML-Kommentaren (Kopfzeile/Toggle-Bereich für Tabelle und Monat) stand
+    "f&uuml;r" statt "für". Die Kommentare enthalten jetzt das echte Zeichen
   + Admin-Bereich: "PDF Link anzeigen" war immer deaktiviert, weil die Prüfung nach der
     alten Datei class.ezpdf.php suchte. Geprüft wird jetzt die vorhandene Cezpdf.php
   + Ligen mit noch nicht ausgelosten Begegnungen (z.B. DFB-Pokal, Mannschaft 0): keine PHP-Warnungen

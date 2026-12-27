@@ -671,7 +671,7 @@ if ($xx_tmpNr>=0) {
 
             // Tabellenkopf einmalig für statisches Template setzen
             if ($SpNr==0 && $Slider==0) {
-                $zout = "<!-- Kopfzeile f&uuml;r Tabelle -->\n";
+                $zout = "<!-- Kopfzeile für Tabelle -->\n";
                 $template->setCurrentBlock("KopfMonat");
                 $template->setVariable("InfoKopfMonat",$zout);
                 $template->setVariable("KSpielNr",$text[$MyAddonName][7080]);
@@ -766,13 +766,13 @@ if ($xx_tmpNr>=0) {
                     if ($SpNr>0 ) {
                         $zout = $kopfende;
                     }
-                    $zout .= '<!-- Toggle-Bereich f&uuml;r Monat ' . $MonatsText . ' -->' . "\n";
+                    $zout .= '<!-- Toggle-Bereich für Monat ' . $MonatsText . ' -->' . "\n";
                     $template->setCurrentBlock("SliderDev");
                     $template->setVariable("MonatsInfoSlider",$zout);
                     $template->setVariable("MonatNameKlein",$EventId);
                     $template->setVariable("MonatName",$MonatsText);
                     $template->parseCurrentBlock();
-                    $zout = '<!-- Kopfzeile f&uuml;r Monat ' . $MonatsText . ' -->' . "\n";
+                    $zout = '<!-- Kopfzeile für Monat ' . $MonatsText . ' -->' . "\n";
                     $template->setCurrentBlock("KopfMonat");
                     $template->setVariable("InfoKopfMonat",$zout);
                     $template->setVariable("KSpielNr",$text[$MyAddonName][7080]);
@@ -830,7 +830,7 @@ if ($xx_tmpNr>=0) {
                     $template->setVariable("KBericht",$zout);
                     $template->parseCurrentBlock();
                 } else {  //statische Ausgabe
-                    $zout = '<!-- Kopfzeile f&uuml;r Monat ' . $MonatsText . ' -->' . "\n";
+                    $zout = '<!-- Kopfzeile für Monat ' . $MonatsText . ' -->' . "\n";
                     $template->setCurrentBlock("MonatszeileStat");
                     $template->setVariable("MonatsInfoStat",$zout);
                     $template->setVariable("MonatColSpan","11");
@@ -943,7 +943,7 @@ if ($xx_tmpNr>=0) {
 
                 // Tabellenkopf einmalig für statisches Template setzen
                 if ($SpNrH==0 && $Slider==0) {
-                    $zout = "<!-- Kopfzeile f&uuml;r Tabelle -->\n";
+                    $zout = "<!-- Kopfzeile für Tabelle -->\n";
                     $templateH->setCurrentBlock("KopfMonat");
                     $templateH->setVariable("InfoKopfMonat",$zout);
                     $templateH->setVariable("KSpielNr",$text[$MyAddonName][7080]);
@@ -1018,13 +1018,13 @@ if ($xx_tmpNr>=0) {
                         if ($SpNrH>0 ) {
                             $zout = $kopfende;
                         }
-                        $zout .= '<!-- Toggle-Bereich f&uuml;r Monat ' . $MonatsText . ' -->' . "\n";
+                        $zout .= '<!-- Toggle-Bereich für Monat ' . $MonatsText . ' -->' . "\n";
                         $templateH->setCurrentBlock("SliderDev");
                         $templateH->setVariable("MonatsInfoSlider",$zout);
                         $templateH->setVariable("MonatNameKlein",$EventId);
                         $templateH->setVariable("MonatName",$MonatsText);
                         $templateH->parseCurrentBlock();
-                        $zout = '<!-- Kopfzeile f&uuml;r Monat ' . $MonatsText . ' -->' . "\n";
+                        $zout = '<!-- Kopfzeile für Monat ' . $MonatsText . ' -->' . "\n";
                         $templateH->setCurrentBlock("KopfMonat");
                         $templateH->setVariable("InfoKopfMonat",$zout);
                         $templateH->setVariable("KSpielNr",$text[$MyAddonName][7080]);
@@ -1082,7 +1082,7 @@ if ($xx_tmpNr>=0) {
                         $templateH->setVariable("KBericht",$zout);
                         $templateH->parseCurrentBlock();
                     } else {  //statische Ausgabe
-                        $zout = '<!-- Kopfzeile f&uuml;r Monat ' . $MonatName . " '" . $JahrNeu . ' -->' . "\n";
+                        $zout = '<!-- Kopfzeile für Monat ' . $MonatName . " '" . $JahrNeu . ' -->' . "\n";
                         $templateH->setCurrentBlock("MonatszeileStat");
                         $templateH->setVariable("MonatsInfoStat",$zout);
                         $templateH->setVariable("MonatColSpan","11");
@@ -1189,7 +1189,7 @@ if ($xx_tmpNr>=0) {
 
                 // Tabellenkopf einmalig für statisches Template setzen
                 if ($SpNrA==0 && $Slider==0) {
-                    $zout = "<!-- Kopfzeile f&uuml;r Tabelle -->\n";
+                    $zout = "<!-- Kopfzeile für Tabelle -->\n";
                     $templateA->setCurrentBlock("KopfMonat");
                     $templateA->setVariable("InfoKopfMonat",$zout);
                     $templateA->setVariable("KSpieltag",$text[$MyAddonName][7173]);
@@ -1264,13 +1264,13 @@ if ($xx_tmpNr>=0) {
                         if ($SpNrA>0 ) {
                             $zout = $kopfende;
                         }
-                        $zout .= '<!-- Toggle-Bereich f&uuml;r Monat ' . $MonatsText . ' -->' . "\n";
+                        $zout .= '<!-- Toggle-Bereich für Monat ' . $MonatsText . ' -->' . "\n";
                         $templateA->setCurrentBlock("SliderDev");
                         $templateA->setVariable("MonatsInfoSlider",$zout);
                         $templateA->setVariable("MonatNameKlein",$EventId);
                         $templateA->setVariable("MonatName",$MonatsText);
                         $templateA->parseCurrentBlock();
-                        $zout = '<!-- Kopfzeile f&uuml;r Monat ' . $MonatsText . ' -->' . "\n";
+                        $zout = '<!-- Kopfzeile für Monat ' . $MonatsText . ' -->' . "\n";
                         $templateA->setCurrentBlock("KopfMonat");
                         $templateA->setVariable("InfoKopfMonat",$zout);
                         $templateA->setVariable("KSpielNr",$text[$MyAddonName][7080]);
@@ -1328,7 +1328,7 @@ if ($xx_tmpNr>=0) {
                         $templateA->setVariable("KBericht",$zout);
                         $templateA->parseCurrentBlock();
                     } else {  //statische Ausgabe
-                        $zout = '<!-- Kopfzeile f&uuml;r Monat ' . $MonatsText . ' -->' . "\n";
+                        $zout = '<!-- Kopfzeile für Monat ' . $MonatsText . ' -->' . "\n";
                         $templateA->setCurrentBlock("MonatszeileStat");
                         $templateA->setVariable("MonatsInfoStat",$zout);
                         $templateA->setVariable("MonatColSpan","11");
