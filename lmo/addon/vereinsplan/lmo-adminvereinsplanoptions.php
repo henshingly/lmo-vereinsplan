@@ -1543,7 +1543,7 @@ if($_SESSION['lmouserok']==2) {
                 </tr>
 <!--Ende Basiseinstellungen ---------------------------------->
                 <tr>
-                  <td class="nobr" align="right">
+                  <td class="nobr" align="center">
                     <input type="submit" class="lmo-formular-button" value="<?php echo $text[$MyAddonName][7012];  ?> >>" name="vereinsplanB1">
                     <input type="hidden" name="vereinsplanaction" value="admin">
                     <input type="hidden" name="vereinsplanform1" value="1">
@@ -1704,7 +1704,7 @@ if($_SESSION['lmouserok']==2) {
 <!-- Ende fehlende Liga-Anzeige -->
                 <?php } ?>
                 <tr>
-                  <td class="nobr" align="right">
+                  <td class="nobr" align="center">
                     <input type="hidden" name="vereinsplanaction" value="admin">
                     <input type="hidden" name="vereinsplanform2" value="1">
                     <input type="hidden" name="vereinsplandateinameok" value="1">
