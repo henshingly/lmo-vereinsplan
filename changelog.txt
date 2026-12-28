@@ -32,6 +32,9 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
   + Smartphone (bis 480 px): Steht der Liganame als Text in der Karte (ohne Logo), erscheint er in einer
     eigenen Zeile direkt unter Datum und Uhrzeit statt mit Lücke am rechten Rand. Logos bleiben rechts
 + Korrektur
+  + PHP 8.1+: Keine Hinweise "trim(): Passing null" mehr im error_log, wenn eine Mannschaft keine
+    Homepage eingetragen hat. Admin: Keine Warnung "Undefined variable $cfgLast_exists" mehr nach dem
+    Absenden eines Assistenten-Schritts.
   + Ausgabedatei: In den HTML-Kommentaren (Kopfzeile/Toggle-Bereich für Tabelle und Monat) stand
     "f&uuml;r" statt "für". Die Kommentare enthalten jetzt das echte Zeichen
   + Admin-Bereich: "PDF Link anzeigen" war immer deaktiviert, weil die Prüfung nach der

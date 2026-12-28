@@ -421,10 +421,10 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                                 }
                                 $tmp_textH .= ' ' . $text[$MyAddonName][7107];
                                 $tmp_textG .= ' ' . $text[$MyAddonName][7107];
-                                if (trim($tmp_heimurl)!="") {
+                                if (trim((string)$tmp_heimurl)!="") {
                                     $tmp_heimurl = "<a " . $tmp_target . " href='" . $heimurl . "' title='" . $tmp_textH . "'><img src='" . URL_TO_IMGDIR . '/' . $cfgteamhpsymbol . "' height='12' alt='" . $tmp_textH . "' " . $useBS . "></a>";
                                 }
-                                if (trim($tmp_gasturl)!="") {
+                                if (trim((string)$tmp_gasturl)!="") {
                                     $tmp_gasturl = "<a " . $tmp_target . " href='" . $tmp_gasturl . "' title='" . $tmp_textG . "'><img src='" . URL_TO_IMGDIR . '/' . $cfgteamhpsymbol . "' height='12' alt='" . $tmp_textG . "' " . $useBS . "></a>";
                                 }
                             }

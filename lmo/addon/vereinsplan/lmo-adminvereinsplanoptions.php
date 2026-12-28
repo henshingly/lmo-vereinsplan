@@ -250,6 +250,7 @@ if($_SESSION['lmouserok']==2) {
     $DefaultCfg_array['vereinsplan_sliderstart'] = '2';
 
     $MyCfgNameEdit = ''; $cfgAktiv_name = ''; $cfgLast_name = ''; $cfg_hidesection = ''; $cfg_createonedit = '';
+    $cfgLast_exists = -2;
     if (!$vereinsplan_form0 && !$vereinsplan_form1 && !$vereinsplan_form2 && !$vereinsplan_form3) {
         $MyCfgNameEdit = $DefaultCfgFileName;
         $MyCfgFileNameAktiv = $DefaultCfgFileNameAktiv;
