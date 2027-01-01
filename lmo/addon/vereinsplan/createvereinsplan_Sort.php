@@ -286,11 +286,15 @@ for($i = 1; $i<=$anzahl_ligen ; $i++) {
                             }
                             if ($cfgligaicon==3) { /* Liga-Logo aus img/liga, sonst Text */
                                 $tmp_logoalt = strtr(trim($akt_liga->name), array('&' => '&amp;', '<' => '&lt;', '>' => '&gt;', "'" => '&#039;', '"' => '&quot;')); /* kodierungsneutral */
-                                /* 1. Name ohne Saison (1FussballBundesliga), 2. Dateiname der Ligadatei */
-                                $tmp_logoname = vp_league_logo_name($akt_liga->name);
-                                $xtmp_logo = $tmp_logoname == '' ? $tmp_logoalt : HTML_icon($tmp_logoname, 'liga', 'small', " alt='" . $tmp_logoalt . "'");
-                                if ($xtmp_logo == $tmp_logoalt) {
-                                    $xtmp_logo = HTML_icon(strBeforChar(basename($fav_liga[$i]), '.'), 'liga', 'small', " alt='" . $tmp_logoalt . "'");
+                                /* Zentrale Suche des LMO (HTML_ligaIcon): 1. Dateiname der Ligadatei, 2. Liganame ohne Saison (1FussballBundesliga) */
+                                if (function_exists('HTML_ligaIcon')) {
+                                    $xtmp_logo = HTML_ligaIcon($fav_liga[$i], $akt_liga->name, 'small', " alt='" . $tmp_logoalt . "'", $tmp_logoalt);
+                                } else { /* ältere LMO-Version ohne zentrale Suche */
+                                    $tmp_logoname = vp_league_logo_name($akt_liga->name);
+                                    $xtmp_logo = $tmp_logoname == '' ? $tmp_logoalt : HTML_icon($tmp_logoname, 'liga', 'small', " alt='" . $tmp_logoalt . "'");
+                                    if ($xtmp_logo == $tmp_logoalt) {
+                                        $xtmp_logo = HTML_icon(strBeforChar(basename($fav_liga[$i]), '.'), 'liga', 'small', " alt='" . $tmp_logoalt . "'");
+                                    }
                                 }
                                 if (strncmp($xtmp_logo, '<img ', 5) == 0) { /* Logo lässt sich nicht laden (leere/fehlende Datei): Liganame als Text */
                                     $xtmp_logo = '<img onerror="this.onerror=null;this.replaceWith(document.createTextNode(this.alt));" ' . substr($xtmp_logo, 5);

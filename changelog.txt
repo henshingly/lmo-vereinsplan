@@ -23,12 +23,13 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
   + Schritt 2: Vorschaubilder zur Auswahl von Template und Stylesheet
     (img/vereinsplan/preview/tpl und /css, Name der Datei = Name der Auswahl.png)
   + Auf- und zuklappbare Monate setzen aria-expanded am Monatstitel
-  + Spalte Liga: neue Auswahl "Liga-Logo (img/liga), sonst Text". Gesucht wird nach dem Liganamen ohne
-    Saison in img/liga/small oder big (SVG, PNG, GIF, JPG), wie im LMO bei Teamlogos auch mit anderer
-    Schreibweise: "1. Fussball Bundesliga 2026/27" => 1FussballBundesliga.svg, ohne Sonderzeichen,
-    ä->ae ö->oe ü->ue ß->ss oder ohne Umlaute. Das Logo gilt damit für alle Saisons. Gibt es keins,
-    wird der Dateiname der Ligadatei probiert, sonst erscheint der Liganame als Text (Tooltip und
-    Verlinkung wie bei Icon und Text)
+  + Spalte Liga: neue Auswahl "Liga-Logo (img/liga), sonst Text". Die Suche in img/liga/small oder big
+    (SVG, PNG, GIF, JPG) ist die zentrale Suche des LMO (HTML_ligaIcon), die auch Ligaliste und
+    Mini-Addon nutzen: zuerst der Dateiname der Ligadatei (ohne .l98), dann der Liganame ohne Saison,
+    jeweils auch mit anderer Schreibweise: "1. Fussball Bundesliga 2026/27" => 1FussballBundesliga.svg,
+    ohne Sonderzeichen, ä->ae ö->oe ü->ue ß->ss oder ohne Umlaute. Das Logo gilt damit für alle
+    Saisons. Gibt es keins, erscheint der Liganame als Text (Tooltip und Verlinkung wie bei Icon und
+    Text). Ältere LMO-Versionen ohne die zentrale Suche werden weiter unterstützt
   + Smartphone (bis 480 px): Steht der Liganame als Text in der Karte (ohne Logo), erscheint er in einer
     eigenen Zeile direkt unter Datum und Uhrzeit statt mit Lücke am rechten Rand. Logos bleiben rechts
 + Korrektur

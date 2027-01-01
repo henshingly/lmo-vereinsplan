@@ -27,8 +27,8 @@ Stylesheet "vereinsplan-karten". Zur Wahl stehen außerdem
 folgen dem hellen oder dunklen Modus des Geräts. Im Admin-Bereich
 zeigen Vorschaubilder die Auswahl von Template und Stylesheet.
 Bei "Spalte Liga" kann das Liga-Logo angezeigt werden: Es wird aus
-img/liga/small (oder big) geholt. Der Dateiname entsteht aus dem
-Liganamen ohne Saison gesucht, wie im LMO auch mit anderer
+img/liga/small (oder big) geholt. Gesucht wird wie im LMO zuerst der
+Dateiname der Ligadatei (ohne .l98), dann der Liganame ohne Saison, auch mit anderer
 Schreibweise (ohne Leerzeichen/Sonderzeichen, ae/oe/ue/ss statt
 Umlaute oder ohne Umlaute), z.B. 1FussballBundesliga.svg für
 "1. Fussball Bundesliga 2026/27". Ohne Logo steht der Liganame als Text.
