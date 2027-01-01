@@ -1,7 +1,7 @@
 <?php
 /** Liga Manager Online 4.0.2
   *
-  * https://github.com/henshingly/lmo_php8/
+  * https://github.com/liga-manager-online/lmo_core/
   *
   * Dieses Programm ist freie Software. Sie können es unter den Bedingungen
   * der GNU General Public License, wie von der Free Software Foundation

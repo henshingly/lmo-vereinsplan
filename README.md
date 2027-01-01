@@ -8,7 +8,7 @@
 
 Das Addon **Vereinsplan** erstellt aus allen LMO-Ligen einen Gesamtspielplan Deines Vereins sowie eine Ergebnisliste des aktuellen Spieltags. Ligen und Mannschaften sind frei wählbar. Die Ausgabe erfolgt wahlweise als dynamische Ansicht (Slider je Monat) oder statisch, als Gesamt-, Heim- und Auswärtsplan, und kann auch als PDF erzeugt werden.
 
-Ursprünglich von Nobs (2009), jetzt für PHP 8 und den aktuellen [LMO](https://github.com/henshingly/lmo_php8) überarbeitet.
+Ursprünglich von Nobs (2009), jetzt für PHP 8 und den aktuellen [LMO](https://github.com/liga-manager-online/lmo_core) überarbeitet.
 
 ### Design
 
@@ -20,7 +20,7 @@ Die klassischen Templates `vereinsplan`, `vereinsplan-mid` und `vereinsplan-full
 
 ### Systemvoraussetzung
 
-- [LMO](https://github.com/henshingly/lmo_php8) **ab Version 4.2.0** (enthält die Anbindung für das Addon; ältere Versionen nicht)
+- [LMO](https://github.com/liga-manager-online/lmo_core) **ab Version 4.2.0** (enthält die Anbindung für das Addon; ältere Versionen nicht)
 - PHP 8.2 oder neuer
 - PHP-Erweiterungen wie beim LMO (`mbstring`, `session`, `json`); für das PDF zusätzlich `iconv`, optional `gd`, `zlib`, `bcmath` (PDF-Bibliothek `addon/classlib/classes/pdf`; sie wird ab LMO 4.2.0 mit dem LMO ausgeliefert, das [PDF-Addon](https://github.com/henshingly/lmo-pdf-addon) ist nicht nötig)
 
@@ -39,7 +39,7 @@ Weitere Hinweise: [readme.txt](readme.txt), Änderungen: [changelog.txt](changel
 
 The **Vereinsplan** (club schedule) add-on creates an overall schedule of your club from all LMO leagues, plus a results list for the current match day. Leagues and teams are freely selectable. Output is a dynamic (monthly slider) or static view, as overall, home and away schedule, and optionally as PDF.
 
-Originally by Nobs (2009), now revised for PHP 8 and the current [LMO](https://github.com/henshingly/lmo_php8).
+Originally by Nobs (2009), now revised for PHP 8 and the current [LMO](https://github.com/liga-manager-online/lmo_core).
 
 ### Design
 
@@ -51,7 +51,7 @@ The classic templates `vereinsplan`, `vereinsplan-mid` and `vereinsplan-full` an
 
 ### Requirements
 
-- [LMO](https://github.com/henshingly/lmo_php8) **4.2.0 or later** (contains the hooks for this add-on; older versions are not supported)
+- [LMO](https://github.com/liga-manager-online/lmo_core) **4.2.0 or later** (contains the hooks for this add-on; older versions are not supported)
 - PHP 8.2 or newer
 - PHP extensions as for the LMO (`mbstring`, `session`, `json`); for the PDF additionally `iconv`, optional `gd`, `zlib`, `bcmath` (PDF library `addon/classlib/classes/pdf`; it ships with the LMO from 4.2.0, the [PDF add-on](https://github.com/henshingly/lmo-pdf-addon) is not needed)
 
