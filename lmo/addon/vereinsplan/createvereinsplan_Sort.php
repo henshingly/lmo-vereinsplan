@@ -44,7 +44,7 @@
   */
 
 $MyAddonName = 'vereinsplan';
-$MyAddonVersion = '1.5.0';
+$MyAddonVersion = function_exists('lmo_addon_version') ? lmo_addon_version('vereinsplan', '1.5.0') : '1.5.0'; // Quelle: composer.json
 $jetzt = date("d.m.y H:i:s");
 $planupdate = ' ' . $text[$MyAddonName][7199] . ' ' . $jetzt;
 $MonatsNamen = [$text[160],$text[161],$text[162],$text[163],$text[164],$text[165],$text[166],$text[167],$text[168],$text[169],$text[170],$text[171]];
