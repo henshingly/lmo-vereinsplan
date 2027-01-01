@@ -1,8 +1,8 @@
 {
-    "name": "henshingly/lmo-vereinsplan",
+    "name": "liga-manager-online/lmo_addon_vereinsplan",
     "type": "lmo-addon",
     "description": "Club schedule for the LMO",
-    "homepage": "https://github.com/henshingly/lmo-vereinsplan",
+    "homepage": "https://github.com/liga-manager-online/lmo_addon_vereinsplan",
     "version": "1.5.0",
     "license": "GPL-2.0-only",
     "authors": [

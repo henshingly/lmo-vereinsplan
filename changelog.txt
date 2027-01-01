@@ -139,7 +139,7 @@ Vereinsplan-Addon 1.5.0 für LMO 4.2.0
 
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Aktuellste Version unter:
-https://github.com/henshingly/lmo-vereinsplan
+https://github.com/liga-manager-online/lmo_addon_vereinsplan
 (Das frühere Subversion-Repository bei SourceForge existiert nicht mehr.)
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 Änderungen in Version 1.3.0: (Nobs)

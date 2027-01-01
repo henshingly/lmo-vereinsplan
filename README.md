@@ -1,7 +1,7 @@
 # Vereinsplan (Club schedule)
 
-[![GitHub release](https://img.shields.io/github/release/henshingly/lmo-vereinsplan?include_prereleases=&sort=semver&color=blue)](https://github.com/henshingly/lmo-vereinsplan/releases/)
-[![download-badge](https://img.shields.io/github/downloads/henshingly/lmo-vereinsplan/total.svg?style=flat-square "Download status")](https://github.com/henshingly/lmo-vereinsplan/releases/latest "Download status")
+[![GitHub release](https://img.shields.io/github/release/liga-manager-online/lmo_addon_vereinsplan?include_prereleases=&sort=semver&color=blue)](https://github.com/liga-manager-online/lmo_addon_vereinsplan/releases/)
+[![download-badge](https://img.shields.io/github/downloads/liga-manager-online/lmo_addon_vereinsplan/total.svg?style=flat-square "Download status")](https://github.com/liga-manager-online/lmo_addon_vereinsplan/releases/latest "Download status")
 [![Donate](https://img.shields.io/badge/-Buy%20me%20a%20coffee-brown.svg)](https://paypal.me/LMOforum)
 
 ## Deutsch
@@ -22,7 +22,7 @@ Die klassischen Templates `vereinsplan`, `vereinsplan-mid` und `vereinsplan-full
 
 - [LMO](https://github.com/liga-manager-online/lmo_core) **ab Version 4.2.0** (enthält die Anbindung für das Addon; ältere Versionen nicht)
 - PHP 8.2 oder neuer
-- PHP-Erweiterungen wie beim LMO (`mbstring`, `session`, `json`); für das PDF zusätzlich `iconv`, optional `gd`, `zlib`, `bcmath` (PDF-Bibliothek `addon/classlib/classes/pdf`; sie wird ab LMO 4.2.0 mit dem LMO ausgeliefert, das [PDF-Addon](https://github.com/henshingly/lmo-pdf-addon) ist nicht nötig)
+- PHP-Erweiterungen wie beim LMO (`mbstring`, `session`, `json`); für das PDF zusätzlich `iconv`, optional `gd`, `zlib`, `bcmath` (PDF-Bibliothek `addon/classlib/classes/pdf`; sie wird ab LMO 4.2.0 mit dem LMO ausgeliefert, das [PDF-Addon](https://github.com/liga-manager-online/lmo_addon_pdf) ist nicht nötig)
 
 ### Installation
 
@@ -53,7 +53,7 @@ The classic templates `vereinsplan`, `vereinsplan-mid` and `vereinsplan-full` an
 
 - [LMO](https://github.com/liga-manager-online/lmo_core) **4.2.0 or later** (contains the hooks for this add-on; older versions are not supported)
 - PHP 8.2 or newer
-- PHP extensions as for the LMO (`mbstring`, `session`, `json`); for the PDF additionally `iconv`, optional `gd`, `zlib`, `bcmath` (PDF library `addon/classlib/classes/pdf`; it ships with the LMO from 4.2.0, the [PDF add-on](https://github.com/henshingly/lmo-pdf-addon) is not needed)
+- PHP extensions as for the LMO (`mbstring`, `session`, `json`); for the PDF additionally `iconv`, optional `gd`, `zlib`, `bcmath` (PDF library `addon/classlib/classes/pdf`; it ships with the LMO from 4.2.0, the [PDF add-on](https://github.com/liga-manager-online/lmo_addon_pdf) is not needed)
 
 ### Installation
 
