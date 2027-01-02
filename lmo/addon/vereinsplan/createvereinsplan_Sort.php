@@ -68,7 +68,7 @@ if (!defined('VEREINSPLAN_VERSIONSNUMMER')) {
     define('VEREINSPLAN_VERSIONSNUMMER',$MyAddonVersion);
 }
 if (!defined('VEREINSPLAN_VERSION')) {
-    define('VEREINSPLAN_VERSION','[<acronym title="VEREINSPLAN ' . $MyAddonVersion . ' &copy; LMO-Group">&copy;</acronym>]');
+    define('VEREINSPLAN_VERSION','[<abbr title="VEREINSPLAN ' . $MyAddonVersion . ' &copy; LMO-Group">&copy;</abbr>]');
 }
 
 if (!function_exists('vereinsplanSymbol')) {

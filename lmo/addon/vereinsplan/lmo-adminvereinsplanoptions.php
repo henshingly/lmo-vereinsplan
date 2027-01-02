@@ -1071,7 +1071,7 @@ if($_SESSION['lmouserok']==2) {
                               <td class="nobr" align="right"><?php echo $text[$MyAddonName][7038];  ?>&nbsp;</td>
                               <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplantordummy" size="1" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_goal_placeholder'], ENT_QUOTES, 'UTF-8'); ?>"></td>
 <!--
-                              <td class="nobr" align="right"><acronym title="<?php echo $text[$MyAddonName][7040]; ?>"><?php echo $text[$MyAddonName][7039]; ?>&nbsp;</acronym></td>
+                              <td class="nobr" align="right"><abbr title="<?php echo $text[$MyAddonName][7040]; ?>"><?php echo $text[$MyAddonName][7039]; ?>&nbsp;</abbr></td>
                               <td class="nobr" align="left"><input class="lmo-formular-input" type="text" name="vereinsplancache_refresh" size="3" value="<?php echo htmlspecialchars((string)$MyCfg_array['vereinsplan_cache_refresh'], ENT_QUOTES, 'UTF-8'); ?>"></td>
 -->
                             </tr>

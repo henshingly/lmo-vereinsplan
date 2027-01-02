@@ -31,7 +31,7 @@ if (!defined('VEREINSPLAN_VERSIONSNUMMER')) {
 }
 
 if (!defined('VEREINSPLAN_VERSION')) {
-    define('VEREINSPLAN_VERSION','[<acronym title="Vereinsplan ' . VEREINSPLAN_VERSIONSNUMMER . ' &copy; LMO-Group">&copy;</acronym>]');
+    define('VEREINSPLAN_VERSION','[<abbr title="Vereinsplan ' . VEREINSPLAN_VERSIONSNUMMER . ' &copy; LMO-Group">&copy;</abbr>]');
 }
 require_once(PATH_TO_ADDONDIR . "/classlib/ini.php");
 require_once(__DIR__ . '/cfg-migrate.inc.php');
